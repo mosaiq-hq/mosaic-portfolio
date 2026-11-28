@@ -1,67 +1,53 @@
 .footer {
   background: var(--surface-bg);
-  color: var(--text-primary);
   border-block-start: 1px solid var(--border-color);
 }
 
 .inner {
   max-inline-size: var(--container-width);
   margin-inline: auto;
-  padding: var(--space-6) var(--space-4) var(--space-4);
-}
-
-.invitationRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-}
-
-.invitationRow img {
-  flex: none;
-}
-
-.invitation {
-  font-size: clamp(var(--font-size-lg), 4vw, var(--font-size-xl));
-  font-weight: var(--font-weight-bold);
-}
-
-.wordmark {
-  font-family: var(--font-display);
+  padding: var(--space-8) var(--space-4) var(--space-4);
 }
 
 .columns {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(15rem, 1fr) repeat(2, minmax(0, 1fr));
   gap: var(--space-6);
-  padding-block: var(--space-4);
 }
 
-.wordmark {
-  font-size: var(--font-size-lg);
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block-end: var(--space-3);
+  font-family: var(--font-display);
+  font-size: var(--font-size-xl);
   font-weight: var(--font-weight-bold);
   letter-spacing: 0.06em;
 }
 
 .columns h2 {
-  margin-block: 0 var(--space-1);
+  margin-block-end: var(--space-2);
   font-size: var(--font-size-base);
 }
 
-.columns p,
+.intro h2 {
+  font-size: var(--font-size-lg);
+}
+
+.intro p,
 .credits {
   color: var(--text-secondary);
 }
 
-.columns nav ul {
+.columns nav ul,
+.credits {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2) var(--space-4);
 }
 
 .columns a {
-  display: inline-block;
-  padding-block: var(--space-1);
   text-underline-offset: 0.2em;
 }
 
@@ -70,14 +56,13 @@
 }
 
 .repository {
-  margin-block-start: var(--space-2);
+  display: inline-block;
+  margin-block-start: var(--space-3);
 }
 
 .credits {
-  display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
-  gap: var(--space-2) var(--space-4);
+  margin-block-start: var(--space-6);
   padding-block-start: var(--space-3);
   border-block-start: 1px solid var(--border-color);
 }
@@ -85,6 +70,5 @@
 @media (max-width: 42rem) {
   .columns {
     grid-template-columns: 1fr;
-    gap: var(--space-4);
   }
 }

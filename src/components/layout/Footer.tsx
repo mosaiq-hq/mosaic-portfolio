@@ -40,14 +40,13 @@ export function Footer() {
   return (
     <footer className={styles.footer}>
       <div className={styles.inner}>
-        <div className={styles.invitationRow}>
-          <h2 className={styles.invitation}>{text.invitation}</h2>
-          <img src={logo} alt="" width="40" height="40" />
-        </div>
-
         <div className={styles.columns}>
-          <div>
-            <bdi className={styles.wordmark} lang="en">MOSAIC</bdi>
+          <div className={styles.intro}>
+            <div className={styles.brand}>
+              <img src={logo} alt="" width="48" height="48" />
+              <bdi lang="en">MOSAIC</bdi>
+            </div>
+            <h2>{text.invitation}</h2>
             <p>{text.tagline}</p>
           </div>
 

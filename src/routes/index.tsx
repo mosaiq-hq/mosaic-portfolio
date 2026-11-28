@@ -7,9 +7,9 @@ import { MemberContacts } from '../components/ui/MemberContacts'
 import { ProjectCard } from '../components/ui/ProjectCard'
 import { useLanguage } from '../context/language'
 import { members } from '../data/members'
-import { publishedPosts } from '../lib/relations'
 import { projects } from '../data/projects'
 import { usePageTitle } from '../hooks/usePageTitle'
+import { publishedPosts } from '../lib/relations'
 import sharedStyles from '../styles/shared.module.css'
 import styles from './HomePage.module.css'
 
@@ -64,6 +64,7 @@ const journalPosts = publishedPosts.slice(0, 2)
 function HomePage() {
   const { language } = useLanguage()
   const text = copy[language]
+  const homeMembers = language === 'fa' ? [...members].reverse() : members
   usePageTitle(text.pageTitle)
 
   return (
@@ -87,7 +88,7 @@ function HomePage() {
       <section aria-labelledby="home-team">
         <h2 id="home-team" className={styles.sectionTitle}>{text.team}</h2>
         <div className={`${styles.grid} ${styles.teamGrid}`}>
-          {members.map((member) => (
+          {homeMembers.map((member) => (
             <MemberCard
               key={member.slug}
               className={styles.visualCard}

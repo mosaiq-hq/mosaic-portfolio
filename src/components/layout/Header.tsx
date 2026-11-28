@@ -53,39 +53,15 @@ export function Header() {
       }}
     >
       <div className={styles.inner}>
-        <Link to="/" className={styles.brand} onClick={() => setMenuOpen(false)}>
-          <img className={styles.mark} src={logo} alt="" width="32" height="32" />
+        <Link
+          to="/"
+          className={styles.brand}
+          aria-label="MOSAIC"
+          onClick={() => setMenuOpen(false)}
+        >
+          <img src={logo} alt="" width="36" height="36" />
           <bdi lang="en">MOSAIC</bdi>
         </Link>
-
-        <div className={styles.controls}>
-          <button type="button" className={styles.iconButton} aria-label={text[nextTheme]} onClick={toggleTheme}>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              {nextTheme === 'dark' ? (
-                <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z" />
-              ) : (
-                <>
-                  <circle cx="12" cy="12" r="4" />
-                  <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5" />
-                </>
-              )}
-            </svg>
-          </button>
-
-          <div className={styles.languages} role="group" aria-label={text.language}>
-            {(['en', 'fa'] as const).map((option) => (
-              <button
-                key={option}
-                type="button"
-                aria-label={`${option.toUpperCase()} · ${text[option]}`}
-                aria-pressed={language === option}
-                onClick={() => setLanguage(option)}
-              >
-                {option.toUpperCase()}
-              </button>
-            ))}
-          </div>
-        </div>
 
         <button
           type="button"
@@ -117,6 +93,35 @@ export function Header() {
             ))}
           </ul>
         </nav>
+
+        <div className={styles.controls}>
+          <button type="button" className={styles.iconButton} aria-label={text[nextTheme]} onClick={toggleTheme}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              {nextTheme === 'dark' ? (
+                <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z" />
+              ) : (
+                <>
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5" />
+                </>
+              )}
+            </svg>
+          </button>
+
+          <div className={styles.languages} role="group" aria-label={text.language}>
+            {(['en', 'fa'] as const).map((option) => (
+              <button
+                key={option}
+                type="button"
+                aria-label={`${option.toUpperCase()} · ${text[option]}`}
+                aria-pressed={language === option}
+                onClick={() => setLanguage(option)}
+              >
+                {option.toUpperCase()}
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
     </header>
   )
