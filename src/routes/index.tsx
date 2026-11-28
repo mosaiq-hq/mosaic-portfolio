@@ -1,5 +1,7 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
+import { useRef } from 'react'
 import heroImage from '../assets/illustrations/hero.webp'
+import { PortfolioIntro } from '../components/ui/PortfolioIntro'
 import { PostCard } from '../components/ui/PostCard'
 import { Card } from '../components/ui/Card'
 import { MemberCard } from '../components/ui/MemberCard'
@@ -63,19 +65,42 @@ const journalPosts = publishedPosts.slice(0, 2)
 
 function HomePage() {
   const { language } = useLanguage()
+  const teamGrid = useRef<HTMLDivElement>(null)
   const text = copy[language]
   const homeMembers = language === 'fa' ? [...members].reverse() : members
   usePageTitle(text.pageTitle)
 
   return (
     <div className={`${sharedStyles.page} ${styles.home}`}>
+      <section aria-labelledby="home-team">
+        <h1 id="home-team" className={styles.sectionTitle}>{text.team}</h1>
+        <div ref={teamGrid} className={`${styles.grid} ${styles.teamGrid}`}>
+          {homeMembers.map((member) => (
+            <MemberCard
+              key={member.slug}
+              className={styles.visualCard}
+              member={member}
+              headingLevel={2}
+              compact
+            />
+          ))}
+          <Card color="midnight" className={`${styles.feature} ${styles.about}`}>
+            <h2>{text.about}</h2>
+            <p>{text.aboutText}</p>
+            <Link to="/team">{text.meetTeam}</Link>
+          </Card>
+        </div>
+      </section>
+
+      <PortfolioIntro teamGrid={teamGrid} />
+
       <Card color="creamAdaptive" className={styles.hero}>
         <div>
           <p className={styles.eyebrow}>{text.eyebrow}</p>
-          <h1>
+          <h2>
             {text.title}{' '}
             <span>{text.titleEnd}</span>
-          </h1>
+          </h2>
           <p className={styles.introduction}>{text.introduction}</p>
           <div className={`${sharedStyles.buttonGroup} ${styles.actions}`}>
             <Link to="/projects" className={styles.primaryLink}>{text.exploreProjects}</Link>
@@ -84,25 +109,6 @@ function HomePage() {
         </div>
         <img className={styles.heroImage} src={heroImage} alt="" width="1000" height="667" />
       </Card>
-
-      <section aria-labelledby="home-team">
-        <h2 id="home-team" className={styles.sectionTitle}>{text.team}</h2>
-        <div className={`${styles.grid} ${styles.teamGrid}`}>
-          {homeMembers.map((member) => (
-            <MemberCard
-              key={member.slug}
-              className={styles.visualCard}
-              member={member}
-              compact
-            />
-          ))}
-          <Card color="midnight" className={`${styles.feature} ${styles.about}`}>
-            <h3>{text.about}</h3>
-            <p>{text.aboutText}</p>
-            <Link to="/team">{text.meetTeam}</Link>
-          </Card>
-        </div>
-      </section>
 
       <section aria-labelledby="home-projects">
         <div className={styles.sectionHeader}>

@@ -22,21 +22,21 @@
   font-weight: var(--font-weight-bold);
 }
 
-.hero h1 {
+.hero h2 {
   margin-block: var(--space-2) var(--space-4);
   font-size: clamp(var(--font-size-xl), 5vw, 3.625rem);
 }
 
-.hero h1:lang(fa) {
+.hero h2:lang(fa) {
   font-size: clamp(var(--font-size-xl), 4.5vw, 3rem);
   line-height: var(--line-height-tight);
 }
 
-.hero h1 span {
+.hero h2 span {
   display: block;
 }
 
-.hero h1:lang(en) span {
+.hero h2:lang(en) span {
   font-style: italic;
 }
 
@@ -129,7 +129,7 @@
   aspect-ratio: auto;
 }
 
-.home .visualCard h3 {
+.home .visualCard h2 {
   font-size: var(--font-size-lg);
 }
 
@@ -170,8 +170,21 @@
 
 @media (max-width: 44rem) {
   .home .hero,
-  .grid {
+  .projectGrid,
+  .closingGrid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home .visualCard {
+    --card-padding: clamp(0.5rem, 2.8vw, 1rem);
+  }
+
+  .teamGrid {
+    gap: var(--space-2);
+  }
+
+  .home .visualCard h2 {
+    font-size: clamp(1rem, 4vw, var(--font-size-lg));
   }
 
   .heroImage {

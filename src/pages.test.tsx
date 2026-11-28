@@ -85,6 +85,17 @@ test('keeps only valid project filters when returning from a listing card', asyn
   )
 })
 
+test('opens the homepage on the team portraits before the hero', async () => {
+  const markup = await renderRoute('/')
+  const team = markup.indexOf('<section aria-labelledby="home-team">')
+  const hero = markup.indexOf('قطعه‌های متفاوت،')
+  expect(team).toBeGreaterThanOrEqual(0)
+  expect(hero).toBeGreaterThan(team)
+  for (const { slug } of members) {
+    expect(markup.match(new RegExp('data-member-portrait="' + slug + '"', 'g'))).toHaveLength(1)
+  }
+})
+
 test('links Homepage and Footer content to the shared public profiles and projects', async () => {
   const markup = await renderRoute('/')
   const main = markup.match(/<main\b[\s\S]*?<\/main>/)?.[0]
