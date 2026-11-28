@@ -2,7 +2,6 @@
   --nav-accent: var(--color-burgundy);
 
   background: var(--surface-bg);
-  color: var(--text-primary);
   border-block-end: 1px solid var(--border-color);
 }
 
@@ -12,10 +11,10 @@
 
 .inner {
   display: grid;
-  grid-template-columns: 1fr auto auto;
-  grid-template-areas: 'brand controls nav';
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas: 'brand nav controls';
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-2);
   max-inline-size: var(--container-width);
   margin-inline: auto;
   padding: var(--space-2) var(--space-4);
@@ -24,7 +23,7 @@
 .brand {
   grid-area: brand;
   justify-self: start;
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: var(--space-2);
   min-block-size: 2.75rem;
@@ -32,91 +31,45 @@
   font-family: var(--font-display);
   font-size: var(--font-size-lg);
   font-weight: var(--font-weight-bold);
-  letter-spacing: 0.03em;
   text-decoration: none;
 }
 
-.mark {
+.brand img {
   flex: none;
 }
 
 .nav {
   grid-area: nav;
+  justify-self: center;
+}
+
+.navList,
+.controls,
+.languages {
+  display: flex;
+  align-items: center;
 }
 
 .navList {
-  display: flex;
+  flex-wrap: wrap;
   gap: var(--space-1);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+}
+
+.navLink,
+.languages button {
+  border-radius: var(--radius-md);
 }
 
 .navLink {
   display: flex;
   align-items: center;
   min-block-size: 2.75rem;
-  padding-inline: var(--space-3);
-  border-radius: 999px;
+  padding-inline: var(--space-2);
   color: var(--nav-accent);
-  font-weight: var(--font-weight-semibold);
   text-decoration: none;
 }
 
-.navLink:hover {
-  background: var(--page-bg);
-}
-
-.controls {
-  grid-area: controls;
-  justify-self: end;
-  display: flex;
-  align-items: center;
-  gap: var(--space-1);
-}
-
-.languages {
-  display: flex;
-  gap: 2px;
-  padding: 2px;
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-}
-
-.iconButton,
-.languages button {
-  display: grid;
-  place-items: center;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-sm);
-  background: transparent;
-  color: inherit;
-}
-
-.iconButton {
-  inline-size: 2.75rem;
-  block-size: 2.75rem;
-}
-
-.iconButton svg {
-  inline-size: 1.25rem;
-  block-size: 1.25rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.75;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.languages button {
-  min-inline-size: 2rem;
-  min-block-size: 2.375rem;
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-bold);
-}
-
-.iconButton:hover,
+.navLink:hover,
 .languages button:hover {
   background: var(--page-bg);
 }
@@ -124,6 +77,49 @@
 .navLink[data-status='active'] {
   background: var(--nav-accent);
   color: var(--surface-bg);
+}
+
+.controls {
+  grid-area: controls;
+}
+
+.iconButton,
+.languages button {
+  min-block-size: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.iconButton {
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+}
+
+.iconButton svg {
+  inline-size: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.languages {
+  border-inline-start: 1px solid var(--border-color);
+  padding-inline-start: var(--space-1);
+}
+
+.languages button {
+  min-inline-size: 2rem;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.iconButton:hover {
+  color: var(--accent-color);
 }
 
 .languages button[aria-pressed='true'] {
@@ -137,24 +133,42 @@
 
 @media (max-width: 42rem) {
   .inner {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     grid-template-areas:
-      'brand controls menu'
+      'menu brand controls'
       'nav nav nav';
-    gap: 0 var(--space-1);
-    padding-inline: var(--space-2);
+    gap: var(--space-1);
+    padding-inline: var(--space-3);
+  }
+
+  .brand {
+    justify-self: center;
+    font-size: var(--font-size-base);
+  }
+
+  .controls {
+    justify-self: end;
   }
 
   .menuButton {
     display: grid;
     grid-area: menu;
+    justify-self: start;
+  }
+
+  .nav {
+    justify-self: stretch;
+    padding-block-start: var(--space-1);
+    border-block-start: 1px solid var(--border-color);
   }
 
   .nav[data-open='false'] {
     display: none;
   }
+}
 
-  .navList {
-    flex-direction: column;
-    padding-block: var(--space-2);
+@media (max-width: 24rem) {
+  .brand bdi {
+    display: none;
   }
 }

@@ -1,44 +1,61 @@
-export type Text = {
-  en: string
-  fa: string
-}
+export type Language = 'fa' | 'en'
+/** Text in every supported language, e.g. { fa: 'سارا', en: 'Sara' }. */
+export type Localized = Record<Language, string>
 
-export type Image = {
+export type CardColor =
+  | 'neutral'
+  | 'midnight'
+  | 'marigold'
+  | 'darkGreen'
+  | 'berry'
+  | 'cream'
+  | 'creamAdaptive'
+  | 'magenta'
+  | 'orange'
+  | 'forestGreen'
+  | 'champagne'
+
+export type Picture = {
   src: string
-  alt: Text
+  alt: Localized
 }
 
 export type Member = {
   slug: string
-  name: Text
-  role: Text
-  bio: Text
+  color: CardColor
+  name: Localized
+  role: Localized
+  bio: Localized
   skills: readonly string[]
-  education: readonly { title: Text; institution: Text; period: Text }[]
-  experience: readonly { title: Text; organization: Text; period: Text; responsibilities?: readonly Text[] }[]
-  languages?: readonly { name: Text; level: Text }[]
+  education: readonly { title: Localized; institution: Localized; period: Localized }[]
+  experience: readonly { title: Localized; organization: Localized; period: Localized; responsibilities?: readonly Localized[] }[]
+  languages?: readonly { name: Localized; level: Localized }[]
   ielts?: { overallBand: number; date: string }
   contact?: {
     email?: string
     githubUrl?: string
     linkedinUrl?: string
   }
-  portrait?: Image
+  portrait?: Picture
   resumePdfUrl?: string
 }
 
 export type Project = {
   slug: string
-  title: Text
-  summary: Text
-  problem: Text
-  solution: Text
-  lessons: Text
-  achievements: readonly Text[]
+  color: CardColor
+  title: Localized
+  summary: Localized
+  problem: Localized
+  solution: Localized
+  lessons: Localized
+  achievements: readonly Localized[]
+  /** Tool display names, e.g. 'TanStack Router'. */
   tools: readonly string[]
+  /** Lowercase English keys for the URL filter, e.g. 'react'. */
   tags: readonly string[]
   memberSlugs: readonly string[]
-  image?: Image
+  featured?: boolean
+  image?: Picture
   repositoryUrl?: string
   liveUrl?: string
 }
@@ -48,10 +65,10 @@ export type ProjectFilters = { q?: string; member?: string; tag?: string }
 export type Post = {
   status: 'draft' | 'published'
   slug: string
-  title: Text
-  summary: Text
-  body: Text
-  cover?: Image
+  title: Localized
+  summary: Localized
+  body: Localized
+  cover?: Picture
   authorSlug: string
   /** Publication date in YYYY-MM-DD format. */
   publishedAt: string

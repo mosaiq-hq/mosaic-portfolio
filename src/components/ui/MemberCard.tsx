@@ -1,48 +1,48 @@
 import { Link } from '@tanstack/react-router'
 import { useLanguage } from '../../context/language'
-import { Card, type CardVariant } from './Card'
+import type { Member } from '../../data/types'
+import { Card } from './Card'
+import { TagList } from './TagList'
+import sharedStyles from '../../styles/shared.module.css'
 import styles from './MemberCard.module.css'
 
 interface MemberCardProps {
-  name: string
-  role: string
-  description?: string
-  portraitSrc?: string
-  portraitAlt?: string
-  skills?: readonly string[]
-  githubUrl?: string
-  linkedinUrl?: string
+  member: Member
+  compact?: boolean
   headingLevel?: 2 | 3
-  slug: string
-  variant?: CardVariant
   className?: string
 }
 
+const copy = {
+  en: { resume: 'View Résumé' },
+  fa: { resume: 'مشاهده رزومه' },
+}
+
 export function MemberCard({
-  name, role, description, portraitSrc, portraitAlt, skills,
-  githubUrl, linkedinUrl, headingLevel = 3, slug, variant, className,
+  member, compact = false, headingLevel = 3, className,
 }: MemberCardProps) {
   const { language } = useLanguage()
-  const resumeLabel = language === 'fa' ? 'دیدن رزومه' : 'View Résumé'
+  const text = copy[language]
+  const { slug, color, portrait } = member
+  const name = member.name[language]
+  const role = member.role[language]
+  const skills = compact ? [] : member.skills.slice(0, 8)
+  const contact = compact ? undefined : member.contact
   const NameHeading = headingLevel === 2 ? 'h2' : 'h3'
 
   return (
-    <Card variant={variant} className={className ? `${styles.card} ${className}` : styles.card}>
-      {portraitSrc && <img className={styles.portrait} src={portraitSrc} alt={portraitAlt ?? name} />}
+    <Card color={color} className={className ? `${styles.card} ${className}` : styles.card}>
+      {portrait && <img className={styles.portrait} src={portrait.src} alt={portrait.alt[language]} />}
       <NameHeading className={styles.name}><bdi>{name}</bdi></NameHeading>
       {role && <p className={styles.role}>{role}</p>}
-      {description && <p>{description}</p>}
-      {!!skills?.length && (
-        <ul className={styles.skills} role="list">
-          {skills.map((skill) => <li key={skill}><bdi lang="en">{skill}</bdi></li>)}
-        </ul>
-      )}
+      {!compact && <p>{member.bio[language]}</p>}
+      <TagList items={skills} />
       <div className={styles.actions}>
-        <Link className={styles.resume} to="/team/$slug" params={{ slug }} aria-label={`${resumeLabel} · ${name}`}>
-          {resumeLabel}
+        <Link className={`${sharedStyles.button} ${styles.resume}`} to="/team/$slug" params={{ slug }} aria-label={`${text.resume} · ${name}`}>
+          {text.resume}
         </Link>
-        {githubUrl && <a href={githubUrl}><bdi lang="en">GitHub</bdi></a>}
-        {linkedinUrl && <a href={linkedinUrl}><bdi lang="en">LinkedIn</bdi></a>}
+        {contact?.githubUrl && <a href={contact.githubUrl}><bdi lang="en">GitHub</bdi></a>}
+        {contact?.linkedinUrl && <a href={contact.linkedinUrl}><bdi lang="en">LinkedIn</bdi></a>}
       </div>
     </Card>
   )

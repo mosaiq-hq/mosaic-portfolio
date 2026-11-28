@@ -1,12 +1,13 @@
 import { Link } from '@tanstack/react-router'
 import logo from '../../assets/brand/mosaic-logo.svg'
 import { useLanguage } from '../../context/language'
-import { projects } from '../../data/projects'
+import { mosaicProjectSlug } from '../../data/projects'
+import { getProject } from '../../lib/relations'
 import { MemberContacts } from '../ui/MemberContacts'
 import styles from './Footer.module.css'
 import { navigation } from './navigation'
 
-const repositoryUrl = projects.find((project) => project.slug === 'mosaic-portfolio')?.repositoryUrl
+const repositoryUrl = getProject(mosaicProjectSlug)?.repositoryUrl
 
 const copy = {
   en: {
@@ -31,7 +32,7 @@ const copy = {
 
 export function Footer() {
   const { language } = useLanguage()
-  const labels = copy[language]
+  const text = copy[language]
   const year = new Intl.NumberFormat(language, { useGrouping: false }).format(
     new Date().getFullYear(),
   )
@@ -39,24 +40,23 @@ export function Footer() {
   return (
     <footer className={styles.footer}>
       <div className={styles.inner}>
-        <div className={styles.invitationRow}>
-          <h2 className={styles.invitation}>{labels.invitation}</h2>
-          <img src={logo} alt="" width="40" height="40" />
-        </div>
-
         <div className={styles.columns}>
-          <div>
-            <bdi className={styles.wordmark} lang="en">MOSAIC</bdi>
-            <p>{labels.tagline}</p>
+          <div className={styles.intro}>
+            <div className={styles.brand}>
+              <img src={logo} alt="" width="48" height="48" />
+              <bdi lang="en">MOSAIC</bdi>
+            </div>
+            <h2>{text.invitation}</h2>
+            <p>{text.tagline}</p>
           </div>
 
-          <nav aria-label={labels.navigation}>
-            <h2>{labels.explore}</h2>
-            <ul>
-              {navigation.map(({ to, ...name }) => (
+          <nav aria-label={text.navigation}>
+            <h2>{text.explore}</h2>
+            <ul role="list">
+              {navigation.map(({ to, label }) => (
                 <li key={to}>
                   <Link to={to} activeOptions={{ exact: true, includeSearch: false }}>
-                    {name[language]}
+                    {label[language]}
                   </Link>
                 </li>
               ))}
@@ -64,15 +64,15 @@ export function Footer() {
           </nav>
 
           <div>
-            <h2>{labels.connect}</h2>
+            <h2>{text.connect}</h2>
             <MemberContacts />
-            {repositoryUrl && <a className={styles.repository} href={repositoryUrl}>{labels.repository}</a>}
+            {repositoryUrl && <a className={styles.repository} href={repositoryUrl}>{text.repository}</a>}
           </div>
         </div>
 
         <div className={styles.credits}>
           <small>© {year} <bdi lang="en">MOSAIC</bdi></small>
-          <small>{labels.attribution}</small>
+          <small>{text.attribution}</small>
         </div>
       </div>
     </footer>

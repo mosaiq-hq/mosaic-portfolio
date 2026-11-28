@@ -1,28 +1,18 @@
 import type { ReactNode } from 'react'
+import type { CardColor } from '../../data/types'
 import styles from './Card.module.css'
 
-export type CardVariant =
-  | 'neutral'
-  | 'midnight'
-  | 'blush'
-  | 'team-forest'
-  | 'team-burgundy'
-  | 'deep-green'
-  | 'burgundy'
-  | 'forest'
-  | 'velvet'
-
-export interface CardProps {
+interface CardProps {
   children: ReactNode
-  variant?: CardVariant
+  color?: CardColor
   className?: string
 }
 
-export function Card({ children, variant = 'neutral', className }: CardProps) {
+export function Card({ children, color = 'neutral', className }: CardProps) {
   return (
     <div
       className={className ? `${styles.card} ${className}` : styles.card}
-      data-variant={variant}
+      data-color={color}
     >
       {children}
     </div>

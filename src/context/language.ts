@@ -1,6 +1,5 @@
 import { createContext, useContext } from 'react'
-
-export type Language = 'en' | 'fa'
+import type { Language } from '../data/types'
 
 export const LanguageContext = createContext<{
   language: Language

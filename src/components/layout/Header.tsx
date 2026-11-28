@@ -6,7 +6,7 @@ import { useTheme } from '../../context/theme'
 import styles from './Header.module.css'
 import { navigation } from './navigation'
 
-const labels = {
+const copy = {
   en: {
     navigation: 'Main navigation',
     openMenu: 'Open navigation',
@@ -35,7 +35,7 @@ export function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const menuButton = useRef<HTMLButtonElement>(null)
   const navId = useId()
-  const copy = labels[language]
+  const text = copy[language]
   const nextTheme = theme === 'light' ? 'dark' : 'light'
 
   function closeMenu() {
@@ -53,13 +53,49 @@ export function Header() {
       }}
     >
       <div className={styles.inner}>
-        <Link to="/" className={styles.brand} onClick={() => setMenuOpen(false)}>
-          <img className={styles.mark} src={logo} alt="" width="32" height="32" />
+        <Link
+          to="/"
+          className={styles.brand}
+          aria-label="MOSAIC"
+          onClick={() => setMenuOpen(false)}
+        >
+          <img src={logo} alt="" width="36" height="36" />
           <bdi lang="en">MOSAIC</bdi>
         </Link>
 
+        <button
+          type="button"
+          ref={menuButton}
+          className={`${styles.iconButton} ${styles.menuButton}`}
+          aria-label={menuOpen ? text.closeMenu : text.openMenu}
+          aria-expanded={menuOpen}
+          aria-controls={navId}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d={menuOpen ? 'm6 6 12 12M18 6 6 18' : 'M4 6h16M4 12h16M4 18h16'} />
+          </svg>
+        </button>
+
+        <nav id={navId} className={styles.nav} data-open={menuOpen} aria-label={text.navigation}>
+          <ul className={styles.navList} role="list">
+            {navigation.map(({ to, label }) => (
+              <li key={to}>
+                <Link
+                  to={to}
+                  className={styles.navLink}
+                  activeOptions={{ exact: to === '/', includeSearch: false }}
+                  onClick={closeMenu}
+                >
+                  {label[language]}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
         <div className={styles.controls}>
-          <button type="button" className={styles.iconButton} aria-label={copy[nextTheme]} onClick={toggleTheme}>
+          <button type="button" className={styles.iconButton} aria-label={text[nextTheme]} onClick={toggleTheme}>
             <svg viewBox="0 0 24 24" aria-hidden="true">
               {nextTheme === 'dark' ? (
                 <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z" />
@@ -72,12 +108,12 @@ export function Header() {
             </svg>
           </button>
 
-          <div className={styles.languages} role="group" aria-label={copy.language}>
+          <div className={styles.languages} role="group" aria-label={text.language}>
             {(['en', 'fa'] as const).map((option) => (
               <button
                 key={option}
                 type="button"
-                aria-label={`${option.toUpperCase()} · ${copy[option]}`}
+                aria-label={`${option.toUpperCase()} · ${text[option]}`}
                 aria-pressed={language === option}
                 onClick={() => setLanguage(option)}
               >
@@ -86,37 +122,6 @@ export function Header() {
             ))}
           </div>
         </div>
-
-        <button
-          type="button"
-          ref={menuButton}
-          className={`${styles.iconButton} ${styles.menuButton}`}
-          aria-label={menuOpen ? copy.closeMenu : copy.openMenu}
-          aria-expanded={menuOpen}
-          aria-controls={navId}
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d={menuOpen ? 'm6 6 12 12M18 6 6 18' : 'M4 6h16M4 12h16M4 18h16'} />
-          </svg>
-        </button>
-
-        <nav id={navId} className={styles.nav} data-open={menuOpen} aria-label={copy.navigation}>
-          <ul className={styles.navList}>
-            {navigation.map(({ to, ...name }) => (
-              <li key={to}>
-                <Link
-                  to={to}
-                  className={styles.navLink}
-                  activeOptions={{ exact: to === '/', includeSearch: false }}
-                  onClick={closeMenu}
-                >
-                  {name[language]}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
       </div>
     </header>
   )
