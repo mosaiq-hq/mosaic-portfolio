@@ -61,11 +61,9 @@
   --card-accent: var(--card-bg);
 }
 
-@media screen {
-  :global([data-theme='dark']) .card[data-color='creamAdaptive'] {
-    --card-bg: var(--color-midnight-blue);
-    --card-text: var(--color-buttermilk);
-  }
+:global([data-theme='dark']) .card[data-color='creamAdaptive'] {
+  --card-bg: var(--color-midnight-blue);
+  --card-text: var(--color-buttermilk);
 }
 
 .card[data-color='orange'] {
@@ -78,14 +76,4 @@
   --card-bg: var(--color-champagne);
   --card-text: var(--color-burgundy);
   --card-accent: var(--card-text);
-}
-
-@media print {
-  .card[data-color] {
-    --card-bg: white;
-    --card-text: #222;
-    --card-accent: #888;
-    --text-secondary: #333;
-    box-shadow: none;
-  }
 }

@@ -55,6 +55,7 @@ export const Route = createFileRoute('/projects/')({
 function ProjectsPage() {
   const { language } = useLanguage()
   const { filters, results, onChange, onClear } = useProjectFilters()
+  const returnFilters = validateProjectFilters(filters)
   const searchInput = useRef<HTMLInputElement>(null)
   const text = copy[language]
   usePageTitle(text.pageTitle)
@@ -127,7 +128,7 @@ function ProjectsPage() {
           <ul className={styles.grid} role="list">
             {results.map((project) => (
               <li key={project.slug}>
-                <ProjectCard project={project} returnFilters={filters} showContributors />
+                <ProjectCard project={project} returnFilters={returnFilters} showContributors />
               </li>
             ))}
           </ul>

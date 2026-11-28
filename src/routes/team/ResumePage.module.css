@@ -164,6 +164,19 @@
 }
 
 @media print {
+  :root[data-theme]:has(.page) {
+    color-scheme: light;
+  }
+
+  :global(body):has(.page) {
+    background: white;
+    color: #222;
+  }
+
+  :global(#root):has(.page) > :is(:global(header), :global(footer)) {
+    display: none;
+  }
+
   .page {
     --page-display: block;
     --page-padding: 0;
@@ -172,6 +185,14 @@
 
   .page :is(.back, .profile .download) {
     display: none;
+  }
+
+  .page [data-color] {
+    --card-bg: white;
+    --card-text: #222;
+    --card-accent: #888;
+    --text-secondary: #333;
+    box-shadow: none;
   }
 
   .card,

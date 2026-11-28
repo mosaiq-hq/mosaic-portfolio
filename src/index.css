@@ -71,19 +71,3 @@ button:enabled {
   outline: 2px solid var(--focus-ring-color);
   outline-offset: 3px;
 }
-
-@media print {
-  :root,
-  :root[data-theme='dark'] {
-    color-scheme: light;
-  }
-
-  body {
-    background: white;
-    color: #222;
-  }
-
-  #root > :is(header, footer) {
-    display: none;
-  }
-}
