@@ -1,9 +1,12 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import type { RefObject } from 'react'
 import { useLanguage } from '../../context/language'
+import { mosaicTilePaths } from '../../lib/mosaicTiles'
 import styles from './PortfolioIntro.module.css'
 
 const sessionKey = 'mosaic-home-intro'
+const waveDelay = 32
+const fadeDuration = 140
 const reducedMotion = '(prefers-reduced-motion: reduce)'
 
 function firstVisit() {
@@ -24,6 +27,10 @@ export function PortfolioIntro({
 }) {
   const { language } = useLanguage()
   const [playing, setPlaying] = useState(firstVisit)
+  const [tiles, setTiles] = useState<ReturnType<typeof mosaicTilePaths> | null>(
+    null,
+  )
+  const maskId = useId()
   const dialog = useRef<HTMLDialogElement>(null)
   const building = useRef<HTMLDivElement>(null)
 
@@ -61,13 +68,6 @@ export function PortfolioIntro({
       scene.style.setProperty('--camera-scale', String(scale))
       scene.style.setProperty('--camera-x', `${x1 - fromX * scale}px`)
       scene.style.setProperty('--camera-y', `${y - fromY * scale}px`)
-      scene.style.setProperty('--left-x', `${x1}px`)
-      scene.style.setProperty('--right-x', `${x2}px`)
-      scene.style.setProperty('--window-y', `${y}px`)
-      scene.style.setProperty(
-        '--pane-radius',
-        `${Math.min(left.width, 88 * pixel * scale) * 0.47}px`,
-      )
     }
 
     alignRooms()
@@ -84,6 +84,25 @@ export function PortfolioIntro({
     }
   }, [playing, teamGrid])
 
+  useEffect(() => {
+    if (!playing || !tiles) return
+    const end = (tiles.batches.length - 1) * waveDelay + fadeDuration
+    const timer = window.setTimeout(() => setPlaying(false), end)
+    return () => window.clearTimeout(timer)
+  }, [playing, tiles])
+
+  function breakIntoTiles() {
+    const scene = dialog.current
+    const art = building.current
+    if (!scene || !art) return
+    const bounds = art.getBoundingClientRect()
+    const roomX = [265, 375].map((x) => bounds.left + (bounds.width * x) / 640)
+    const roomY = bounds.top + (bounds.height * 186) / 520
+    setTiles(
+      mosaicTilePaths(scene.clientWidth, scene.clientHeight, roomX, roomY),
+    )
+  }
+
   if (!playing) return null
 
   return (
@@ -92,11 +111,51 @@ export function PortfolioIntro({
       className={styles.scene}
       aria-label={language === 'fa' ? 'مقدمهٔ موزاییک' : 'Mosaic introduction'}
       onCancel={() => setPlaying(false)}
-      onAnimationEnd={(event) => {
-        if (event.target === event.currentTarget) setPlaying(false)
-      }}
+      style={tiles ? { maskImage: `url(#${maskId})` } : undefined}
     >
-      <div className={styles.street} aria-hidden="true">
+      {tiles && (
+        <svg
+          width="0"
+          height="0"
+          aria-hidden="true"
+          className={styles.maskDefinition}
+        >
+          <defs>
+            <mask
+              id={maskId}
+              maskUnits="objectBoundingBox"
+              x="0"
+              y="0"
+              width="1"
+              height="1"
+              maskContentUnits="objectBoundingBox"
+            >
+              <g
+                transform={`scale(${1 / tiles.columns} ${1 / tiles.rows})`}
+                fill="white"
+                shapeRendering="crispEdges"
+              >
+                {tiles.batches.map((path, index) => (
+                  <path
+                    key={index}
+                    d={path}
+                    className={styles.tiles}
+                    style={{
+                      animationDelay: `${index * waveDelay}ms, 0ms`,
+                      animationDuration: `${fadeDuration}ms, 100ms`,
+                    }}
+                  />
+                ))}
+              </g>
+            </mask>
+          </defs>
+        </svg>
+      )}
+      <div
+        className={styles.street}
+        aria-hidden="true"
+        onAnimationEnd={breakIntoTiles}
+      >
         <div className={styles.building} ref={building} />
       </div>
       <button className={styles.skip} onClick={() => setPlaying(false)}>
