@@ -1,12 +1,12 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
+import { useId, useLayoutEffect, useRef, useState } from 'react'
 import type { RefObject } from 'react'
 import { useLanguage } from '../../context/language'
 import { mosaicTilePaths } from '../../lib/mosaicTiles'
 import styles from './PortfolioIntro.module.css'
 
 const sessionKey = 'mosaic-home-intro'
-const waveDelay = 32
-const fadeDuration = 140
+const waveDelay = 28
+const fadeDuration = 220
 const reducedMotion = '(prefers-reduced-motion: reduce)'
 
 function firstVisit() {
@@ -22,7 +22,9 @@ function firstVisit() {
 
 export function PortfolioIntro({
   teamGrid,
+  onReveal,
 }: {
+  onReveal: (teamTop: number) => void
   teamGrid: RefObject<HTMLDivElement | null>
 }) {
   const { language } = useLanguage()
@@ -84,12 +86,12 @@ export function PortfolioIntro({
     }
   }, [playing, teamGrid])
 
-  useEffect(() => {
-    if (!playing || !tiles) return
-    const end = (tiles.batches.length - 1) * waveDelay + fadeDuration
-    const timer = window.setTimeout(() => setPlaying(false), end)
-    return () => window.clearTimeout(timer)
-  }, [playing, tiles])
+  function finishIntro() {
+    const teamTop = teamGrid.current?.getBoundingClientRect().top
+    dialog.current?.close()
+    if (teamTop !== undefined) onReveal(teamTop)
+    setPlaying(false)
+  }
 
   function breakIntoTiles() {
     const scene = dialog.current
@@ -140,6 +142,13 @@ export function PortfolioIntro({
                     key={index}
                     d={path}
                     className={styles.tiles}
+                    onAnimationEnd={
+                      index === tiles.batches.length - 1
+                        ? (event) => {
+                            if (event.elapsedTime * 1000 > 100) finishIntro()
+                          }
+                        : undefined
+                    }
                     style={{
                       animationDelay: `${index * waveDelay}ms, 0ms`,
                       animationDuration: `${fadeDuration}ms, 100ms`,

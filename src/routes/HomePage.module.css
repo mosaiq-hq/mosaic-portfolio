@@ -1,6 +1,19 @@
+:global(html):has(.home) {
+  scrollbar-gutter: stable;
+}
+
 .home {
   gap: clamp(var(--space-8), 5vw, 4rem);
   --page-padding: var(--space-8) var(--space-4);
+}
+
+.sections {
+  display: grid;
+  gap: inherit;
+}
+
+.home:has(> dialog[open]) .heroSlot {
+  display: none;
 }
 
 .home a {
@@ -22,21 +35,21 @@
   font-weight: var(--font-weight-bold);
 }
 
-.hero h2 {
+.hero h1 {
   margin-block: var(--space-2) var(--space-4);
   font-size: clamp(var(--font-size-xl), 5vw, 3.625rem);
 }
 
-.hero h2:lang(fa) {
+.hero h1:lang(fa) {
   font-size: clamp(var(--font-size-xl), 4.5vw, 3rem);
   line-height: var(--line-height-tight);
 }
 
-.hero h2 span {
+.hero h1 span {
   display: block;
 }
 
-.hero h2:lang(en) span {
+.hero h1:lang(en) span {
   font-style: italic;
 }
 
@@ -129,7 +142,7 @@
   aspect-ratio: auto;
 }
 
-.home .visualCard h2 {
+.home .visualCard h3 {
   font-size: var(--font-size-lg);
 }
 
@@ -183,7 +196,7 @@
     gap: var(--space-2);
   }
 
-  .home .visualCard h2 {
+  .home .visualCard h3 {
     font-size: clamp(1rem, 4vw, var(--font-size-lg));
   }
 

@@ -18,7 +18,7 @@ test.each([
     })
     const markup = renderToStaticMarkup(
       <LanguageContext.Provider value={{ language: 'en', setLanguage() {} }}>
-        <PortfolioIntro teamGrid={{ current: null }} />
+        <PortfolioIntro teamGrid={{ current: null }} onReveal={() => {}} />
       </LanguageContext.Provider>,
     )
     expect(markup.includes('<dialog')).toBe(play)

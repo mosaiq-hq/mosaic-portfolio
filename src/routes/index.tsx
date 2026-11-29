@@ -65,82 +65,103 @@ const journalPosts = publishedPosts.slice(0, 2)
 
 function HomePage() {
   const { language } = useLanguage()
+  const heroSlot = useRef<HTMLElement>(null)
+  const sections = useRef<HTMLDivElement>(null)
   const teamGrid = useRef<HTMLDivElement>(null)
   const text = copy[language]
   const homeMembers = language === 'fa' ? [...members].reverse() : members
   usePageTitle(text.pageTitle)
 
+  function revealHero(teamTop: number) {
+    const hero = heroSlot.current
+    const content = sections.current
+    if (!hero || !content || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    // Closing the dialog restores the final layout. Slide the team from its
+    // previous position while the same motion uncovers the hero above it.
+    if (!teamGrid.current) return
+    const distance = teamGrid.current.getBoundingClientRect().top - teamTop
+    const timing = { duration: 700, easing: 'cubic-bezier(.22,.72,.2,1)' }
+    content.animate([{ transform: `translateY(-${distance}px)` }, { transform: 'none' }], timing)
+    hero.animate([
+      { clipPath: 'inset(0 0 100% 0 round var(--card-radius))', opacity: 0.65 },
+      { clipPath: 'inset(0 0 0% 0 round var(--card-radius))', opacity: 1 },
+    ], timing)
+  }
+
   return (
     <div className={`${sharedStyles.page} ${styles.home}`}>
-      <section aria-labelledby="home-team">
-        <h1 id="home-team" className={styles.sectionTitle}>{text.team}</h1>
-        <div ref={teamGrid} className={`${styles.grid} ${styles.teamGrid}`}>
-          {homeMembers.map((member) => (
-            <MemberCard
-              key={member.slug}
-              className={styles.visualCard}
-              member={member}
-              headingLevel={2}
-              compact
-            />
-          ))}
-          <Card color="midnight" className={`${styles.feature} ${styles.about}`}>
-            <h2>{text.about}</h2>
-            <p>{text.aboutText}</p>
-            <Link to="/team">{text.meetTeam}</Link>
+      <section ref={heroSlot} className={styles.heroSlot} aria-labelledby="home-hero">
+        <Card color="creamAdaptive" className={styles.hero}>
+          <div>
+            <p className={styles.eyebrow}>{text.eyebrow}</p>
+            <h1 id="home-hero">
+              {text.title}{' '}
+              <span>{text.titleEnd}</span>
+            </h1>
+            <p className={styles.introduction}>{text.introduction}</p>
+            <div className={`${sharedStyles.buttonGroup} ${styles.actions}`}>
+              <Link to="/projects" className={styles.primaryLink}>{text.exploreProjects}</Link>
+              <Link to="/team" className={styles.secondaryLink}>{text.meetTeam}</Link>
+            </div>
+          </div>
+          <img className={styles.heroImage} src={heroImage} alt="" width="1000" height="667" />
+        </Card>
+      </section>
+
+      <div className={styles.sections} ref={sections}>
+        <section aria-labelledby="home-team">
+          <h2 id="home-team" className={styles.sectionTitle}>{text.team}</h2>
+          <div ref={teamGrid} className={`${styles.grid} ${styles.teamGrid}`}>
+            {homeMembers.map((member) => (
+              <MemberCard
+                key={member.slug}
+                className={styles.visualCard}
+                member={member}
+                compact
+              />
+            ))}
+            <Card color="midnight" className={`${styles.feature} ${styles.about}`}>
+              <h3>{text.about}</h3>
+              <p>{text.aboutText}</p>
+              <Link to="/team">{text.meetTeam}</Link>
+            </Card>
+          </div>
+        </section>
+
+        <section aria-labelledby="home-projects">
+          <div className={styles.sectionHeader}>
+            <h2 id="home-projects" className={styles.sectionTitle}>{text.projects}</h2>
+            <Link to="/projects" search={{}}>{text.allProjects}</Link>
+          </div>
+          <div className={`${styles.grid} ${styles.projectGrid}`}>
+            {selectedProjects.map((project) => (
+              <ProjectCard key={project.slug} project={project} compact />
+            ))}
+          </div>
+        </section>
+
+        <div className={`${styles.grid} ${styles.closingGrid}`}>
+          <Card color="darkGreen" className={styles.feature}>
+            <h2>{text.journal}</h2>
+            <p>{text.journalText}</p>
+            <Link to="/blog">{text.visitJournal}</Link>
+            {journalPosts.length > 0 && (
+              <div className={styles.articles}>
+                {journalPosts.map((post) => (
+                  <PostCard key={post.slug} post={post} />
+                ))}
+              </div>
+            )}
+          </Card>
+          <Card color="midnight" className={`${styles.feature} ${styles.contact}`}>
+            <h2>{text.contact}</h2>
+            <p>{text.contactText}</p>
+            <MemberContacts />
           </Card>
         </div>
-      </section>
-
-      <PortfolioIntro teamGrid={teamGrid} />
-
-      <Card color="creamAdaptive" className={styles.hero}>
-        <div>
-          <p className={styles.eyebrow}>{text.eyebrow}</p>
-          <h2>
-            {text.title}{' '}
-            <span>{text.titleEnd}</span>
-          </h2>
-          <p className={styles.introduction}>{text.introduction}</p>
-          <div className={`${sharedStyles.buttonGroup} ${styles.actions}`}>
-            <Link to="/projects" className={styles.primaryLink}>{text.exploreProjects}</Link>
-            <Link to="/team" className={styles.secondaryLink}>{text.meetTeam}</Link>
-          </div>
-        </div>
-        <img className={styles.heroImage} src={heroImage} alt="" width="1000" height="667" />
-      </Card>
-
-      <section aria-labelledby="home-projects">
-        <div className={styles.sectionHeader}>
-          <h2 id="home-projects" className={styles.sectionTitle}>{text.projects}</h2>
-          <Link to="/projects" search={{}}>{text.allProjects}</Link>
-        </div>
-        <div className={`${styles.grid} ${styles.projectGrid}`}>
-          {selectedProjects.map((project) => (
-            <ProjectCard key={project.slug} project={project} compact />
-          ))}
-        </div>
-      </section>
-
-      <div className={`${styles.grid} ${styles.closingGrid}`}>
-        <Card color="darkGreen" className={styles.feature}>
-          <h2>{text.journal}</h2>
-          <p>{text.journalText}</p>
-          <Link to="/blog">{text.visitJournal}</Link>
-          {journalPosts.length > 0 && (
-            <div className={styles.articles}>
-              {journalPosts.map((post) => (
-                <PostCard key={post.slug} post={post} />
-              ))}
-            </div>
-          )}
-        </Card>
-        <Card color="midnight" className={`${styles.feature} ${styles.contact}`}>
-          <h2>{text.contact}</h2>
-          <p>{text.contactText}</p>
-          <MemberContacts />
-        </Card>
       </div>
+      <PortfolioIntro teamGrid={teamGrid} onReveal={revealHero} />
     </div>
   )
 }

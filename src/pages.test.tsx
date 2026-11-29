@@ -85,12 +85,13 @@ test('keeps only valid project filters when returning from a listing card', asyn
   )
 })
 
-test('opens the homepage on the team portraits before the hero', async () => {
+test('places the hero before the team and renders each portrait once', async () => {
   const markup = await renderRoute('/')
   const team = markup.indexOf('<section aria-labelledby="home-team">')
   const hero = markup.indexOf('قطعه‌های متفاوت،')
   expect(team).toBeGreaterThanOrEqual(0)
-  expect(hero).toBeGreaterThan(team)
+  expect(hero).toBeGreaterThanOrEqual(0)
+  expect(team).toBeGreaterThan(hero)
   for (const { slug } of members) {
     expect(markup.match(new RegExp('data-member-portrait="' + slug + '"', 'g'))).toHaveLength(1)
   }

@@ -48,7 +48,6 @@
 }
 
 :global(html):has(.scene[open]) {
-  scrollbar-gutter: stable;
   overflow: hidden;
 }
 
@@ -109,13 +108,21 @@
 }
 
 @keyframes disappear {
-  from { opacity: 1; }
-  to { opacity: 0; }
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
 }
 
 @keyframes separate {
-  from { stroke-width: 0; }
-  to { stroke-width: 0.035; }
+  from {
+    stroke-width: 0;
+  }
+  to {
+    stroke-width: 0.035;
+  }
 }
 
 @media print, (prefers-reduced-motion: reduce) {
