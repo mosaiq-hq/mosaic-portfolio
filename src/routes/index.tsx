@@ -81,12 +81,17 @@ function HomePage() {
     // previous position while the same motion uncovers the hero above it.
     if (!teamGrid.current) return
     const distance = teamGrid.current.getBoundingClientRect().top - teamTop
-    const timing = { duration: 700, easing: 'cubic-bezier(.22,.72,.2,1)' }
-    content.animate([{ transform: `translateY(-${distance}px)` }, { transform: 'none' }], timing)
-    hero.animate([
-      { clipPath: 'inset(0 0 100% 0 round var(--card-radius))', opacity: 0.65 },
-      { clipPath: 'inset(0 0 0% 0 round var(--card-radius))', opacity: 1 },
+    const timing = { duration: 560, easing: 'cubic-bezier(.22,.8,.25,1)' }
+    content.animate([
+      { transform: `translateY(-${distance}px)` },
+      { transform: 'translateY(0)' },
     ], timing)
+
+    // Let the team start making space before the full card comes into view.
+    hero.animate([
+      { opacity: 0, transform: 'translateY(-8px)' },
+      { opacity: 1, transform: 'translateY(0)' },
+    ], { duration: 320, delay: 240, easing: 'ease-in-out', fill: 'backwards' })
   }
 
   return (
