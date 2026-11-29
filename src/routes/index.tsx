@@ -81,7 +81,7 @@ function HomePage() {
     // previous position while the same motion uncovers the hero above it.
     if (!teamGrid.current) return
     const distance = teamGrid.current.getBoundingClientRect().top - teamTop
-    const timing = { duration: 560, easing: 'cubic-bezier(.22,.8,.25,1)' }
+    const timing = { duration: 360, easing: 'cubic-bezier(.22,.8,.25,1)' }
     content.animate([
       { transform: `translateY(-${distance}px)` },
       { transform: 'translateY(0)' },
@@ -91,7 +91,7 @@ function HomePage() {
     hero.animate([
       { opacity: 0, transform: 'translateY(-8px)' },
       { opacity: 1, transform: 'translateY(0)' },
-    ], { duration: 320, delay: 240, easing: 'ease-in-out', fill: 'backwards' })
+    ], { duration: 220, delay: 140, easing: 'ease-in-out', fill: 'backwards' })
   }
 
   return (

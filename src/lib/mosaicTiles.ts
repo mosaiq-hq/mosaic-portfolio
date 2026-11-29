@@ -1,6 +1,6 @@
 // Each path describes one batch of squares. The two workrooms clear first,
 // with nearby tiles breaking away together in small, irregular clusters.
-const approximateTileCount = 180
+const approximateTileCount = 520
 
 export function mosaicTilePaths(
   width: number,

@@ -1,19 +1,21 @@
-import { useId, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import type { RefObject } from 'react'
+import dusk from '../../assets/windows/courtyard-dusk.webp'
+import sunset from '../../assets/windows/courtyard-sunset.webp'
 import { useLanguage } from '../../context/language'
+import { useTheme } from '../../context/theme'
+import { useIntroCamera } from '../../hooks/useIntroCamera'
+import { artwork } from '../../lib/introArtwork'
 import { mosaicTilePaths } from '../../lib/mosaicTiles'
 import styles from './PortfolioIntro.module.css'
 
 const sessionKey = 'mosaic-home-intro'
-const waveDelay = 14
-const fadeDuration = 160
+const waveDelay = 17
+const fadeDuration = 175
 const reducedMotion = '(prefers-reduced-motion: reduce)'
 
 function firstVisit() {
   try {
-    // Automated browsers (Lighthouse, tests) skip the decorative intro.
-    if (typeof navigator !== 'undefined' && navigator.webdriver) return false
-
     return (
       !window.sessionStorage.getItem(sessionKey) &&
       !window.matchMedia(reducedMotion).matches
@@ -21,6 +23,30 @@ function firstVisit() {
   } catch {
     return false
   }
+}
+
+// True once the browser has decoded `src`, so the zoom never starts on an empty scene.
+function useDecoded(src: string, enabled: boolean) {
+  const [decoded, setDecoded] = useState<string | null>(null)
+
+  useEffect(() => {
+    if (!enabled) return
+    let cancelled = false
+    const image = new Image()
+    image.src = src
+    // Even if decoding fails, start the intro rather than hang.
+    image
+      .decode()
+      .catch(() => {})
+      .then(() => {
+        if (!cancelled) setDecoded(src)
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [src, enabled])
+
+  return decoded === src
 }
 
 export function PortfolioIntro({
@@ -31,6 +57,8 @@ export function PortfolioIntro({
   teamGrid: RefObject<HTMLDivElement | null>
 }) {
   const { language } = useLanguage()
+  const { theme } = useTheme()
+  const sceneSrc = theme === 'dark' ? dusk : sunset
   const [playing, setPlaying] = useState(firstVisit)
   const [tiles, setTiles] = useState<ReturnType<typeof mosaicTilePaths> | null>(
     null,
@@ -38,56 +66,29 @@ export function PortfolioIntro({
   const maskId = useId()
   const dialog = useRef<HTMLDialogElement>(null)
   const building = useRef<HTMLDivElement>(null)
+  const ready = useDecoded(sceneSrc, playing)
 
+  // Must run before the camera hook: the dialog needs layout to be measured.
   useLayoutEffect(() => {
     const scene = dialog.current
-    const art = building.current
-    const grid = teamGrid.current
-    if (!playing || !scene || !art || !grid) return
+    if (!playing || !scene) return
     try {
       window.sessionStorage.setItem(sessionKey, '1')
     } catch {
       return
     }
     scene.showModal()
-    const baran = grid.querySelector<HTMLImageElement>(
-      '[data-member-portrait="baran"]',
-    )
-    const alireza = grid.querySelector<HTMLImageElement>(
-      '[data-member-portrait="alireza"]',
-    )
 
-    const alignRooms = () => {
-      if (!baran || !alireza) return
-      const left = baran.getBoundingClientRect()
-      const right = alireza.getBoundingClientRect()
-      const x1 = left.left + left.width / 2
-      const x2 = right.left + right.width / 2
-      const y = left.top + left.height / 2
-      // Window centers in the source artwork are (265, 186) and (375, 186).
-      // offsetWidth stays in layout pixels while the parent camera is moving.
-      const pixel = art.offsetWidth / 640
-      const scale = (x2 - x1) / (110 * pixel)
-      const fromX = scene.clientWidth / 2 - 55 * pixel
-      const fromY = scene.clientHeight / 2 + 6 * pixel
-      scene.style.setProperty('--camera-scale', String(scale))
-      scene.style.setProperty('--camera-x', `${x1 - fromX * scale}px`)
-      scene.style.setProperty('--camera-y', `${y - fromY * scale}px`)
-    }
-
-    alignRooms()
-    const observer = new ResizeObserver(alignRooms)
-    observer.observe(scene)
-    observer.observe(grid)
     const motion = window.matchMedia(reducedMotion)
     const dismiss = () => setPlaying(false)
     motion.addEventListener('change', dismiss)
     return () => {
       motion.removeEventListener('change', dismiss)
-      observer.disconnect()
       scene.close()
     }
-  }, [playing, teamGrid])
+  }, [playing])
+
+  useIntroCamera(playing, dialog, building, teamGrid)
 
   function finishIntro() {
     const teamTop = teamGrid.current?.getBoundingClientRect().top
@@ -101,8 +102,11 @@ export function PortfolioIntro({
     const art = building.current
     if (!scene || !art) return
     const bounds = art.getBoundingClientRect()
-    const roomX = [265, 375].map((x) => bounds.left + (bounds.width * x) / 640)
-    const roomY = bounds.top + (bounds.height * 186) / 520
+    const roomX = artwork.windowCenterX.map(
+      (x) => bounds.left + (bounds.width * x) / artwork.width,
+    )
+    const roomY =
+      bounds.top + (bounds.height * artwork.windowCenterY) / artwork.height
     setTiles(
       mosaicTilePaths(scene.clientWidth, scene.clientHeight, roomX, roomY),
     )
@@ -115,7 +119,11 @@ export function PortfolioIntro({
       ref={dialog}
       className={styles.scene}
       aria-label={language === 'fa' ? 'مقدمهٔ موزاییک' : 'Mosaic introduction'}
-      onCancel={() => setPlaying(false)}
+      onCancel={(event) => {
+        event.preventDefault()
+        finishIntro()
+      }}
+      onClick={finishIntro}
       style={tiles ? { maskImage: `url(#${maskId})` } : undefined}
     >
       {tiles && (
@@ -163,12 +171,21 @@ export function PortfolioIntro({
       )}
       <div
         className={styles.street}
+        data-ready={ready}
         aria-hidden="true"
         onAnimationEnd={breakIntoTiles}
       >
-        <div className={styles.building} ref={building} />
+        <div
+          className={styles.building}
+          ref={building}
+          style={{
+            backgroundImage: `url(${sceneSrc})`,
+            aspectRatio: `${artwork.width} / ${artwork.height}`,
+            transform: `translate(-50%, -${(artwork.lift / artwork.height) * 100}%)`,
+          }}
+        />
       </div>
-      <button className={styles.skip} onClick={() => setPlaying(false)}>
+      <button className={styles.skip}>
         {language === 'fa' ? 'رد کردن مقدمه' : 'Skip intro'}
       </button>
     </dialog>

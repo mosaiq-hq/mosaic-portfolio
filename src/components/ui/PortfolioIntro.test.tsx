@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, expect, test, vi } from 'vitest'
 import { LanguageContext } from '../../context/language'
+import { ThemeContext } from '../../context/theme'
 import { PortfolioIntro } from './PortfolioIntro'
 
 afterEach(() => vi.unstubAllGlobals())
@@ -17,9 +18,11 @@ test.each([
       matchMedia: () => ({ matches: reduced }),
     })
     const markup = renderToStaticMarkup(
-      <LanguageContext.Provider value={{ language: 'en', setLanguage() {} }}>
-        <PortfolioIntro teamGrid={{ current: null }} onReveal={() => {}} />
-      </LanguageContext.Provider>,
+      <ThemeContext.Provider value={{ theme: 'light', toggleTheme() {} }}>
+        <LanguageContext.Provider value={{ language: 'en', setLanguage() {} }}>
+          <PortfolioIntro teamGrid={{ current: null }} onReveal={() => {}} />
+        </LanguageContext.Provider>
+      </ThemeContext.Provider>,
     )
     expect(markup.includes('<dialog')).toBe(play)
     expect(markup).not.toContain('<img')

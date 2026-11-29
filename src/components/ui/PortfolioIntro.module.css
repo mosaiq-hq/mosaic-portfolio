@@ -37,6 +37,7 @@
 }
 
 .tiles {
+  stroke: black;
   animation: disappear ease-out both;
 }
 
@@ -53,24 +54,23 @@
   inset: 0;
   direction: ltr;
   transform-origin: top left;
-  animation: approach 1.5s 150ms cubic-bezier(0.45, 0.02, 0.23, 1) both;
+  animation: approach 2.2s 200ms cubic-bezier(0.45, 0.02, 0.23, 1) both;
+  animation-play-state: paused;
+}
+
+.street[data-ready='true'] {
+  animation-play-state: running;
 }
 
 .building {
   position: absolute;
   top: 50%;
   left: 50%;
-  /* Keep the workrooms at the camera center while the garden extends below. */
-  transform: translate(-50%, calc(-180 / 520 * 100%));
   width: max(102vw, min(160svh, 225vw));
-  aspect-ratio: 640 / 520;
-  background: url('../../assets/windows/courtyard-sunset.webp') center / 100%
-    100% no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
   image-rendering: pixelated;
-}
-
-:global([data-theme='dark']) .building {
-  background-image: url('../../assets/windows/courtyard-dusk.webp');
 }
 
 .building::after {
@@ -107,9 +107,11 @@
 @keyframes disappear {
   from {
     opacity: 1;
+    stroke-width: 0;
   }
   to {
     opacity: 0;
+    stroke-width: 0.035;
   }
 }
 
