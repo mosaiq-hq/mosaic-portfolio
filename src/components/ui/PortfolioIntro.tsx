@@ -5,8 +5,8 @@ import { mosaicTilePaths } from '../../lib/mosaicTiles'
 import styles from './PortfolioIntro.module.css'
 
 const sessionKey = 'mosaic-home-intro'
-const waveDelay = 28
-const fadeDuration = 220
+const waveDelay = 17
+const fadeDuration = 175
 const reducedMotion = '(prefers-reduced-motion: reduce)'
 
 function firstVisit() {
