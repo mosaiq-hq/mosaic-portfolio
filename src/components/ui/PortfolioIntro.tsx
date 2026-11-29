@@ -1,4 +1,11 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react'
 import type { RefObject } from 'react'
 import dusk from '../../assets/windows/courtyard-dusk.webp'
 import sunset from '../../assets/windows/courtyard-sunset.webp'
@@ -12,6 +19,7 @@ import styles from './PortfolioIntro.module.css'
 const sessionKey = 'mosaic-home-intro'
 const waveDelay = 17
 const fadeDuration = 175
+const decodeTimeout = 1500
 const reducedMotion = '(prefers-reduced-motion: reduce)'
 
 function firstVisit() {
@@ -26,25 +34,33 @@ function firstVisit() {
 }
 
 // True once the browser has decoded `src`, so the zoom never starts on an empty scene.
-function useDecoded(src: string, enabled: boolean) {
+function useDecoded(src: string, enabled: boolean, onTimeout: () => void) {
   const [decoded, setDecoded] = useState<string | null>(null)
 
   useEffect(() => {
     if (!enabled) return
-    let cancelled = false
+    let settled = false
     const image = new Image()
     image.src = src
+    const timer = window.setTimeout(() => {
+      settled = true
+      onTimeout()
+    }, decodeTimeout)
     // Even if decoding fails, start the intro rather than hang.
     image
       .decode()
       .catch(() => {})
       .then(() => {
-        if (!cancelled) setDecoded(src)
+        if (settled) return
+        settled = true
+        window.clearTimeout(timer)
+        setDecoded(src)
       })
     return () => {
-      cancelled = true
+      settled = true
+      window.clearTimeout(timer)
     }
-  }, [src, enabled])
+  }, [src, enabled, onTimeout])
 
   return decoded === src
 }
@@ -66,7 +82,8 @@ export function PortfolioIntro({
   const maskId = useId()
   const dialog = useRef<HTMLDialogElement>(null)
   const building = useRef<HTMLDivElement>(null)
-  const ready = useDecoded(sceneSrc, playing)
+  const dismiss = useCallback(() => setPlaying(false), [])
+  const ready = useDecoded(sceneSrc, playing, dismiss)
 
   // Must run before the camera hook: the dialog needs layout to be measured.
   useLayoutEffect(() => {
@@ -80,13 +97,12 @@ export function PortfolioIntro({
     scene.showModal()
 
     const motion = window.matchMedia(reducedMotion)
-    const dismiss = () => setPlaying(false)
     motion.addEventListener('change', dismiss)
     return () => {
       motion.removeEventListener('change', dismiss)
       scene.close()
     }
-  }, [playing])
+  }, [playing, dismiss])
 
   useIntroCamera(playing, dialog, building, teamGrid)
 
