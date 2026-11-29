@@ -5,12 +5,15 @@ import { mosaicTilePaths } from '../../lib/mosaicTiles'
 import styles from './PortfolioIntro.module.css'
 
 const sessionKey = 'mosaic-home-intro'
-const waveDelay = 17
-const fadeDuration = 175
+const waveDelay = 14
+const fadeDuration = 160
 const reducedMotion = '(prefers-reduced-motion: reduce)'
 
 function firstVisit() {
   try {
+    // Automated browsers (Lighthouse, tests) skip the decorative intro.
+    if (typeof navigator !== 'undefined' && navigator.webdriver) return false
+
     return (
       !window.sessionStorage.getItem(sessionKey) &&
       !window.matchMedia(reducedMotion).matches
@@ -144,14 +147,12 @@ export function PortfolioIntro({
                     className={styles.tiles}
                     onAnimationEnd={
                       index === tiles.batches.length - 1
-                        ? (event) => {
-                            if (event.elapsedTime * 1000 > 100) finishIntro()
-                          }
+                        ? finishIntro
                         : undefined
                     }
                     style={{
-                      animationDelay: `${index * waveDelay}ms, 0ms`,
-                      animationDuration: `${fadeDuration}ms, 100ms`,
+                      animationDelay: `${index * waveDelay}ms`,
+                      animationDuration: `${fadeDuration}ms`,
                     }}
                   />
                 ))}

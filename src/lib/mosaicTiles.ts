@@ -1,12 +1,14 @@
 // Each path describes one batch of squares. The two workrooms clear first,
 // with nearby tiles breaking away together in small, irregular clusters.
+const approximateTileCount = 180
+
 export function mosaicTilePaths(
   width: number,
   height: number,
   roomX: readonly number[],
   roomY: number,
 ) {
-  const side = Math.max(1, Math.sqrt((width * height) / 520))
+  const side = Math.max(1, Math.sqrt((width * height) / approximateTileCount))
   const columns = Math.ceil(width / side)
   const rows = Math.ceil(height / side)
   const batches = Array.from({ length: 32 }, () => '')
