@@ -19,7 +19,6 @@
 .hero {
   --hero-ink: var(--color-midnight-blue);
 
-  background: var(--page-bg);
   color: var(--hero-ink);
 }
 
@@ -61,6 +60,8 @@
 .heroImage {
   display: block;
   inline-size: 100%;
+  max-inline-size: 100rem;
+  margin-inline: auto;
 }
 
 .actions {
