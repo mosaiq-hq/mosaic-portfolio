@@ -1,11 +1,13 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import heroImage from '../assets/illustrations/hero.webp'
+import darkHeroImage from '../assets/illustrations/hero-panorama-dark.webp'
+import heroImage from '../assets/illustrations/hero-panorama.webp'
 import { PostCard } from '../components/ui/PostCard'
 import { Card } from '../components/ui/Card'
 import { MemberCard } from '../components/ui/MemberCard'
 import { MemberContacts } from '../components/ui/MemberContacts'
 import { ProjectCard } from '../components/ui/ProjectCard'
 import { useLanguage } from '../context/language'
+import { useTheme } from '../context/theme'
 import { members } from '../data/members'
 import { projects } from '../data/projects'
 import { usePageTitle } from '../hooks/usePageTitle'
@@ -20,10 +22,9 @@ export const Route = createFileRoute('/')({
 const copy = {
   en: {
     pageTitle: 'Frontend Portfolio',
-    eyebrow: 'Frontend Development Team',
     title: 'Different pieces.',
     titleEnd: 'One vision.',
-    introduction: 'We’re MOSAIC, a two-person team building frontend projects together.',
+    introduction: 'We’re MOSAIC, a two-person team building projects together.',
     exploreProjects: 'Explore Projects',
     meetTeam: 'Meet the Team',
     team: 'Team and About',
@@ -39,10 +40,9 @@ const copy = {
   },
   fa: {
     pageTitle: 'نمونه‌کار فرانت‌اند',
-    eyebrow: 'تیم توسعهٔ فرانت‌اند',
     title: 'قطعه‌های متفاوت،',
     titleEnd: 'یک چشم‌انداز مشترک.',
-    introduction: 'ما موزاییک هستیم، تیمی دونفره که با هم پروژه‌های فرانت‌اند می‌سازیم.',
+    introduction: 'ما موزاییک هستیم، تیمی دونفره که با هم پروژه می‌سازیم.',
     exploreProjects: 'دیدن پروژه‌ها',
     meetTeam: 'آشنایی با تیم',
     team: 'تیم و دربارهٔ ما',
@@ -63,15 +63,15 @@ const journalPosts = publishedPosts.slice(0, 2)
 
 function HomePage() {
   const { language } = useLanguage()
+  const { theme } = useTheme()
   const text = copy[language]
   const homeMembers = language === 'fa' ? [...members].reverse() : members
   usePageTitle(text.pageTitle)
 
   return (
-    <div className={`${sharedStyles.page} ${styles.home}`}>
-      <Card color="creamAdaptive" className={styles.hero}>
-        <div>
-          <p className={styles.eyebrow}>{text.eyebrow}</p>
+    <>
+      <section className={styles.hero}>
+        <div className={styles.heroCopy}>
           <h1>
             {text.title}{' '}
             <span>{text.titleEnd}</span>
@@ -82,59 +82,67 @@ function HomePage() {
             <Link to="/team" className={styles.secondaryLink}>{text.meetTeam}</Link>
           </div>
         </div>
-        <img className={styles.heroImage} src={heroImage} alt="" width="1000" height="667" />
-      </Card>
+        <img
+          className={styles.heroImage}
+          src={theme === 'dark' ? darkHeroImage : heroImage}
+          alt=""
+          width="2172"
+          height="652"
+        />
+      </section>
 
-      <section aria-labelledby="home-team">
-        <h2 id="home-team" className={styles.sectionTitle}>{text.team}</h2>
-        <div className={`${styles.grid} ${styles.teamGrid}`}>
-          {homeMembers.map((member) => (
-            <MemberCard
-              key={member.slug}
-              className={styles.visualCard}
-              member={member}
-              compact
-            />
-          ))}
-          <Card color="midnight" className={`${styles.feature} ${styles.about}`}>
-            <h3>{text.about}</h3>
-            <p>{text.aboutText}</p>
-            <Link to="/team">{text.meetTeam}</Link>
+      <div className={`${sharedStyles.page} ${styles.home}`}>
+        <section aria-labelledby="home-team">
+          <h2 id="home-team" className={styles.sectionTitle}>{text.team}</h2>
+          <div className={`${styles.grid} ${styles.teamGrid}`}>
+            {homeMembers.map((member) => (
+              <MemberCard
+                key={member.slug}
+                className={styles.visualCard}
+                member={member}
+                compact
+              />
+            ))}
+            <Card color="midnight" className={`${styles.feature} ${styles.about}`}>
+              <h3>{text.about}</h3>
+              <p>{text.aboutText}</p>
+              <Link to="/team">{text.meetTeam}</Link>
+            </Card>
+          </div>
+        </section>
+
+        <section aria-labelledby="home-projects">
+          <div className={styles.sectionHeader}>
+            <h2 id="home-projects" className={styles.sectionTitle}>{text.projects}</h2>
+            <Link to="/projects" search={{}}>{text.allProjects}</Link>
+          </div>
+          <div className={`${styles.grid} ${styles.projectGrid}`}>
+            {selectedProjects.map((project) => (
+              <ProjectCard key={project.slug} project={project} compact />
+            ))}
+          </div>
+        </section>
+
+        <div className={`${styles.grid} ${styles.closingGrid}`}>
+          <Card color="darkGreen" className={styles.feature}>
+            <h2>{text.journal}</h2>
+            <p>{text.journalText}</p>
+            <Link to="/blog">{text.visitJournal}</Link>
+            {journalPosts.length > 0 && (
+              <div className={styles.articles}>
+                {journalPosts.map((post) => (
+                  <PostCard key={post.slug} post={post} />
+                ))}
+              </div>
+            )}
+          </Card>
+          <Card color="midnight" className={`${styles.feature} ${styles.contact}`}>
+            <h2>{text.contact}</h2>
+            <p>{text.contactText}</p>
+            <MemberContacts />
           </Card>
         </div>
-      </section>
-
-      <section aria-labelledby="home-projects">
-        <div className={styles.sectionHeader}>
-          <h2 id="home-projects" className={styles.sectionTitle}>{text.projects}</h2>
-          <Link to="/projects" search={{}}>{text.allProjects}</Link>
-        </div>
-        <div className={`${styles.grid} ${styles.projectGrid}`}>
-          {selectedProjects.map((project) => (
-            <ProjectCard key={project.slug} project={project} compact />
-          ))}
-        </div>
-      </section>
-
-      <div className={`${styles.grid} ${styles.closingGrid}`}>
-        <Card color="darkGreen" className={styles.feature}>
-          <h2>{text.journal}</h2>
-          <p>{text.journalText}</p>
-          <Link to="/blog">{text.visitJournal}</Link>
-          {journalPosts.length > 0 && (
-            <div className={styles.articles}>
-              {journalPosts.map((post) => (
-                <PostCard key={post.slug} post={post} />
-              ))}
-            </div>
-          )}
-        </Card>
-        <Card color="midnight" className={`${styles.feature} ${styles.contact}`}>
-          <h2>{text.contact}</h2>
-          <p>{text.contactText}</p>
-          <MemberContacts />
-        </Card>
       </div>
-    </div>
+    </>
   )
 }
