@@ -71,12 +71,12 @@ function HomePage() {
   return (
     <>
       <section className={styles.hero}>
-        <div className={styles.heroCopy}>
+        <div className={`${sharedStyles.page} ${styles.heroContent}`}>
           <h1>
             {text.title}{' '}
             <span>{text.titleEnd}</span>
           </h1>
-          <p className={styles.introduction}>{text.introduction}</p>
+          <p>{text.introduction}</p>
           <div className={`${sharedStyles.buttonGroup} ${styles.actions}`}>
             <Link to="/projects" className={styles.primaryLink}>{text.exploreProjects}</Link>
             <Link to="/team" className={styles.secondaryLink}>{text.meetTeam}</Link>

@@ -1,6 +1,6 @@
 .home {
   gap: clamp(var(--space-8), 5vw, 4rem);
-  --page-padding: var(--space-8) var(--space-4);
+  --page-padding: var(--space-6) var(--space-4) var(--space-8);
 }
 
 .home a {
@@ -13,20 +13,28 @@
 
   background: var(--page-bg);
   color: var(--hero-ink);
-  text-align: center;
 }
 
 :global([data-theme='dark']) .hero {
   --hero-ink: var(--color-buttermilk);
 }
 
-.heroCopy {
-  padding: clamp(var(--space-6), 4vw, 3rem) var(--space-4) var(--space-3);
+.heroContent {
+  --page-padding: clamp(var(--space-6), 3vw, 2.5rem) var(--space-4) var(--space-2);
+
+  justify-items: center;
+  gap: var(--space-3);
+  text-align: center;
+}
+
+.heroContent > p {
+  max-inline-size: 58ch;
+  text-wrap: pretty;
 }
 
 .hero h1 {
-  margin-block: var(--space-2) var(--space-4);
   font-size: clamp(var(--font-size-xl), 5vw, 3.625rem);
+  text-wrap: balance;
 }
 
 .hero h1:lang(fa) {
@@ -42,11 +50,6 @@
   font-style: italic;
 }
 
-.introduction {
-  max-inline-size: 60ch;
-  margin-inline: auto;
-}
-
 .heroImage {
   display: block;
   inline-size: 100%;
@@ -58,7 +61,6 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: var(--space-2) var(--space-3);
-  margin-block-start: var(--space-6);
 }
 
 .actions a {
