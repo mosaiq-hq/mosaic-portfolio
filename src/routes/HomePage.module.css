@@ -1,19 +1,14 @@
-:global(html):has(.home) {
+:global(html):has(.homeLayout) {
   scrollbar-gutter: stable;
+}
+
+.homeLayout:has(> dialog[open]) > .hero {
+  display: none;
 }
 
 .home {
   gap: clamp(var(--space-8), 5vw, 4rem);
-  --page-padding: var(--space-8) var(--space-4);
-}
-
-.sections {
-  display: grid;
-  gap: inherit;
-}
-
-.home:has(> dialog[open]) .heroSlot {
-  display: none;
+  --page-padding: var(--space-6) var(--space-4) var(--space-8);
 }
 
 .home a {
@@ -21,23 +16,33 @@
   text-underline-offset: 0.2em;
 }
 
-.home .hero {
-  --card-padding: clamp(var(--space-4), 4vw, 3rem);
+.hero {
+  --hero-ink: var(--color-midnight-blue);
 
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: center;
-  gap: var(--space-4);
+  background: var(--page-bg);
+  color: var(--hero-ink);
 }
 
-.hero .eyebrow {
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-bold);
+:global([data-theme='dark']) .hero {
+  --hero-ink: var(--color-buttermilk);
+}
+
+.heroContent {
+  --page-padding: clamp(var(--space-6), 3vw, 2.5rem) var(--space-4) var(--space-2);
+
+  justify-items: center;
+  gap: var(--space-3);
+  text-align: center;
+}
+
+.heroContent > p {
+  max-inline-size: 58ch;
+  text-wrap: pretty;
 }
 
 .hero h1 {
-  margin-block: var(--space-2) var(--space-4);
   font-size: clamp(var(--font-size-xl), 5vw, 3.625rem);
+  text-wrap: balance;
 }
 
 .hero h1:lang(fa) {
@@ -53,37 +58,33 @@
   font-style: italic;
 }
 
-.introduction {
-  max-inline-size: 43ch;
-}
-
 .heroImage {
   display: block;
   inline-size: 100%;
-  max-inline-size: 32rem;
-  justify-self: center;
 }
 
 .actions {
-  --button-border-color: var(--card-text);
+  --button-border-color: var(--hero-ink);
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: var(--space-2) var(--space-3);
-  margin-block-start: var(--space-6);
 }
 
 .actions a {
+  color: inherit;
+  font-weight: var(--font-weight-semibold);
   text-decoration: none;
   transition: box-shadow 150ms ease;
 }
 
 .actions .primaryLink {
-  background: var(--card-text);
-  color: var(--card-bg);
+  background: var(--hero-ink);
+  color: var(--page-bg);
 }
 
 .actions :is(.primaryLink, .secondaryLink):hover {
-  box-shadow: 0 0 0 2px var(--card-text);
+  box-shadow: 0 0 0 2px var(--hero-ink);
 }
 
 .sectionHeader {
@@ -182,7 +183,6 @@
 }
 
 @media (max-width: 44rem) {
-  .home .hero,
   .projectGrid,
   .closingGrid {
     grid-template-columns: minmax(0, 1fr);
@@ -198,10 +198,6 @@
 
   .home .visualCard h3 {
     font-size: clamp(1rem, 4vw, var(--font-size-lg));
-  }
-
-  .heroImage {
-    max-inline-size: 25rem;
   }
 }
 

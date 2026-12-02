@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { useRef } from 'react'
-import heroImage from '../assets/illustrations/hero.webp'
+import darkHeroImage from '../assets/illustrations/hero-panorama-dark.webp'
+import heroImage from '../assets/illustrations/hero-panorama.webp'
 import { PortfolioIntro } from '../components/ui/PortfolioIntro'
 import { PostCard } from '../components/ui/PostCard'
 import { Card } from '../components/ui/Card'
@@ -8,6 +9,7 @@ import { MemberCard } from '../components/ui/MemberCard'
 import { MemberContacts } from '../components/ui/MemberContacts'
 import { ProjectCard } from '../components/ui/ProjectCard'
 import { useLanguage } from '../context/language'
+import { useTheme } from '../context/theme'
 import { members } from '../data/members'
 import { projects } from '../data/projects'
 import { usePageTitle } from '../hooks/usePageTitle'
@@ -22,10 +24,9 @@ export const Route = createFileRoute('/')({
 const copy = {
   en: {
     pageTitle: 'Frontend Portfolio',
-    eyebrow: 'Frontend Development Team',
     title: 'Different pieces.',
     titleEnd: 'One vision.',
-    introduction: 'We’re MOSAIC, a two-person team building frontend projects together.',
+    introduction: 'We’re MOSAIC, a two-person team building projects together.',
     exploreProjects: 'Explore Projects',
     meetTeam: 'Meet the Team',
     team: 'Team and About',
@@ -41,10 +42,9 @@ const copy = {
   },
   fa: {
     pageTitle: 'نمونه‌کار فرانت‌اند',
-    eyebrow: 'تیم توسعهٔ فرانت‌اند',
     title: 'قطعه‌های متفاوت،',
     titleEnd: 'یک چشم‌انداز مشترک.',
-    introduction: 'ما موزاییک هستیم، تیمی دونفره که با هم پروژه‌های فرانت‌اند می‌سازیم.',
+    introduction: 'ما موزاییک هستیم، تیمی دونفره که با هم پروژه می‌سازیم.',
     exploreProjects: 'دیدن پروژه‌ها',
     meetTeam: 'آشنایی با تیم',
     team: 'تیم و دربارهٔ ما',
@@ -65,7 +65,8 @@ const journalPosts = publishedPosts.slice(0, 2)
 
 function HomePage() {
   const { language } = useLanguage()
-  const heroSlot = useRef<HTMLElement>(null)
+  const { theme } = useTheme()
+  const heroSection = useRef<HTMLElement>(null)
   const sections = useRef<HTMLDivElement>(null)
   const teamGrid = useRef<HTMLDivElement>(null)
   const text = copy[language]
@@ -73,7 +74,7 @@ function HomePage() {
   usePageTitle(text.pageTitle)
 
   function revealHero(teamTop: number) {
-    const hero = heroSlot.current
+    const hero = heroSection.current
     const content = sections.current
     if (!hero || !content || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
@@ -87,7 +88,7 @@ function HomePage() {
       { transform: 'translateY(0)' },
     ], timing)
 
-    // Let the team start making space before the full card comes into view.
+    // Let the team start making space before the hero comes into view.
     hero.animate([
       { opacity: 0, transform: 'translateY(-8px)' },
       { opacity: 1, transform: 'translateY(0)' },
@@ -95,26 +96,29 @@ function HomePage() {
   }
 
   return (
-    <div className={`${sharedStyles.page} ${styles.home}`}>
-      <section ref={heroSlot} className={styles.heroSlot} aria-labelledby="home-hero">
-        <Card color="creamAdaptive" className={styles.hero}>
-          <div>
-            <p className={styles.eyebrow}>{text.eyebrow}</p>
-            <h1 id="home-hero">
-              {text.title}{' '}
-              <span>{text.titleEnd}</span>
-            </h1>
-            <p className={styles.introduction}>{text.introduction}</p>
-            <div className={`${sharedStyles.buttonGroup} ${styles.actions}`}>
-              <Link to="/projects" className={styles.primaryLink}>{text.exploreProjects}</Link>
-              <Link to="/team" className={styles.secondaryLink}>{text.meetTeam}</Link>
-            </div>
+    <div className={styles.homeLayout}>
+      <section ref={heroSection} className={styles.hero} aria-labelledby="home-hero">
+        <div className={`${sharedStyles.page} ${styles.heroContent}`}>
+          <h1 id="home-hero">
+            {text.title}{' '}
+            <span>{text.titleEnd}</span>
+          </h1>
+          <p>{text.introduction}</p>
+          <div className={`${sharedStyles.buttonGroup} ${styles.actions}`}>
+            <Link to="/projects" className={styles.primaryLink}>{text.exploreProjects}</Link>
+            <Link to="/team" className={styles.secondaryLink}>{text.meetTeam}</Link>
           </div>
-          <img className={styles.heroImage} src={heroImage} alt="" width="1000" height="667" />
-        </Card>
+        </div>
+        <img
+          className={styles.heroImage}
+          src={theme === 'dark' ? darkHeroImage : heroImage}
+          alt=""
+          width="2172"
+          height="652"
+        />
       </section>
 
-      <div className={styles.sections} ref={sections}>
+      <div ref={sections} className={`${sharedStyles.page} ${styles.home}`}>
         <section aria-labelledby="home-team">
           <h2 id="home-team" className={styles.sectionTitle}>{text.team}</h2>
           <div ref={teamGrid} className={`${styles.grid} ${styles.teamGrid}`}>
