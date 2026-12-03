@@ -1,3 +1,4 @@
+import { samplePost } from './data/fixtures'
 import { createMemoryHistory, createRouter } from '@tanstack/react-router'
 import { expect, test } from 'vitest'
 import { filterProjects } from './lib/projectFilters'
@@ -13,9 +14,9 @@ test.each([
     params: { slug: 'mosaic-portfolio' },
   },
   {
-    pathname: '/blog/why-a-shared-data-model',
+    pathname: `/blog/${samplePost.slug}`,
     routeId: '/blog/$slug',
-    params: { slug: 'why-a-shared-data-model' },
+    params: { slug: samplePost.slug },
   },
   { pathname: '/team', routeId: '/team/', params: {} },
   { pathname: '/projects', routeId: '/projects/', params: {} },

@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { expect, test, vi } from 'vitest'
 import { LanguageContext } from './context/language'
 import { ThemeContext } from './context/theme'
-import { sampleMember } from './data/fixtures'
+import { sampleMember, samplePost } from './data/fixtures'
 import { members } from './data/members'
 import { posts } from './data/posts'
 import { mosaicProjectSlug, projects } from './data/projects'
@@ -121,7 +121,7 @@ test('links Homepage and Footer content to the shared public profiles and projec
   const repository = getProject(mosaicProjectSlug)?.repositoryUrl
   expect(repository).toBeDefined()
   expect(footer).toContain(`href="${repository}"`)
-  expect(main).not.toContain('href="/blog/why-a-shared-data-model"')
+  expect(main).not.toContain(`href="/blog/${samplePost.slug}"`)
   expect(markup).not.toContain('sara@example.com')
 })
 
@@ -142,7 +142,7 @@ test('lists each published article with its author and date and excludes drafts'
     expect(card).toContain(`aria-label="خواندن مقاله · ${post.title.fa}"`)
   }
 
-  for (const draft of posts.filter((post) => post.status === 'draft')) {
+  for (const draft of [samplePost, ...posts.filter((post) => post.status === 'draft')]) {
     expect(markup).not.toContain(`href="/blog/${draft.slug}"`)
   }
 })
@@ -176,7 +176,7 @@ test('shows article tags, localized reading time, and only other published posts
   expect(details).toContain(`href="/team/${first.authorSlug}"`)
   expect(related).toContain(`href="/blog/${second.slug}"`)
   expect(related).not.toContain(`href="/blog/${first.slug}"`)
-  expect(related).not.toContain('why-a-shared-data-model')
+  expect(related).not.toContain(samplePost.slug)
 })
 
 test.each(projects)('renders the project details and available links for $slug', async (project) => {
@@ -222,7 +222,7 @@ test.each(members)('renders the shared résumé for $slug', async (member) => {
 
 test.each([
   '/team/missing', '/projects/missing', '/blog/missing', '/missing-page',
-  `/team/${sampleMember.slug}`, '/blog/why-a-shared-data-model',
+  `/team/${sampleMember.slug}`, `/blog/${samplePost.slug}`,
 ])('renders the root layout and a 404 for %s', async (pathname) => {
   const markup = await renderRoute(pathname)
   const main = markup.match(/<main\b[\s\S]*?<\/main>/)?.[0]

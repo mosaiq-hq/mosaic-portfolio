@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { sampleMember } from './fixtures'
+import { sampleMember, samplePost } from './fixtures'
 import { members } from './members'
 import { posts } from './posts'
 import { projects } from './projects'
@@ -17,10 +17,8 @@ test('project contributors and post authors resolve to members', () => {
   }
 })
 
-test('keeps the upcoming article as a draft with its sample author', () => {
-  const draft = posts.find((post) => post.slug === 'why-a-shared-data-model')
-
-  expect(draft).toMatchObject({ status: 'draft', authorSlug: sampleMember.slug })
+test('keeps the sample author and article out of public data', () => {
+  expect(posts.some((post) => post.slug === samplePost.slug)).toBe(false)
   expect(members.some((member) => member.slug === sampleMember.slug)).toBe(false)
 })
 
