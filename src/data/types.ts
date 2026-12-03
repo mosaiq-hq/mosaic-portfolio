@@ -8,6 +8,7 @@ export type CardColor =
   | 'marigold'
   | 'darkGreen'
   | 'berry'
+  | 'pink'
   | 'cream'
   | 'creamAdaptive'
   | 'magenta'
@@ -64,6 +65,7 @@ export type ProjectFilters = { q?: string; member?: string; tag?: string }
 
 export type Post = {
   status: 'draft' | 'published'
+  featured?: boolean
   slug: string
   title: Localized
   summary: Localized

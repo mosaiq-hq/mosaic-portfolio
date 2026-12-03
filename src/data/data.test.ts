@@ -24,6 +24,15 @@ test('keeps the upcoming article as a draft with its sample author', () => {
   expect(members.some((member) => member.slug === sampleMember.slug)).toBe(false)
 })
 
+test('provides at least four published articles with every member represented and at most one featured', () => {
+  const published = posts.filter((post) => post.status === 'published')
+  const authors = new Set(published.map((post) => post.authorSlug))
+
+  expect(published.length).toBeGreaterThanOrEqual(4)
+  expect(authors).toEqual(new Set(members.map((member) => member.slug)))
+  expect(published.filter((post) => post.featured).length).toBeLessThanOrEqual(1)
+})
+
 test.each([
   ['members', members],
   ['projects', projects],
@@ -40,6 +49,7 @@ test('provides Persian and English names and titles', () => {
     ...members.map((member) => member.name),
     ...projects.map((project) => project.title),
     ...posts.map((post) => post.title),
+    ...posts.map((post) => post.summary),
   ]
 
   for (const label of labels) {

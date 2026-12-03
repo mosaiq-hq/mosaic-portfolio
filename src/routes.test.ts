@@ -2,6 +2,7 @@ import { createMemoryHistory, createRouter } from '@tanstack/react-router'
 import { expect, test } from 'vitest'
 import { filterProjects } from './lib/projectFilters'
 import { projects } from './data/projects'
+import { postsBy } from './lib/relations'
 import { routeTree } from './routeTree.gen'
 
 test.each([
@@ -36,7 +37,7 @@ test.each([
   ['/team/alireza', {
     member: { slug: 'alireza' },
     projects: [{ slug: 'shard-market' }, { slug: 'mosaic-portfolio' }],
-    posts: [],
+    posts: postsBy('alireza').map(({ slug }) => ({ slug })),
   }],
   ['/projects/mosaic-portfolio', {
     project: { slug: 'mosaic-portfolio' },

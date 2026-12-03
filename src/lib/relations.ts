@@ -3,7 +3,10 @@ import { posts } from '../data/posts'
 import { projects } from '../data/projects'
 import type { Project } from '../data/types'
 
-export const publishedPosts = posts.filter((post) => post.status === 'published')
+export const publishedPosts = posts
+  .filter((post) => post.status === 'published')
+  .sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured))
+    || b.publishedAt.localeCompare(a.publishedAt))
 
 export const getMember = (slug: string) => members.find((member) => member.slug === slug)
 export const getProject = (slug: string) => projects.find((project) => project.slug === slug)
