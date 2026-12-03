@@ -51,19 +51,10 @@
   --card-accent: var(--card-text);
 }
 
-.card:is([data-color='cream'], [data-color='creamAdaptive']) {
+.card[data-color='cream'] {
   --card-bg: var(--color-buttermilk);
   --card-text: var(--color-midnight-blue);
   --card-accent: var(--card-text);
-}
-
-.card[data-color='creamAdaptive'] {
-  --card-accent: var(--card-bg);
-}
-
-:global([data-theme='dark']) .card[data-color='creamAdaptive'] {
-  --card-bg: var(--color-midnight-blue);
-  --card-text: var(--color-buttermilk);
 }
 
 .card[data-color='orange'] {
