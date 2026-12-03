@@ -159,7 +159,7 @@ function ResumePage() {
         ) : <p>{text.noProjects}</p>}
       </section>
 
-      <Card color="berry" className={styles.card}>
+      <Card color="berry" className={`${styles.card} ${styles.full}`}>
         <section>
           <h2>{text.articles}</h2>
           {posts.length ? (

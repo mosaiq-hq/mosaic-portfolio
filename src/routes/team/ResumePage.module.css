@@ -111,7 +111,11 @@
 }
 
 .related {
+  --card-padding: var(--space-4);
+  --post-cover-fit: contain;
+
   display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
   gap: var(--space-4);
 }
 
@@ -207,6 +211,7 @@
 
   .hero,
   .projectGrid > li,
+  .related > *,
   .entries > li {
     break-inside: avoid;
   }
@@ -215,7 +220,8 @@
     max-inline-size: 7rem;
   }
 
-  .projectGrid {
+  .projectGrid,
+  .related {
     display: block;
   }
 

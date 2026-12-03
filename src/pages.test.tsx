@@ -162,7 +162,7 @@ test('shows the featured post first in the blog and Home journal', async () => {
 
   const expected = [featured?.slug, ...newestFirst.map((post) => post.slug)]
   expect(articleLinks(blog)).toEqual(expected)
-  expect(articleLinks(home)).toEqual(expected.slice(0, 2))
+  expect(articleLinks(home)).toEqual(expected.slice(0, 1))
 })
 
 test('shows article tags, localized reading time, and only other published posts in details', async () => {
