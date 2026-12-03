@@ -9,7 +9,6 @@ export type CardColor =
   | 'darkGreen'
   | 'berry'
   | 'cream'
-  | 'creamAdaptive'
   | 'magenta'
   | 'orange'
   | 'forestGreen'
