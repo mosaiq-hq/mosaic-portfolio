@@ -1,3 +1,11 @@
+:global(html):has(.homeLayout) {
+  scrollbar-gutter: stable;
+}
+
+.homeLayout:has(> dialog[open]) > .hero {
+  display: none;
+}
+
 .home {
   gap: clamp(var(--space-8), 5vw, 4rem);
   --page-padding: var(--space-6) var(--space-4) var(--space-8);
@@ -177,8 +185,21 @@
 }
 
 @media (max-width: 44rem) {
-  .grid {
+  .projectGrid,
+  .closingGrid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home .visualCard {
+    --card-padding: clamp(0.5rem, 2.8vw, 1rem);
+  }
+
+  .teamGrid {
+    gap: var(--space-2);
+  }
+
+  .home .visualCard h3 {
+    font-size: clamp(1rem, 4vw, var(--font-size-lg));
   }
 }
 

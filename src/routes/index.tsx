@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
+import { useRef } from 'react'
 import darkHeroImage from '../assets/illustrations/hero-panorama-dark.webp'
 import heroImage from '../assets/illustrations/hero-panorama.webp'
+import { PortfolioIntro } from '../components/ui/PortfolioIntro'
 import { PostCard } from '../components/ui/PostCard'
 import { Card } from '../components/ui/Card'
 import { MemberCard } from '../components/ui/MemberCard'
@@ -64,15 +66,40 @@ const journalPosts = publishedPosts.slice(0, 2)
 function HomePage() {
   const { language } = useLanguage()
   const { theme } = useTheme()
+  const heroSection = useRef<HTMLElement>(null)
+  const sections = useRef<HTMLDivElement>(null)
+  const teamGrid = useRef<HTMLDivElement>(null)
   const text = copy[language]
   const homeMembers = language === 'fa' ? [...members].reverse() : members
   usePageTitle(text.pageTitle)
 
+  function revealHero(teamTop: number) {
+    const hero = heroSection.current
+    const content = sections.current
+    if (!hero || !content || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    // Closing the dialog restores the final layout. Slide the team from its
+    // previous position while the same motion uncovers the hero above it.
+    if (!teamGrid.current) return
+    const distance = teamGrid.current.getBoundingClientRect().top - teamTop
+    const timing = { duration: 360, easing: 'cubic-bezier(.22,.8,.25,1)' }
+    content.animate([
+      { transform: `translateY(-${distance}px)` },
+      { transform: 'translateY(0)' },
+    ], timing)
+
+    // Let the team start making space before the hero comes into view.
+    hero.animate([
+      { opacity: 0, transform: 'translateY(-8px)' },
+      { opacity: 1, transform: 'translateY(0)' },
+    ], { duration: 220, delay: 140, easing: 'ease-in-out', fill: 'backwards' })
+  }
+
   return (
-    <>
-      <section className={styles.hero}>
+    <div className={styles.homeLayout}>
+      <section ref={heroSection} className={styles.hero} aria-labelledby="home-hero">
         <div className={`${sharedStyles.page} ${styles.heroContent}`}>
-          <h1>
+          <h1 id="home-hero">
             {text.title}{' '}
             <span>{text.titleEnd}</span>
           </h1>
@@ -91,10 +118,10 @@ function HomePage() {
         />
       </section>
 
-      <div className={`${sharedStyles.page} ${styles.home}`}>
+      <div ref={sections} className={`${sharedStyles.page} ${styles.home}`}>
         <section aria-labelledby="home-team">
           <h2 id="home-team" className={styles.sectionTitle}>{text.team}</h2>
-          <div className={`${styles.grid} ${styles.teamGrid}`}>
+          <div ref={teamGrid} className={`${styles.grid} ${styles.teamGrid}`}>
             {homeMembers.map((member) => (
               <MemberCard
                 key={member.slug}
@@ -143,6 +170,7 @@ function HomePage() {
           </Card>
         </div>
       </div>
-    </>
+      <PortfolioIntro teamGrid={teamGrid} onReveal={revealHero} />
+    </div>
   )
 }
