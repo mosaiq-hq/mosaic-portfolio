@@ -61,7 +61,7 @@ function PostDetailsPage() {
           {post.cover && <img className={styles.cover} src={post.cover.src} alt={post.cover.alt[language]} />}
         </Card>
 
-        <div className={styles.reading}>
+        <div>
           <div className={styles.author}>
             {author.portrait && (
               <img src={author.portrait.src} alt={author.portrait.alt[language]} />

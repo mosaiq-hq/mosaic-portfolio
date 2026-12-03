@@ -62,12 +62,6 @@
   border-radius: var(--radius-md);
 }
 
-.reading {
-  inline-size: 100%;
-  max-inline-size: 46rem;
-  margin-inline: auto;
-}
-
 .author {
   display: flex;
   flex-wrap: wrap;
