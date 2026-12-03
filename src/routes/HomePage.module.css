@@ -156,17 +156,22 @@
   gap: var(--space-3);
 }
 
-.feature :is(h2, h3) {
+.feature > :is(h2, h3) {
   font-size: clamp(var(--font-size-lg), 4vw, var(--font-size-xl));
 }
 
 .closingGrid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
 }
 
-.articles {
-  display: grid;
-  gap: var(--space-4);
+.articlePreview {
+  --card-padding: var(--space-4);
+  --post-columns: clamp(4rem, 8vw, 6rem) minmax(0, 1fr);
+  --post-cover-ratio: 4 / 5;
+  --post-cover-fit: contain;
+  --post-title-size: var(--font-size-lg);
+
   inline-size: 100%;
 }
 

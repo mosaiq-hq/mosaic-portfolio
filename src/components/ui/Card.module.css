@@ -68,3 +68,9 @@
   --card-text: var(--color-burgundy);
   --card-accent: var(--card-text);
 }
+
+.card[data-color='pink'] {
+  --card-bg: var(--color-soft-pink);
+  --card-text: var(--color-burgundy);
+  --card-accent: var(--card-text);
+}

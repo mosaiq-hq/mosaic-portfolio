@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { sampleMember } from './fixtures'
+import { sampleMember, samplePost } from './fixtures'
 import { members } from './members'
 import { posts } from './posts'
 import { projects } from './projects'
@@ -17,11 +17,18 @@ test('project contributors and post authors resolve to members', () => {
   }
 })
 
-test('keeps the upcoming article as a draft with its sample author', () => {
-  const draft = posts.find((post) => post.slug === 'why-a-shared-data-model')
-
-  expect(draft).toMatchObject({ status: 'draft', authorSlug: sampleMember.slug })
+test('keeps the sample author and article out of public data', () => {
+  expect(posts.some((post) => post.slug === samplePost.slug)).toBe(false)
   expect(members.some((member) => member.slug === sampleMember.slug)).toBe(false)
+})
+
+test('provides at least four published articles with every member represented and at most one featured', () => {
+  const published = posts.filter((post) => post.status === 'published')
+  const authors = new Set(published.map((post) => post.authorSlug))
+
+  expect(published.length).toBeGreaterThanOrEqual(4)
+  expect(authors).toEqual(new Set(members.map((member) => member.slug)))
+  expect(published.filter((post) => post.featured).length).toBeLessThanOrEqual(1)
 })
 
 test.each([
@@ -40,6 +47,7 @@ test('provides Persian and English names and titles', () => {
     ...members.map((member) => member.name),
     ...projects.map((project) => project.title),
     ...posts.map((post) => post.title),
+    ...posts.map((post) => post.summary),
   ]
 
   for (const label of labels) {

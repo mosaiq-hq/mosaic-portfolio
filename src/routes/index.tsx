@@ -61,7 +61,7 @@ const copy = {
 }
 
 const selectedProjects = projects.filter((project) => project.featured)
-const journalPosts = publishedPosts.slice(0, 2)
+const [journalPost] = publishedPosts
 
 function HomePage() {
   const { language } = useLanguage()
@@ -155,11 +155,9 @@ function HomePage() {
             <h2>{text.journal}</h2>
             <p>{text.journalText}</p>
             <Link to="/blog">{text.visitJournal}</Link>
-            {journalPosts.length > 0 && (
-              <div className={styles.articles}>
-                {journalPosts.map((post) => (
-                  <PostCard key={post.slug} post={post} />
-                ))}
+            {journalPost && (
+              <div className={styles.articlePreview}>
+                <PostCard post={journalPost} />
               </div>
             )}
           </Card>

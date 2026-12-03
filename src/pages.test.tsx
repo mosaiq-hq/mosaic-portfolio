@@ -3,11 +3,13 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { expect, test, vi } from 'vitest'
 import { LanguageContext } from './context/language'
 import { ThemeContext } from './context/theme'
-import { sampleMember } from './data/fixtures'
+import { sampleMember, samplePost } from './data/fixtures'
 import { members } from './data/members'
+import { posts } from './data/posts'
 import { mosaicProjectSlug, projects } from './data/projects'
-import type { Post, ProjectFilters } from './data/types'
-import { getProject, membersOf, postsBy, projectsOf, publishedPosts } from './lib/relations'
+import type { ProjectFilters } from './data/types'
+import { formatDate } from './lib/formatDate'
+import { getMember, getProject, membersOf, postsBy, projectsOf, publishedPosts } from './lib/relations'
 import { routeTree } from './routeTree.gen'
 
 async function renderRoute(pathname: string, projectFilters?: ProjectFilters) {
@@ -119,48 +121,62 @@ test('links Homepage and Footer content to the shared public profiles and projec
   const repository = getProject(mosaicProjectSlug)?.repositoryUrl
   expect(repository).toBeDefined()
   expect(footer).toContain(`href="${repository}"`)
-  expect(main).not.toContain('href="/blog/why-a-shared-data-model"')
+  expect(main).not.toContain(`href="/blog/${samplePost.slug}"`)
   expect(markup).not.toContain('sara@example.com')
 })
 
-test('shows four coming-soon cards without publishing the sample article', async () => {
+test('lists each published article with its author and date and excludes drafts', async () => {
   const markup = await renderRoute('/blog')
+  const cards = markup.match(/<li><div[\s\S]*?<\/div><\/li>/g) ?? []
+  const published = posts.filter((post) => post.status === 'published')
 
-  for (const number of ['۱', '۲', '۳', '۴']) {
-    expect(markup).toContain(`<h2>مقاله ${number}</h2>`)
+  expect(cards).toHaveLength(published.length)
+
+  for (const post of published) {
+    const card = cards.find((entry) => entry.includes(`href="/blog/${post.slug}"`))
+    const author = getMember(post.authorSlug)
+
+    expect(author).toBeDefined()
+    expect(card).toContain(`<bdi>${author?.name.fa}</bdi>`)
+    expect(card).toContain(`<bdi>${formatDate(post.publishedAt, 'fa')}</bdi>`)
+    expect(card).toContain(`aria-label="خواندن مقاله · ${post.title.fa}"`)
   }
-  expect(markup.match(/>به‌زودی<\/p>/g)).toHaveLength(4)
-  expect(markup).not.toContain('href="/blog/')
-  expect(markup).not.toContain('چرا از مدل دادهٔ مشترک استفاده می‌کنیم؟')
+
+  for (const draft of [samplePost, ...posts.filter((post) => post.status === 'draft')]) {
+    expect(markup).not.toContain(`href="/blog/${draft.slug}"`)
+  }
 })
 
-test('shows tags in the blog list and links only to other published posts in details', async () => {
-  const first: Post = {
-    status: 'published',
-    slug: 'test-first-post',
-    title: { en: 'First post', fa: 'نوشته اول' },
-    summary: { en: 'Summary', fa: 'خلاصه' },
-    body: { en: 'Text', fa: 'متن' },
-    authorSlug: 'baran',
-    publishedAt: '2026-11-27',
-    tags: ['typescript'],
-  }
-  const second: Post = { ...first, slug: 'test-second-post', title: { en: 'Second post', fa: 'نوشته دوم' } }
-  const originalLength = publishedPosts.length
-  publishedPosts.push(first, second)
+test('shows the featured post first in the blog and Home journal', async () => {
+  const featured = posts.at(-1)
+  expect(featured).toMatchObject({ status: 'published', featured: true })
+  const newestFirst = posts
+    .filter((post) => post.status === 'published' && !post.featured)
+    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
+  expect(newestFirst[0].publishedAt > (featured?.publishedAt ?? '')).toBe(true)
 
-  try {
-    const list = await renderRoute('/blog')
-    expect(list).toContain('<bdi lang="en">typescript</bdi>')
+  const blog = await renderRoute('/blog')
+  const home = await renderRoute('/')
+  const articleLinks = (markup: string) =>
+    Array.from(markup.matchAll(/href="\/blog\/([^"]+)"/g), (match) => match[1])
 
-    const details = await renderRoute(`/blog/${first.slug}`)
-    const related = details.match(/<section aria-labelledby="other-posts"[\s\S]*?<\/section>/)?.[0]
-    expect(related).toContain(`href="/blog/${second.slug}"`)
-    expect(related).not.toContain(`href="/blog/${first.slug}"`)
-    expect(related).not.toContain('why-a-shared-data-model')
-  } finally {
-    publishedPosts.splice(originalLength)
-  }
+  const expected = [featured?.slug, ...newestFirst.map((post) => post.slug)]
+  expect(articleLinks(blog)).toEqual(expected)
+  expect(articleLinks(home)).toEqual(expected.slice(0, 1))
+})
+
+test('shows article tags, localized reading time, and only other published posts in details', async () => {
+  const [first, second] = publishedPosts
+  const list = await renderRoute('/blog')
+  expect(list).toContain(`<bdi lang="en">${first.tags[0]}</bdi>`)
+
+  const details = await renderRoute(`/blog/${first.slug}`)
+  const related = details.match(/<section aria-labelledby="other-posts"[\s\S]*?<\/section>/)?.[0]
+  expect(details).toContain('حدود ۱ دقیقه')
+  expect(details).toContain(`href="/team/${first.authorSlug}"`)
+  expect(related).toContain(`href="/blog/${second.slug}"`)
+  expect(related).not.toContain(`href="/blog/${first.slug}"`)
+  expect(related).not.toContain(samplePost.slug)
 })
 
 test.each(projects)('renders the project details and available links for $slug', async (project) => {
@@ -206,7 +222,7 @@ test.each(members)('renders the shared résumé for $slug', async (member) => {
 
 test.each([
   '/team/missing', '/projects/missing', '/blog/missing', '/missing-page',
-  `/team/${sampleMember.slug}`, '/blog/why-a-shared-data-model',
+  `/team/${sampleMember.slug}`, `/blog/${samplePost.slug}`,
 ])('renders the root layout and a 404 for %s', async (pathname) => {
   const markup = await renderRoute(pathname)
   const main = markup.match(/<main\b[\s\S]*?<\/main>/)?.[0]

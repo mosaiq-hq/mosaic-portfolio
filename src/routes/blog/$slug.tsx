@@ -1,17 +1,23 @@
 import { createFileRoute, Link, notFound } from '@tanstack/react-router'
 import { Card } from '../../components/ui/Card'
-import { PostCard } from '../../components/ui/PostCard'
 import { TagList } from '../../components/ui/TagList'
 import { useLanguage } from '../../context/language'
 import { formatDate } from '../../lib/formatDate'
+import { readingMinutes } from '../../lib/readingTime'
 import { getMember, publishedPosts } from '../../lib/relations'
 import { usePageTitle } from '../../hooks/usePageTitle'
 import sharedStyles from '../../styles/shared.module.css'
 import styles from './PostDetailsPage.module.css'
 
 const copy = {
-  en: { back: 'Back to Blog', resume: 'View Résumé', tags: 'Article tags', related: 'Other posts' },
-  fa: { back: 'بازگشت به وبلاگ', resume: 'مشاهده رزومه', tags: 'برچسب‌های مقاله', related: 'نوشته‌های دیگر' },
+  en: {
+    back: 'Back to Blog', resume: 'View Résumé', tags: 'Article tags', related: 'Other posts',
+    readingTime: (minutes: string) => `${minutes} min read`,
+  },
+  fa: {
+    back: 'بازگشت به وبلاگ', resume: 'مشاهده رزومه', tags: 'برچسب‌های مقاله', related: 'نوشته‌های دیگر',
+    readingTime: (minutes: string) => `حدود ${minutes} دقیقه`,
+  },
 }
 
 export const Route = createFileRoute('/blog/$slug')({
@@ -32,50 +38,60 @@ function PostDetailsPage() {
   const { language } = useLanguage()
   usePageTitle(post.title[language])
   const text = copy[language]
-  const paragraphs = post.body[language].trim().split(/\r?\n(?:[ \t]*\r?\n)+/)
+  const body = post.body[language]
+  const paragraphs = body.trim().split(/\r?\n(?:[ \t]*\r?\n)+/)
+  const minutes = readingMinutes(body).toLocaleString(language)
 
   return (
     <div className={`${sharedStyles.page} ${styles.page}`}>
-      <Link to="/blog" className={styles.back}>{text.back}</Link>
+      <Link to="/blog" className={styles.back}><span className={styles.arrow} aria-hidden="true">←</span>{text.back}</Link>
 
       <article className={styles.article}>
-        <Card color="berry" className={styles.hero}>
-          <h1>{post.title[language]}</h1>
-          <p className={styles.summary}>{post.summary[language]}</p>
-
-          <div className={styles.meta}>
-            <div className={styles.author}>
-              {author.portrait && (
-                <img src={author.portrait.src} alt={author.portrait.alt[language]} />
-              )}
-              <div>
-                <p className={styles.authorName}><bdi>{author.name[language]}</bdi></p>
-                <p>{author.role[language]}</p>
-                <Link to="/team/$slug" params={{ slug: author.slug }} aria-label={`${text.resume} · ${author.name[language]}`}>
-                  {text.resume}
-                </Link>
-              </div>
-            </div>
-            <time dateTime={post.publishedAt}>{formatDate(post.publishedAt, language)}</time>
+        <Card color={post.featured ? 'darkGreen' : 'midnight'} className={styles.hero}>
+          <div className={styles.intro}>
+            <h1>{post.title[language]}</h1>
+            <p className={styles.summary}>{post.summary[language]}</p>
+            <p className={styles.date}>
+              <time dateTime={post.publishedAt}><bdi>{formatDate(post.publishedAt, language)}</bdi></time>
+              {' · '}
+              <bdi>{text.readingTime(minutes)}</bdi>
+            </p>
+            <TagList items={post.tags} label={text.tags} compact />
           </div>
-
-          <TagList items={post.tags} label={text.tags} />
+          {post.cover && <img className={styles.cover} src={post.cover.src} alt={post.cover.alt[language]} />}
         </Card>
 
-        {post.cover && <img className={styles.cover} src={post.cover.src} alt={post.cover.alt[language]} />}
-
-        <Card className={styles.reading}>
+        <div>
+          <div className={styles.author}>
+            {author.portrait && (
+              <img src={author.portrait.src} alt={author.portrait.alt[language]} />
+            )}
+            <div>
+              <p className={styles.authorName}><bdi>{author.name[language]}</bdi></p>
+              <p>{author.role[language]}</p>
+            </div>
+            <Link to="/team/$slug" params={{ slug: author.slug }} aria-label={`${text.resume} · ${author.name[language]}`}>
+              {text.resume}
+            </Link>
+          </div>
           <div className={styles.prose}>
             {paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
           </div>
-        </Card>
+        </div>
       </article>
 
       {otherPosts.length > 0 && (
         <section aria-labelledby="other-posts">
           <h2 id="other-posts">{text.related}</h2>
           <ul className={styles.related} role="list">
-            {otherPosts.map((entry) => <li key={entry.slug}><PostCard post={entry} /></li>)}
+            {otherPosts.map((entry) => (
+              <li key={entry.slug}>
+                <Link to="/blog/$slug" params={{ slug: entry.slug }}>
+                  {entry.title[language]}
+                  <span className={styles.arrow} aria-hidden="true">→</span>
+                </Link>
+              </li>
+            ))}
           </ul>
         </section>
       )}
