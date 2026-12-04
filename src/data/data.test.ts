@@ -31,6 +31,16 @@ test('provides at least four published articles with every member represented an
   expect(published.filter((post) => post.featured).length).toBeLessThanOrEqual(1)
 })
 
+test.each(posts.filter((post) => post.status === 'published'))(
+  'provides both Markdown bodies without a level-one heading for $slug',
+  ({ body }) => {
+    for (const text of [body.fa, body.en]) {
+      expect(text.trim()).not.toBe('')
+      expect(text).not.toMatch(/^# /m)
+    }
+  },
+)
+
 test.each([
   ['members', members],
   ['projects', projects],

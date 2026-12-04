@@ -9,6 +9,7 @@ import { posts } from './data/posts'
 import { mosaicProjectSlug, projects } from './data/projects'
 import type { ProjectFilters } from './data/types'
 import { formatDate } from './lib/formatDate'
+import { readingMinutes } from './lib/readingTime'
 import { getMember, getProject, membersOf, postsBy, projectsOf, publishedPosts } from './lib/relations'
 import { routeTree } from './routeTree.gen'
 
@@ -172,11 +173,30 @@ test('shows article tags, localized reading time, and only other published posts
 
   const details = await renderRoute(`/blog/${first.slug}`)
   const related = details.match(/<section aria-labelledby="other-posts"[\s\S]*?<\/section>/)?.[0]
-  expect(details).toContain('حدود ۱ دقیقه')
+  expect(details).toContain(`حدود ${readingMinutes(first.body.fa).toLocaleString('fa')} دقیقه`)
   expect(details).toContain(`href="/team/${first.authorSlug}"`)
   expect(related).toContain(`href="/blog/${second.slug}"`)
   expect(related).not.toContain(`href="/blog/${first.slug}"`)
   expect(related).not.toContain(samplePost.slug)
+})
+
+test('renders article Markdown without creating a script element', async () => {
+  const body = '## heading\n\n- List item\n\n```ts\nconst value = 1\n```\n\n<script>alert(1)</script>'
+  publishedPosts.push({
+    ...publishedPosts[0],
+    slug: 'markdown-test',
+    body: { fa: body, en: body },
+  })
+
+  try {
+    const markup = await renderRoute('/blog/markdown-test')
+    expect(markup).toContain('<h2>heading</h2>')
+    expect(markup).toContain('<ul>')
+    expect(markup).toContain('<pre>')
+    expect(markup).not.toContain('<script')
+  } finally {
+    publishedPosts.pop()
+  }
 })
 
 test.each(projects)('renders the project details and available links for $slug', async (project) => {
