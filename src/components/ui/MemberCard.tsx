@@ -32,7 +32,7 @@ export function MemberCard({
 
   return (
     <Card color={color} className={className ? `${styles.card} ${className}` : styles.card}>
-      {portrait && <img data-member-portrait={slug} className={styles.portrait} src={portrait.src} alt={portrait.alt[language]} />}
+      {portrait && <img className={styles.portrait} src={portrait.src} alt={portrait.alt[language]} />}
       <NameHeading className={styles.name}><bdi>{name}</bdi></NameHeading>
       {role && <p className={styles.role}>{role}</p>}
       {!compact && <p>{member.bio[language]}</p>}

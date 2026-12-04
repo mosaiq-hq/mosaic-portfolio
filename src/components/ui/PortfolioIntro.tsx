@@ -1,26 +1,17 @@
-import {
-  useCallback,
-  useEffect,
-  useId,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from 'react'
+import { useCallback, useId, useLayoutEffect, useRef, useState } from 'react'
 import type { RefObject } from 'react'
-import dusk from '../../assets/windows/courtyard-dusk.webp'
-import sunset from '../../assets/windows/courtyard-sunset.webp'
+import introMp4 from '../../assets/intro/mosaic-intro.mp4'
+import introWebm from '../../assets/intro/mosaic-intro.webm'
 import { useLanguage } from '../../context/language'
-import { useTheme } from '../../context/theme'
-import { useIntroCamera } from '../../hooks/useIntroCamera'
-import { artwork } from '../../lib/introArtwork'
 import { mosaicTilePaths } from '../../lib/mosaicTiles'
 import styles from './PortfolioIntro.module.css'
 
 const sessionKey = 'mosaic-home-intro'
-const waveDelay = 17
-const fadeDuration = 175
-const decodeTimeout = 1500
 const reducedMotion = '(prefers-reduced-motion: reduce)'
+const playbackTimeout = 3000
+const tileStagger = 25
+const tileFade = 200
+const revealTimeoutBuffer = 250
 
 function firstVisit() {
   try {
@@ -33,151 +24,155 @@ function firstVisit() {
   }
 }
 
-// True once the browser has decoded `src`, so the zoom never starts on an empty scene.
-function useDecoded(src: string, enabled: boolean, onTimeout: () => void) {
-  const [decoded, setDecoded] = useState<string | null>(null)
-
-  useEffect(() => {
-    if (!enabled) return
-    let settled = false
-    const image = new Image()
-    image.src = src
-    const timer = window.setTimeout(() => {
-      settled = true
-      onTimeout()
-    }, decodeTimeout)
-    // Even if decoding fails, start the intro rather than hang.
-    image
-      .decode()
-      .catch(() => {})
-      .then(() => {
-        if (settled) return
-        settled = true
-        window.clearTimeout(timer)
-        setDecoded(src)
-      })
-    return () => {
-      settled = true
-      window.clearTimeout(timer)
-    }
-  }, [src, enabled, onTimeout])
-
-  return decoded === src
-}
-
 export function PortfolioIntro({
-  teamGrid,
-  onReveal,
+  homeHeading,
 }: {
-  onReveal: (teamTop: number) => void
-  teamGrid: RefObject<HTMLDivElement | null>
+  homeHeading: RefObject<HTMLHeadingElement | null>
 }) {
   const { language } = useLanguage()
-  const { theme } = useTheme()
-  const sceneSrc = theme === 'dark' ? dusk : sunset
-  const [playing, setPlaying] = useState(firstVisit)
-  const [tiles, setTiles] = useState<ReturnType<typeof mosaicTilePaths> | null>(
-    null,
-  )
+  const [isIntroVisible, setIntroVisible] = useState(firstVisit)
+  const [tiles, setTiles] = useState<ReturnType<typeof mosaicTilePaths> | null>(null)
   const maskId = useId()
   const dialog = useRef<HTMLDialogElement>(null)
-  const building = useRef<HTMLDivElement>(null)
-  const dismiss = useCallback(() => setPlaying(false), [])
-  const ready = useDecoded(sceneSrc, playing, dismiss)
+  const video = useRef<HTMLVideoElement>(null)
+  const showHeadingFocus = useRef(false)
 
-  // Must run before the camera hook: the dialog needs layout to be measured.
+  const dismiss = useCallback(() => {
+    const scene = dialog.current
+    if (scene?.open) {
+      scene.close()
+      // Native dialog restores the previous focus. On a direct visit it may be the body.
+      if (document.activeElement === document.body || !document.activeElement) {
+        homeHeading.current?.focus({
+          preventScroll: true,
+          focusVisible: showHeadingFocus.current,
+        })
+      }
+    }
+    setIntroVisible(false)
+  }, [homeHeading])
+
   useLayoutEffect(() => {
     const scene = dialog.current
-    if (!playing || !scene) return
-    try {
-      window.sessionStorage.setItem(sessionKey, '1')
-    } catch {
-      return
+    const player = video.current
+    if (!isIntroVisible || !scene || !player) return
+
+    function dismissAfterSetup() {
+      const timeout = window.setTimeout(dismiss)
+      return () => window.clearTimeout(timeout)
     }
-    scene.showModal()
 
     const motion = window.matchMedia(reducedMotion)
-    motion.addEventListener('change', dismiss)
-    return () => {
-      motion.removeEventListener('change', dismiss)
-      scene.close()
+    if (motion.matches) {
+      return dismissAfterSetup()
     }
-  }, [playing, dismiss])
 
-  useIntroCamera(playing, dialog, building, teamGrid)
+    try {
+      window.sessionStorage.setItem(sessionKey, '1')
+      scene.showModal()
+    } catch {
+      return dismissAfterSetup()
+    }
 
-  function finishIntro() {
-    const teamTop = teamGrid.current?.getBoundingClientRect().top
-    dialog.current?.close()
-    if (teamTop !== undefined) onReveal(teamTop)
-    setPlaying(false)
-  }
+    const listeners = new AbortController()
+    const options = { signal: listeners.signal }
+    let previousTime = player.currentTime
+    let timeout = window.setTimeout(dismiss, playbackTimeout)
+    let revealing = false
 
-  function breakIntoTiles() {
-    const scene = dialog.current
-    const art = building.current
-    if (!scene || !art) return
-    const bounds = art.getBoundingClientRect()
-    const roomX = artwork.windowCenterX.map(
-      (x) => bounds.left + (bounds.width * x) / artwork.width,
-    )
-    const roomY =
-      bounds.top + (bounds.height * artwork.windowCenterY) / artwork.height
-    setTiles(
-      mosaicTilePaths(scene.clientWidth, scene.clientHeight, roomX, roomY),
-    )
-  }
+    const trackProgress = () => {
+      if (revealing || player.currentTime <= previousTime) return
+      previousTime = player.currentTime
+      window.clearTimeout(timeout)
+      timeout = window.setTimeout(dismiss, playbackTimeout)
+    }
 
-  if (!playing) return null
+    function handleEnded() {
+      if (!scene?.open || revealing) return
+      if (motion.matches) {
+        dismiss()
+        return
+      }
+      revealing = true
+      const width = scene.clientWidth
+      const height = scene.clientHeight
+      const paths = mosaicTilePaths(width, height, width / 2, height / 2)
+      const duration = (paths.batches.length - 1) * tileStagger + tileFade
+
+      window.clearTimeout(timeout)
+      timeout = window.setTimeout(dismiss, duration + revealTimeoutBuffer)
+      setTiles(paths)
+    }
+
+    motion.addEventListener('change', dismiss, options)
+    player.addEventListener('timeupdate', trackProgress, options)
+    player.addEventListener('ended', handleEnded, options)
+    player.addEventListener('error', dismiss, options)
+    // The browser tries the next source if the first fails to load.
+    player.lastElementChild?.addEventListener('error', dismiss, options)
+    void player.play().catch(() => {
+      if (!listeners.signal.aborted) dismiss()
+    })
+
+    return () => {
+      listeners.abort()
+      window.clearTimeout(timeout)
+      player.pause()
+      scene.close()
+
+      // Release the selected resource after unmount. Strict Mode can reuse this node.
+      queueMicrotask(() => {
+        if (player.isConnected) return
+        player.replaceChildren()
+        player.load()
+      })
+    }
+  }, [isIntroVisible, dismiss])
+
+  if (!isIntroVisible) return null
 
   return (
     <dialog
       ref={dialog}
       className={styles.scene}
       aria-label={language === 'fa' ? 'مقدمهٔ موزاییک' : 'Mosaic introduction'}
+      onKeyDown={() => {
+        showHeadingFocus.current = true
+      }}
       onCancel={(event) => {
         event.preventDefault()
-        finishIntro()
+        showHeadingFocus.current = true
+        dismiss()
       }}
-      onClick={finishIntro}
-      style={tiles ? { maskImage: `url(#${maskId})` } : undefined}
+      onClick={(event) => {
+        // Keyboard and assistive-technology activation has no pointer click count.
+        showHeadingFocus.current = event.detail === 0
+        dismiss()
+      }}
     >
       {tiles && (
-        <svg
-          width="0"
-          height="0"
-          aria-hidden="true"
-          className={styles.maskDefinition}
-        >
+        <svg width="0" height="0" aria-hidden="true" className={styles.maskDefinition}>
           <defs>
             <mask
               id={maskId}
-              maskUnits="objectBoundingBox"
               x="0"
               y="0"
               width="1"
               height="1"
+              maskUnits="objectBoundingBox"
               maskContentUnits="objectBoundingBox"
             >
-              <g
-                transform={`scale(${1 / tiles.columns} ${1 / tiles.rows})`}
-                fill="white"
-                shapeRendering="crispEdges"
-              >
+              <g transform={`scale(${1 / tiles.columns} ${1 / tiles.rows})`} fill="white" shapeRendering="crispEdges">
                 {tiles.batches.map((path, index) => (
                   <path
                     key={index}
                     d={path}
                     className={styles.tiles}
-                    onAnimationEnd={
-                      index === tiles.batches.length - 1
-                        ? finishIntro
-                        : undefined
-                    }
                     style={{
-                      animationDelay: `${index * waveDelay}ms`,
-                      animationDuration: `${fadeDuration}ms`,
+                      animationDelay: `${index * tileStagger}ms`,
+                      animationDuration: `${tileFade}ms`,
                     }}
+                    onAnimationEnd={index === tiles.batches.length - 1 ? dismiss : undefined}
                   />
                 ))}
               </g>
@@ -185,23 +180,20 @@ export function PortfolioIntro({
           </defs>
         </svg>
       )}
-      <div
-        className={styles.street}
-        data-ready={ready}
-        aria-hidden="true"
-        onAnimationEnd={breakIntoTiles}
-      >
-        <div
-          className={styles.building}
-          ref={building}
-          style={{
-            backgroundImage: `url(${sceneSrc})`,
-            aspectRatio: `${artwork.width} / ${artwork.height}`,
-            transform: `translate(-50%, -${(artwork.lift / artwork.height) * 100}%)`,
-          }}
-        />
+      <div className={styles.media} style={tiles ? { maskImage: `url(#${maskId})` } : undefined}>
+        <video
+          ref={video}
+          className={styles.video}
+          muted
+          playsInline
+          preload="none"
+          aria-hidden="true"
+        >
+          <source src={introWebm} type="video/webm" />
+          <source src={introMp4} type="video/mp4" />
+        </video>
       </div>
-      <button className={styles.skip}>
+      <button type="button" className={styles.skip}>
         {language === 'fa' ? 'رد کردن مقدمه' : 'Skip intro'}
       </button>
     </dialog>

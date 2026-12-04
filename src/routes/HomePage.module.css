@@ -2,10 +2,6 @@
   scrollbar-gutter: stable;
 }
 
-.homeLayout:has(> dialog[open]) > .hero {
-  display: none;
-}
-
 .home {
   gap: clamp(var(--space-8), 5vw, 4rem);
   --page-padding: var(--space-6) var(--space-4) var(--space-8);
