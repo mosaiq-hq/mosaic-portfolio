@@ -36,8 +36,8 @@ export function useIntroCamera(
       const fromX =
         sceneEl.clientWidth / 2 - (artwork.width / 2 - leftX) * pixel
       const fromY =
-        sceneEl.clientHeight / 2 +
-        (artwork.windowCenterY - artwork.lift) * pixel
+        sceneEl.clientHeight * artwork.clearingY +
+        (artwork.windowCenterY - artwork.foundationY) * pixel
 
       sceneEl.style.setProperty('--camera-scale', String(scale))
       sceneEl.style.setProperty('--camera-x', `${x1 - fromX * scale}px`)
