@@ -1,41 +1,35 @@
+import darkBlackout from '../../assets/windows/apartment-dark-blackout.webp'
+import lightBlackout from '../../assets/windows/apartment-light-blackout.webp'
 import { useLayoutEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
-import dusk from '../../assets/windows/apartment-dusk-intro.webp'
-import duskBlackout from '../../assets/windows/apartment-dusk-blackout.webp'
-import sunset from '../../assets/windows/apartment-sunset-intro.webp'
-import sunsetBlackout from '../../assets/windows/apartment-sunset-blackout.webp'
+import darkCity from '../../assets/windows/apartment-dark-city.webp'
+import lightCity from '../../assets/windows/apartment-light-city.webp'
 import rooms from '../../assets/windows/apartment-rooms.webp'
-import duskGarden from '../../assets/windows/apartment-dusk-garden.webp'
-import sunsetGarden from '../../assets/windows/apartment-sunset-garden.webp'
 import { useLanguage } from '../../context/language'
 import { useTheme } from '../../context/theme'
-import { artwork } from '../../data/introArtwork'
+import { introArtwork } from '../../data/introArtwork'
 import { ApartmentBlackout } from './ApartmentBlackout'
 import styles from './PortfolioIntro.module.css'
 
 const reducedMotion = '(prefers-reduced-motion: reduce)'
-const scenes = {
-  dark: { building: dusk, blackout: duskBlackout, garden: duskGarden, rooms },
-  light: {
-    building: sunset,
-    blackout: sunsetBlackout,
-    garden: sunsetGarden,
-    rooms,
-  },
-}
+const blackouts = { dark: darkBlackout, light: lightBlackout }
+const cityBackdrops = { dark: darkCity, light: lightCity }
 
 export function PortfolioIntro() {
   const { language } = useLanguage()
   const { theme } = useTheme()
-  const assets = scenes[theme]
+  const artwork = introArtwork[theme]
+  const city = cityBackdrops[theme]
+  const [roomLeft, roomTop, , roomHeight] = artwork.rooms[0]
+  const [rightLeft, , rightWidth] = artwork.rooms[1]
   const [playing, setPlaying] = useState(
     () =>
       typeof window !== 'undefined' &&
       !window.matchMedia(reducedMotion).matches,
   )
-  const [loadedBuilding, setLoadedBuilding] = useState<string>()
+  const [loadedCity, setLoadedCity] = useState<string>()
+  const ready = loadedCity === city
   const dialog = useRef<HTMLDialogElement>(null)
-  const ready = loadedBuilding === assets.building
 
   useLayoutEffect(() => {
     const scene = dialog.current
@@ -84,35 +78,41 @@ export function PortfolioIntro() {
         aria-hidden="true"
         style={
           {
-            '--clearing': `${artwork.clearingY * 100}%`,
-            '--foundation-ratio': artwork.foundationY / artwork.width,
             '--building-ratio': `${artwork.width} / ${artwork.height}`,
             '--window-offset':
-              (artwork.foundationY - artwork.windowCenterY) / artwork.width,
-            backgroundImage: `url(${assets.garden})`,
+              (roomTop + roomHeight / 2 - artwork.height / 2) / artwork.width,
+            '--window-offset-x':
+              ((roomLeft + rightLeft + rightWidth) / 2 - artwork.width / 2) /
+              artwork.width,
           } as CSSProperties
         }
       >
         <div className={styles.building}>
           <img
-            key={assets.building}
             className={styles.buildingImage}
-            src={assets.building}
+            key={city}
+            src={city}
             alt=""
-            onLoad={() => setLoadedBuilding(assets.building)}
+            onLoad={() => setLoadedCity(city)}
             onError={() => setPlaying(false)}
           />
-          <ApartmentBlackout src={assets.blackout} />
-          <div
-            className={styles.rooms}
-            style={{
-              backgroundImage: `url(${assets.rooms})`,
-              left: `${(artwork.rooms.left / artwork.width) * 100}%`,
-              top: `${(artwork.rooms.top / artwork.height) * 100}%`,
-              width: `${(artwork.rooms.width / artwork.width) * 100}%`,
-              height: `${(artwork.rooms.height / artwork.height) * 100}%`,
-            }}
-          />
+          <ApartmentBlackout src={blackouts[theme]} artwork={artwork} />
+          {artwork.rooms.map(([left, top, width, height], index) => (
+            <div
+              key={left}
+              className={styles.room}
+              style={{
+                backgroundImage: `url(${rooms})`,
+                backgroundPosition:
+                  index === 0 ? 'left center' : 'right center',
+                backgroundSize: `${(942 / 426) * 100}% auto`,
+                left: `${(left / artwork.width) * 100}%`,
+                top: `${(top / artwork.height) * 100}%`,
+                width: `${(width / artwork.width) * 100}%`,
+                height: `${(height / artwork.height) * 100}%`,
+              }}
+            />
+          ))}
         </div>
       </div>
       <button type="button" className={styles.skip} onClick={finishIntro}>

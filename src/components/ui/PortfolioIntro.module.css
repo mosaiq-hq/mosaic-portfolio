@@ -1,11 +1,9 @@
 .scene {
-  --sky: #84303a;
+  --sky: #ffe7c0;
+  --ground: #b7adad;
   --light-start: 160ms;
-  --light-beat: 190ms;
-  --neighbor-count: 6;
-  --zoom-start: calc(
-    var(--light-start) + var(--neighbor-count) * var(--light-beat)
-  );
+  --switch-duration: 125ms;
+  --zoom-start: 1.3s;
   --zoom-duration: 2.2s;
   position: fixed;
   inset: 0;
@@ -23,7 +21,8 @@
 }
 
 :global([data-theme='dark']) .scene {
-  --sky: #291820;
+  --sky: #152840;
+  --ground: #334543;
 }
 
 .scene[data-ready='true'] {
@@ -40,19 +39,16 @@
 }
 
 .street {
-  --building-width: min(115vw, 66svh);
+  --building-width: max(100vw, 88svh);
+  --window-center: calc(50% + var(--building-width) * var(--window-offset));
+  --window-center-x: calc(50% + var(--building-width) * var(--window-offset-x));
+  --zoom-scale: 2;
   position: absolute;
   inset: 0;
   direction: ltr;
   pointer-events: none;
-  background-size: cover;
-  background-position: center var(--clearing);
-  image-rendering: pixelated;
-  --window-center: calc(
-    var(--clearing) - var(--building-width) * var(--window-offset)
-  );
-  --zoom-scale: 3.5;
-  transform-origin: center var(--window-center);
+  background: linear-gradient(var(--sky) 22%, var(--ground) 82%);
+  transform-origin: var(--window-center-x) var(--window-center);
 }
 
 .scene[data-ready='true'] .street {
@@ -62,10 +58,12 @@
 
 .building {
   position: absolute;
-  left: calc((100% - var(--building-width)) / 2);
-  top: calc(var(--clearing) - var(--building-width) * var(--foundation-ratio));
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
   width: var(--building-width);
   aspect-ratio: var(--building-ratio);
+  mask-image: linear-gradient(transparent, #000 4% 96%, transparent);
 }
 
 .buildingImage {
@@ -74,17 +72,18 @@
   height: 100%;
 }
 
-.scene[data-ready='false'] :is(.blackout, .rooms) {
+.scene[data-ready='false'] :is(.blackout, .room) {
   visibility: hidden;
 }
 
 .blackout,
-.rooms {
+.room {
   position: absolute;
 }
 
-.rooms {
-  background-size: 100% 100%;
+.room {
+  image-rendering: pixelated;
+  background-repeat: no-repeat;
 }
 
 .blackout {
@@ -94,16 +93,25 @@
 }
 
 .scene[data-ready='true'] .blackoutWindow {
-  animation: switch-off 0s both;
-  animation-delay: calc(var(--light-start) + var(--i) * var(--light-beat));
+  animation: switch-off var(--switch-duration) ease-out both;
+  animation-delay: calc(
+    var(--light-start) + var(--i) *
+      (var(--zoom-start) - var(--switch-duration) - var(--light-start)) /
+      (var(--light-count) - 1)
+  );
+}
+
+.scene[data-ready='true'] .blackoutAmbient {
+  animation: switch-off calc(var(--zoom-start) - var(--light-start))
+    ease-in-out var(--light-start) both;
 }
 
 @keyframes switch-off {
   from {
-    transform: scale(0);
+    opacity: 0;
   }
   to {
-    transform: scale(1);
+    opacity: 1;
   }
 }
 
@@ -125,15 +133,24 @@
     transform: none;
   }
   to {
-    transform: translateY(calc(50% - var(--window-center)))
+    transform: translate(
+        calc(50% - var(--window-center-x)),
+        calc(50% - var(--window-center))
+      )
       scale(var(--zoom-scale));
+  }
+}
+
+@media (width <= 23rem) {
+  .street {
+    --zoom-scale: 1.7;
   }
 }
 
 @media (width > 56rem) {
   .street {
-    --building-width: min(115vw, 75svh);
-    --zoom-scale: 5;
+    --building-width: max(100vw, 150svh);
+    --zoom-scale: 3.8;
   }
 }
 

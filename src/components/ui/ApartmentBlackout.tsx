@@ -1,34 +1,51 @@
 import { useId } from 'react'
 import type { CSSProperties } from 'react'
-import { artwork } from '../../data/introArtwork'
+import type { introArtwork } from '../../data/introArtwork'
 import styles from './PortfolioIntro.module.css'
 
-export function ApartmentBlackout({ src }: { src: string }) {
-  const clipId = useId()
-  const { width, height, neighborWindows } = artwork
+export function ApartmentBlackout({
+  src,
+  artwork,
+}: {
+  src: string
+  artwork: (typeof introArtwork)[keyof typeof introArtwork]
+}) {
+  const maskId = useId()
+  const { width, height, lights } = artwork
 
   return (
-    <svg className={styles.blackout} viewBox={`0 0 ${width} ${height}`}>
+    <svg
+      className={styles.blackout}
+      style={{ '--light-count': lights.length } as CSSProperties}
+      viewBox={`0 0 ${width} ${height}`}
+    >
       <defs>
-        <clipPath id={clipId}>
-          {neighborWindows.map(([left, top, right, bottom], index) => (
+        <mask id={maskId} maskUnits="userSpaceOnUse" mask-type="alpha">
+          <rect
+            width={width}
+            height={height}
+            fill="white"
+            className={styles.blackoutAmbient}
+          />
+          {lights.map(([x, y, width, height], index) => (
             <rect
-              key={left}
-              x={left}
-              y={top}
-              width={right - left}
-              height={bottom - top}
+              key={`${x}-${y}`}
+              x={x}
+              y={y}
+              width={width}
+              height={height}
+              fill="white"
               className={styles.blackoutWindow}
               style={{ '--i': index } as CSSProperties}
             />
           ))}
-        </clipPath>
+        </mask>
       </defs>
       <image
         href={src}
         width={width}
         height={height}
-        clipPath={`url(#${clipId})`}
+        mask={`url(#${maskId})`}
       />
     </svg>
   )
