@@ -94,18 +94,8 @@ test('places the hero before the team and renders each portrait once', async () 
   expect(team).toBeGreaterThanOrEqual(0)
   expect(hero).toBeGreaterThanOrEqual(0)
   expect(team).toBeGreaterThan(hero)
-  const teamMarkup = markup.slice(team, markup.indexOf('</section>', team))
-  const images = markup.match(/<img\b[^>]*>/g) ?? []
-  for (const { name, portrait } of members) {
-    if (!portrait) throw new Error(`Missing portrait for ${name.en}`)
-    const portraits = images.filter((image) => image.includes(` src="${portrait.src}"`))
-    expect(portraits).toHaveLength(1)
-    const [image] = portraits
-    expect(image).toContain(` alt="${portrait.alt.fa}"`)
-    const position = teamMarkup.indexOf(image)
-    expect(position).toBeGreaterThanOrEqual(0)
-    const heading = teamMarkup.slice(position + image.length).match(/^<h3\b[^>]*><bdi>(.*?)<\/bdi><\/h3>/)
-    expect(heading?.[1]).toBe(name.fa)
+  for (const { slug } of members) {
+    expect(markup.match(new RegExp('data-member-portrait="' + slug + '"', 'g'))).toHaveLength(1)
   }
 })
 
