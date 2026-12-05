@@ -10,7 +10,7 @@ test('project contributors and post authors resolve to members', () => {
 
   const memberSlugs = new Set(members.map((member) => member.slug))
   const contributorSlugs = projects.flatMap((project) => project.memberSlugs)
-  const authorSlugs = posts.filter((post) => post.status === 'published').map((post) => post.authorSlug)
+  const authorSlugs = posts.map((post) => post.authorSlug)
 
   for (const slug of [...contributorSlugs, ...authorSlugs]) {
     expect(memberSlugs.has(slug)).toBe(true)
@@ -63,5 +63,43 @@ test('provides Persian and English names and titles', () => {
   for (const label of labels) {
     expect(label.fa.trim()).not.toBe('')
     expect(label.en.trim()).not.toBe('')
+  }
+})
+
+test('provides at least one HTTPS link for every project', () => {
+  for (const { slug, liveUrl, repositoryUrl } of projects) {
+    const urls = [liveUrl, repositoryUrl].filter((url) => url !== undefined)
+
+    expect(urls.length, slug).toBeGreaterThan(0)
+    for (const url of urls) {
+      expect(new URL(url).protocol, slug).toBe('https:')
+    }
+  }
+})
+
+test('provides Persian and English alt text for every picture', () => {
+  const pictures = [
+    ...members.map((member) => member.portrait),
+    ...projects.map((project) => project.image),
+    ...posts.map((post) => post.cover),
+  ]
+
+  for (const picture of pictures) {
+    if (!picture) continue
+    expect(picture.alt.fa.trim(), picture.src).not.toBe('')
+    expect(picture.alt.en.trim(), picture.src).not.toBe('')
+  }
+})
+
+test('provides a résumé PDF URL for every member', () => {
+  for (const { slug, resumePdfUrl } of members) {
+    expect(resumePdfUrl?.trim() ?? '', slug).not.toBe('')
+  }
+})
+
+test('uses valid YYYY-MM-DD publication dates for every post', () => {
+  for (const { slug, publishedAt } of posts) {
+    expect(publishedAt, slug).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+    expect(new Date(publishedAt).toISOString().slice(0, 10), slug).toBe(publishedAt)
   }
 })
