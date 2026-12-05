@@ -20,15 +20,12 @@ test.each([
     const markup = renderToStaticMarkup(
       <ThemeContext.Provider value={{ theme: 'light', toggleTheme() {} }}>
         <LanguageContext.Provider value={{ language: 'en', setLanguage() {} }}>
-          <PortfolioIntro
-            portraits={[{ current: null }, { current: null }]}
-            onStageChange={() => {}}
-          />
+          <PortfolioIntro />
         </LanguageContext.Provider>
       </ThemeContext.Provider>,
     )
     expect(markup.includes('<dialog')).toBe(play)
-    expect(markup).not.toContain('<img')
+    if (play) expect(markup).toContain('data-ready="false"')
     if (!play) expect(markup).toBe('')
   },
 )

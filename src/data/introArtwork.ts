@@ -2,8 +2,7 @@
 export const artwork = {
   width: 1391,
   height: 1131,
-  /** Centers of the two workroom windows. */
-  windowCenterX: [610, 782],
+  // Vertical center of the two workroom windows.
   windowCenterY: 431,
   // The detailed rooms share a higher-resolution image with a transparent gap.
   rooms: { left: 539, top: 360, width: 314, height: 142 },
@@ -19,8 +18,3 @@ export const artwork = {
     [647, 133, 745, 222],
   ],
 } as const
-
-// The camera starts one beat after the final neighbor switches off.
-export function lightSwitchTime(index: number) {
-  return 500 + index * 300
-}

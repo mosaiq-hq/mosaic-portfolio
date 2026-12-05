@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { useRef, useState } from 'react'
 import darkHeroImage from '../assets/illustrations/hero-panorama-dark.webp'
 import heroImage from '../assets/illustrations/hero-panorama.webp'
 import { PortfolioIntro } from '../components/ui/PortfolioIntro'
@@ -66,19 +65,12 @@ const [journalPost] = publishedPosts
 function HomePage() {
   const { language } = useLanguage()
   const { theme } = useTheme()
-  const baranPortrait = useRef<HTMLImageElement>(null)
-  const alirezaPortrait = useRef<HTMLImageElement>(null)
-  const portraitRefs: Partial<Record<string, typeof baranPortrait>> = {
-    baran: baranPortrait,
-    alireza: alirezaPortrait,
-  }
-  const [introStage, setIntroStage] = useState<'playing' | 'revealed'>()
   const text = copy[language]
   const homeMembers = language === 'fa' ? [...members].reverse() : members
   usePageTitle(text.pageTitle)
 
   return (
-    <div className={styles.homeLayout} data-intro={introStage}>
+    <div className={styles.homeLayout}>
       <div className={styles.heroFrame}>
         <section className={styles.hero} aria-labelledby="home-hero">
           <div className={`${sharedStyles.page} ${styles.heroContent}`}>
@@ -111,7 +103,6 @@ function HomePage() {
                 key={member.slug}
                 className={styles.visualCard}
                 member={member}
-                portraitRef={portraitRefs[member.slug]}
                 compact
               />
             ))}
@@ -153,7 +144,7 @@ function HomePage() {
           </Card>
         </div>
       </div>
-      <PortfolioIntro portraits={[baranPortrait, alirezaPortrait]} onStageChange={setIntroStage} />
+      <PortfolioIntro />
     </div>
   )
 }

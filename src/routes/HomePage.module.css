@@ -12,29 +12,15 @@
   overflow: clip;
 }
 
-.homeLayout[data-intro='playing'] .heroFrame {
-  grid-template-rows: 0fr;
-  visibility: hidden;
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  .homeLayout[data-intro='revealed'] .heroFrame {
+  .heroFrame {
     transition: grid-template-rows 360ms cubic-bezier(0.22, 0.8, 0.25, 1);
   }
 
-  .homeLayout[data-intro='revealed'] .hero {
-    animation: reveal-hero 220ms ease-in-out 140ms backwards;
-  }
-}
-
-@keyframes reveal-hero {
-  from {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
+  .homeLayout:has(> dialog[data-portfolio-intro][open]) > .heroFrame {
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition: none;
   }
 }
 

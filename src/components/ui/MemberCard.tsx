@@ -1,4 +1,3 @@
-import type { Ref } from 'react'
 import { Link } from '@tanstack/react-router'
 import { useLanguage } from '../../context/language'
 import type { Member } from '../../data/types'
@@ -9,7 +8,6 @@ import styles from './MemberCard.module.css'
 
 interface MemberCardProps {
   member: Member
-  portraitRef?: Ref<HTMLImageElement>
   compact?: boolean
   headingLevel?: 2 | 3
   className?: string
@@ -21,7 +19,7 @@ const copy = {
 }
 
 export function MemberCard({
-  member, compact = false, headingLevel = 3, className, portraitRef,
+  member, compact = false, headingLevel = 3, className,
 }: MemberCardProps) {
   const { language } = useLanguage()
   const text = copy[language]
@@ -34,7 +32,7 @@ export function MemberCard({
 
   return (
     <Card color={color} className={className ? `${styles.card} ${className}` : styles.card}>
-      {portrait && <img ref={portraitRef} data-member-portrait={slug} className={styles.portrait} src={portrait.src} alt={portrait.alt[language]} />}
+      {portrait && <img data-member-portrait={slug} className={styles.portrait} src={portrait.src} alt={portrait.alt[language]} />}
       <NameHeading className={styles.name}><bdi>{name}</bdi></NameHeading>
       {role && <p className={styles.role}>{role}</p>}
       {!compact && <p>{member.bio[language]}</p>}

@@ -1,5 +1,6 @@
 import { useId } from 'react'
-import { artwork, lightSwitchTime } from '../../lib/introArtwork'
+import type { CSSProperties } from 'react'
+import { artwork } from '../../data/introArtwork'
 import styles from './PortfolioIntro.module.css'
 
 export function ApartmentBlackout({ src }: { src: string }) {
@@ -18,7 +19,7 @@ export function ApartmentBlackout({ src }: { src: string }) {
               width={right - left}
               height={bottom - top}
               className={styles.blackoutWindow}
-              style={{ animationDelay: `${lightSwitchTime(index)}ms` }}
+              style={{ '--i': index } as CSSProperties}
             />
           ))}
         </clipPath>
