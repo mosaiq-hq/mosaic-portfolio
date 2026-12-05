@@ -19,3 +19,8 @@ export const artwork = {
     [647, 133, 745, 222],
   ],
 } as const
+
+// The camera starts one beat after the final neighbor switches off.
+export function lightSwitchTime(index: number) {
+  return 500 + index * 300
+}

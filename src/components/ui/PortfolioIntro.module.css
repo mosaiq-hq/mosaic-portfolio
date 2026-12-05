@@ -38,25 +38,30 @@
 }
 
 .street {
+  --building-width: min(115vw, 66svh);
   position: absolute;
   inset: 0;
   direction: ltr;
+  pointer-events: none;
   background-size: cover;
+  background-position: center var(--clearing);
   image-rendering: pixelated;
   transform-origin: top left;
-  animation: approach 2.2s cubic-bezier(0.45, 0.02, 0.23, 1) both;
-  animation-play-state: paused;
+  --camera-target: translate(var(--camera-x, 0px), var(--camera-y, 0px))
+    scale(var(--camera-scale, 1));
 }
 
-.street[data-ready='true'],
-.street[data-ready='true'] .blackout {
-  animation-play-state: running;
+.street[data-ready='true'] {
+  animation: approach 2.2s cubic-bezier(0.45, 0.02, 0.23, 1) var(--zoom-delay)
+    both;
 }
 
 .building {
   position: absolute;
-  left: 50%;
-  width: min(115vw, 66svh);
+  left: calc((100% - var(--building-width)) / 2);
+  top: calc(var(--clearing) - var(--building-width) * var(--foundation-ratio));
+  width: var(--building-width);
+  aspect-ratio: var(--building-ratio);
   background-position: center;
   background-size: 100% 100%;
   background-repeat: no-repeat;
@@ -66,20 +71,28 @@
 .blackout,
 .rooms {
   position: absolute;
+}
+
+.rooms {
   background-size: 100% 100%;
 }
 
 .blackout {
   inset: 0;
-  animation: switch-off 0s both paused;
+  width: 100%;
+  height: 100%;
+}
+
+.blackoutWindow {
+  animation: switch-off 0s both;
 }
 
 @keyframes switch-off {
   from {
-    opacity: 0;
+    transform: scale(0);
   }
   to {
-    opacity: 1;
+    transform: scale(1);
   }
 }
 
@@ -101,14 +114,30 @@
     transform: none;
   }
   to {
-    transform: translate(var(--camera-x, 0px), var(--camera-y, 0px))
-      scale(var(--camera-scale, 1));
+    transform: var(--camera-target);
   }
 }
 
 @media (width > 56rem) {
-  .building {
-    width: min(115vw, 75svh);
+  .street {
+    --building-width: min(115vw, 75svh);
+  }
+
+  .street[data-ready='true'] {
+    animation-name: centered-approach;
+  }
+}
+
+@keyframes centered-approach {
+  from {
+    transform: none;
+  }
+  70% {
+    transform: translate(var(--camera-centered-x, 0px), var(--camera-y, 0px))
+      scale(var(--camera-scale, 1));
+  }
+  to {
+    transform: var(--camera-target);
   }
 }
 

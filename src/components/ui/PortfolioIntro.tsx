@@ -6,7 +6,7 @@ import {
   useRef,
   useState,
 } from 'react'
-import type { RefObject } from 'react'
+import type { CSSProperties, RefObject } from 'react'
 import dusk from '../../assets/windows/apartment-dusk-intro.webp'
 import duskBlackout from '../../assets/windows/apartment-dusk-blackout.webp'
 import sunset from '../../assets/windows/apartment-sunset-intro.webp'
@@ -17,8 +17,10 @@ import sunsetGarden from '../../assets/windows/apartment-sunset-garden.webp'
 import { useLanguage } from '../../context/language'
 import { useTheme } from '../../context/theme'
 import { useIntroCamera } from '../../hooks/useIntroCamera'
-import { artwork } from '../../lib/introArtwork'
+import { artwork, lightSwitchTime } from '../../lib/introArtwork'
+import { introWindowCenters } from '../../lib/introGeometry'
 import { mosaicTilePaths } from '../../lib/mosaicTiles'
+import { ApartmentBlackout } from './ApartmentBlackout'
 import styles from './PortfolioIntro.module.css'
 
 const sessionKey = 'mosaic-home-intro'
@@ -26,9 +28,16 @@ const waveDelay = 17
 const fadeDuration = 175
 const decodeTimeout = 1500
 const reducedMotion = '(prefers-reduced-motion: reduce)'
-const lightsStart = 500
-const lightsStep = 300
-const zoomDelay = lightsStart + artwork.neighborWindows.length * lightsStep
+const zoomDelay = lightSwitchTime(artwork.neighborWindows.length)
+const scenes = {
+  dark: { building: dusk, blackout: duskBlackout, garden: duskGarden, rooms },
+  light: {
+    building: sunset,
+    blackout: sunsetBlackout,
+    garden: sunsetGarden,
+    rooms,
+  },
+}
 
 function firstVisit() {
   try {
@@ -41,118 +50,116 @@ function firstVisit() {
   }
 }
 
-// Wait for all art layers so each light can switch off without flashing.
-function useDecoded(
-  src: string,
-  blackoutSrc: string,
-  gardenSrc: string,
-  enabled: boolean,
-  onFailure: () => void,
-) {
-  const [decoded, setDecoded] = useState<string | null>(null)
-
-  useEffect(() => {
-    if (!enabled) return
-    let settled = false
-    const timer = window.setTimeout(() => {
-      settled = true
-      onFailure()
-    }, decodeTimeout)
-    Promise.all(
-      [src, blackoutSrc, gardenSrc, rooms].map((url) => {
-        const image = new Image()
-        image.src = url
-        return image.decode()
-      }),
-    ).then(
-      () => {
-        if (settled) return
-        settled = true
-        window.clearTimeout(timer)
-        setDecoded(src)
-      },
-      () => {
-        if (settled) return
-        settled = true
-        window.clearTimeout(timer)
-        onFailure()
-      },
-    )
-    return () => {
-      settled = true
-      window.clearTimeout(timer)
-    }
-  }, [src, blackoutSrc, gardenSrc, enabled, onFailure])
-
-  return decoded === src
+function rememberIntro() {
+  try {
+    window.sessionStorage.setItem(sessionKey, '1')
+  } catch {
+    // Playback also works when the browser denies storage writes.
+  }
 }
 
 export function PortfolioIntro({
-  teamGrid,
-  onReveal,
+  portraits,
+  onStageChange,
 }: {
-  onReveal: (teamTop: number, cardLefts: number[]) => void
-  teamGrid: RefObject<HTMLDivElement | null>
+  portraits: readonly [
+    RefObject<HTMLImageElement | null>,
+    RefObject<HTMLImageElement | null>,
+  ]
+  onStageChange: (stage: 'playing' | 'revealed' | undefined) => void
 }) {
   const { language } = useLanguage()
   const { theme } = useTheme()
-  const sceneSrc = theme === 'dark' ? dusk : sunset
-  const blackoutSrc = theme === 'dark' ? duskBlackout : sunsetBlackout
-  const gardenSrc = theme === 'dark' ? duskGarden : sunsetGarden
+  const assets = scenes[theme]
   const [playing, setPlaying] = useState(firstVisit)
+  const [decoded, setDecoded] = useState<typeof assets | null>(null)
   const [tiles, setTiles] = useState<ReturnType<typeof mosaicTilePaths> | null>(
     null,
   )
   const maskId = useId()
   const dialog = useRef<HTMLDialogElement>(null)
+  const street = useRef<HTMLDivElement>(null)
   const building = useRef<HTMLDivElement>(null)
-  const dismiss = useCallback(() => setPlaying(false), [])
-  const ready = useDecoded(sceneSrc, blackoutSrc, gardenSrc, playing, dismiss)
+  const ready = decoded === assets
 
-  // Must run before the camera hook: the dialog needs layout to be measured.
+  const endIntro = useCallback(
+    (reveal: boolean) => {
+      dialog.current?.close()
+      onStageChange(reveal ? 'revealed' : undefined)
+      setPlaying(false)
+    },
+    [onStageChange],
+  )
+
   useLayoutEffect(() => {
     const scene = dialog.current
     if (!playing || !scene) return
-    try {
-      window.sessionStorage.setItem(sessionKey, '1')
-    } catch {
+    const motion = window.matchMedia(reducedMotion)
+    const stop = () => endIntro(false)
+    if (motion.matches) {
+      // CSS also respects reduced motion if the preference changes before setup.
+      queueMicrotask(stop)
       return
     }
-    scene.showModal()
 
-    const motion = window.matchMedia(reducedMotion)
-    motion.addEventListener('change', dismiss)
+    scene.showModal()
+    motion.addEventListener('change', stop)
     return () => {
-      motion.removeEventListener('change', dismiss)
+      motion.removeEventListener('change', stop)
       scene.close()
     }
-  }, [playing, dismiss])
+  }, [playing, endIntro])
 
-  useIntroCamera(playing, dialog, building, teamGrid)
+  // Start the whole timeline together after decoding the selected theme's layers.
+  useEffect(() => {
+    if (!playing) return
+    let cancelled = false
+    const fail = () => {
+      if (cancelled) return
+      cancelled = true
+      window.clearTimeout(timer)
+      endIntro(false)
+    }
+    const timer = window.setTimeout(fail, decodeTimeout)
+    Promise.all(
+      Object.values(assets).map(async (url) => {
+        const image = new Image()
+        image.src = url
+        await image.decode()
+      }),
+    ).then(() => {
+      if (cancelled || !dialog.current?.open) return
+      window.clearTimeout(timer)
+      rememberIntro()
+      onStageChange('playing')
+      setDecoded(assets)
+    }, fail)
+
+    return () => {
+      cancelled = true
+      window.clearTimeout(timer)
+    }
+  }, [assets, playing, endIntro, onStageChange])
+
+  useIntroCamera(playing && ready, street, building, portraits)
 
   function finishIntro() {
-    const grid = teamGrid.current
-    const teamTop = grid?.getBoundingClientRect().top
-    const cardLefts = grid
-      ? Array.from(grid.children, (card) => card.getBoundingClientRect().left)
-      : []
-    dialog.current?.close()
-    if (teamTop !== undefined) onReveal(teamTop, cardLefts)
-    setPlaying(false)
+    if (!ready) rememberIntro()
+    endIntro(ready)
   }
 
   function breakIntoTiles() {
     const scene = dialog.current
     const art = building.current
     if (!scene || !art) return
-    const bounds = art.getBoundingClientRect()
-    const roomX = artwork.windowCenterX.map(
-      (x) => bounds.left + (bounds.width * x) / artwork.width,
-    )
-    const roomY =
-      bounds.top + (bounds.height * artwork.windowCenterY) / artwork.height
+    const { left, right } = introWindowCenters(art.getBoundingClientRect())
     setTiles(
-      mosaicTilePaths(scene.clientWidth, scene.clientHeight, roomX, roomY),
+      mosaicTilePaths(
+        scene.clientWidth,
+        scene.clientHeight,
+        [left.x, right.x],
+        left.y,
+      ),
     )
   }
 
@@ -167,7 +174,9 @@ export function PortfolioIntro({
         event.preventDefault()
         finishIntro()
       }}
-      onClick={finishIntro}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) finishIntro()
+      }}
       style={tiles ? { maskImage: `url(#${maskId})` } : undefined}
     >
       {tiles && (
@@ -214,43 +223,33 @@ export function PortfolioIntro({
         </svg>
       )}
       <div
+        ref={street}
         className={styles.street}
         data-ready={ready}
         aria-hidden="true"
         onAnimationEnd={(event) => {
           if (event.target === event.currentTarget) breakIntoTiles()
         }}
-        style={{
-          animationDelay: `${zoomDelay}ms`,
-          backgroundImage: `url(${gardenSrc})`,
-          backgroundPosition: `center ${artwork.clearingY * 100}%`,
-        }}
+        style={
+          {
+            '--zoom-delay': `${zoomDelay}ms`,
+            '--clearing': `${artwork.clearingY * 100}%`,
+            '--foundation-ratio': artwork.foundationY / artwork.width,
+            '--building-ratio': `${artwork.width} / ${artwork.height}`,
+            backgroundImage: `url(${assets.garden})`,
+          } as CSSProperties
+        }
       >
         <div
           className={styles.building}
           ref={building}
-          style={{
-            backgroundImage: `url(${sceneSrc})`,
-            aspectRatio: `${artwork.width} / ${artwork.height}`,
-            top: `${artwork.clearingY * 100}%`,
-            transform: `translate(-50%, -${(artwork.foundationY / artwork.height) * 100}%)`,
-          }}
+          style={{ backgroundImage: `url(${assets.building})` }}
         >
-          {artwork.neighborWindows.map(([left, top, right, bottom], index) => (
-            <div
-              key={left + ':' + top}
-              className={styles.blackout}
-              style={{
-                backgroundImage: `url(${blackoutSrc})`,
-                clipPath: `inset(${(top / artwork.height) * 100}% ${(1 - right / artwork.width) * 100}% ${(1 - bottom / artwork.height) * 100}% ${(left / artwork.width) * 100}%)`,
-                animationDelay: `${lightsStart + index * lightsStep}ms`,
-              }}
-            />
-          ))}
+          {ready && <ApartmentBlackout src={assets.blackout} />}
           <div
             className={styles.rooms}
             style={{
-              backgroundImage: `url(${rooms})`,
+              backgroundImage: `url(${assets.rooms})`,
               left: `${(artwork.rooms.left / artwork.width) * 100}%`,
               top: `${(artwork.rooms.top / artwork.height) * 100}%`,
               width: `${(artwork.rooms.width / artwork.width) * 100}%`,
@@ -259,7 +258,7 @@ export function PortfolioIntro({
           />
         </div>
       </div>
-      <button className={styles.skip}>
+      <button type="button" className={styles.skip} onClick={finishIntro}>
         {language === 'fa' ? 'رد کردن مقدمه' : 'Skip intro'}
       </button>
     </dialog>

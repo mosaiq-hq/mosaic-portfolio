@@ -20,7 +20,10 @@ test.each([
     const markup = renderToStaticMarkup(
       <ThemeContext.Provider value={{ theme: 'light', toggleTheme() {} }}>
         <LanguageContext.Provider value={{ language: 'en', setLanguage() {} }}>
-          <PortfolioIntro teamGrid={{ current: null }} onReveal={() => {}} />
+          <PortfolioIntro
+            portraits={[{ current: null }, { current: null }]}
+            onStageChange={() => {}}
+          />
         </LanguageContext.Provider>
       </ThemeContext.Provider>,
     )

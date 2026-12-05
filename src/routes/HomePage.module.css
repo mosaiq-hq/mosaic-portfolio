@@ -2,12 +2,40 @@
   scrollbar-gutter: stable;
 }
 
-.homeLayout:has(> dialog[open]) > .hero {
-  display: none;
+.heroFrame {
+  display: grid;
+  grid-template-rows: 1fr;
 }
 
-.homeLayout:has(> dialog[open]) .about {
-  display: none;
+.heroFrame > .hero {
+  min-block-size: 0;
+  overflow: clip;
+}
+
+.homeLayout[data-intro='playing'] .heroFrame {
+  grid-template-rows: 0fr;
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .homeLayout[data-intro='revealed'] .heroFrame {
+    transition: grid-template-rows 360ms cubic-bezier(0.22, 0.8, 0.25, 1);
+  }
+
+  .homeLayout[data-intro='revealed'] .hero {
+    animation: reveal-hero 220ms ease-in-out 140ms backwards;
+  }
+}
+
+@keyframes reveal-hero {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .home {
@@ -31,7 +59,8 @@
 }
 
 .heroContent {
-  --page-padding: clamp(var(--space-6), 3vw, 2.5rem) var(--space-4) var(--space-2);
+  --page-padding: clamp(var(--space-6), 3vw, 2.5rem) var(--space-4)
+    var(--space-2);
 
   justify-items: center;
   gap: var(--space-3);
@@ -183,11 +212,6 @@
   border-inline-start-width: var(--space-2);
 }
 
-.homeLayout:has(> dialog[open]) .teamGrid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin-inline: auto;
-}
-
 @media (width <= 56rem) {
   .teamGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -195,12 +219,6 @@
 
   .about {
     grid-column: 1 / -1;
-  }
-}
-
-@media (width > 56rem) {
-  .homeLayout:has(> dialog[open]) .teamGrid {
-    max-inline-size: calc((100% * 2 - var(--space-4)) / 3);
   }
 }
 

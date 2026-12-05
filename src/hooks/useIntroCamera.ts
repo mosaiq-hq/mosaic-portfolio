@@ -1,52 +1,50 @@
 import { useLayoutEffect } from 'react'
 import type { RefObject } from 'react'
-import { artwork } from '../lib/introArtwork'
+import { introCameraTransform } from '../lib/introGeometry'
 
-// Scales and moves the artwork so its two windows land exactly on the two
-// member portraits. The result is exposed as CSS variables on the scene.
 export function useIntroCamera(
   active: boolean,
-  scene: RefObject<HTMLElement | null>,
-  building: RefObject<HTMLElement | null>,
-  teamGrid: RefObject<HTMLElement | null>,
+  street: RefObject<HTMLDivElement | null>,
+  building: RefObject<HTMLDivElement | null>,
+  portraits: readonly [
+    RefObject<HTMLImageElement | null>,
+    RefObject<HTMLImageElement | null>,
+  ],
 ) {
+  const [firstPortrait, secondPortrait] = portraits
+
   useLayoutEffect(() => {
-    const sceneEl = scene.current
+    const streetEl = street.current
     const buildingEl = building.current
-    const grid = teamGrid.current
-    if (!active || !sceneEl || !buildingEl || !grid) return
-
-    const [leftPortrait, rightPortrait] = ['baran', 'alireza'].map((slug) =>
-      grid.querySelector(`[data-member-portrait="${slug}"]`),
-    )
-    if (!leftPortrait || !rightPortrait) return
-
-    const [leftX, rightX] = artwork.windowCenterX
+    const first = firstPortrait.current
+    const second = secondPortrait.current
+    if (!active || !streetEl || !buildingEl || !first || !second) return
 
     const align = () => {
-      const left = leftPortrait.getBoundingClientRect()
-      const right = rightPortrait.getBoundingClientRect()
-      const x1 = left.left + left.width / 2
-      const x2 = right.left + right.width / 2
-      const y = left.top + left.height / 2
-
-      // offsetWidth stays in layout pixels while the parent camera is moving.
-      const pixel = buildingEl.offsetWidth / artwork.width
-      const scale = (x2 - x1) / ((rightX - leftX) * pixel)
-      const fromX =
-        sceneEl.clientWidth / 2 - (artwork.width / 2 - leftX) * pixel
-      const fromY =
-        sceneEl.clientHeight * artwork.clearingY +
-        (artwork.windowCenterY - artwork.foundationY) * pixel
-      sceneEl.style.setProperty('--camera-scale', String(scale))
-      sceneEl.style.setProperty('--camera-x', `${x1 - fromX * scale}px`)
-      sceneEl.style.setProperty('--camera-y', `${y - fromY * scale}px`)
+      // Read the resolved CSS layout in local coordinates, before camera transforms.
+      const layout = getComputedStyle(buildingEl)
+      const camera = introCameraTransform(
+        {
+          left: parseFloat(layout.left),
+          top: parseFloat(layout.top),
+          width: parseFloat(layout.width),
+          height: parseFloat(layout.height),
+        },
+        first.getBoundingClientRect(),
+        second.getBoundingClientRect(),
+        streetEl.clientWidth,
+      )
+      streetEl.style.setProperty('--camera-scale', String(camera.scale))
+      streetEl.style.setProperty('--camera-x', `${camera.x}px`)
+      streetEl.style.setProperty('--camera-centered-x', `${camera.centeredX}px`)
+      streetEl.style.setProperty('--camera-y', `${camera.y}px`)
     }
 
     align()
     const observer = new ResizeObserver(align)
-    observer.observe(sceneEl)
-    observer.observe(grid)
+    for (const element of [streetEl, buildingEl, first, second]) {
+      observer.observe(element)
+    }
     return () => observer.disconnect()
-  }, [active, scene, building, teamGrid])
+  }, [active, street, building, firstPortrait, secondPortrait])
 }

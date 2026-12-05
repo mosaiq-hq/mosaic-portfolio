@@ -5,7 +5,7 @@ const approximateTileCount = 520
 export function mosaicTilePaths(
   width: number,
   height: number,
-  roomX: readonly number[],
+  roomX: readonly [number, number],
   roomY: number,
 ) {
   const side = Math.max(1, Math.sqrt((width * height) / approximateTileCount))
@@ -13,13 +13,15 @@ export function mosaicTilePaths(
   const rows = Math.ceil(height / side)
   const batches = Array.from({ length: 32 }, () => '')
   const tiles = []
+  const [leftRoomX, rightRoomX] = roomX
 
   for (let row = 0; row < rows; row++) {
     for (let column = 0; column < columns; column++) {
       const x = ((column + 0.5) * width) / columns
       const y = ((row + 0.5) * height) / rows
-      const distance = Math.min(
-        ...roomX.map((center) => Math.hypot(x - center, y - roomY)),
+      const distance = Math.hypot(
+        Math.min(Math.abs(x - leftRoomX), Math.abs(x - rightRoomX)),
+        y - roomY,
       )
       const cluster = Math.floor(column / 2) * 43 + Math.floor(row / 2) * 71
       const noise =
