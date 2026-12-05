@@ -46,7 +46,10 @@ export const posts: readonly Post[] = [
       en: 'How did we build Mosaic’s color palette?',
       fa: 'چطور پالت رنگ موزاییک را ساختیم؟',
     },
-    summary: pendingSummary,
+    summary: {
+      en: 'From choosing the name MOSAIC to building a cohesive color system, our experience of designing a colorful, cheerful, and distinctive visual identity.',
+      fa: 'از انتخاب نام موزاییک تا ساخت یک سیستم رنگی منسجم؛ تجربه ما از طراحی هویت بصری سایتی رنگارنگ، شاد و متفاوت.',
+    },
     // TODO(author): replace
     body: { fa: mosaicColorPaletteFa, en: mosaicColorPaletteEn },
     cover: {
