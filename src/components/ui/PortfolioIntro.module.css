@@ -106,6 +106,30 @@
   }
 }
 
+@media (width > 56rem) {
+  .building {
+    width: min(115vw, 75svh);
+  }
+
+  .street {
+    animation-name: centered-approach;
+  }
+}
+
+@keyframes centered-approach {
+  from {
+    transform: none;
+  }
+  70% {
+    transform: translate(var(--camera-centered-x, 0px), var(--camera-y, 0px))
+      scale(var(--camera-scale, 1));
+  }
+  to {
+    transform: translate(var(--camera-x, 0px), var(--camera-y, 0px))
+      scale(var(--camera-scale, 1));
+  }
+}
+
 @keyframes disappear {
   from {
     opacity: 1;
