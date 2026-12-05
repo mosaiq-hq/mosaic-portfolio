@@ -67,6 +67,8 @@ function HomePage() {
   const { language } = useLanguage()
   const { theme } = useTheme()
   const homeHeading = useRef<HTMLHeadingElement>(null)
+  const homeSections = useRef<HTMLDivElement>(null)
+  const teamGrid = useRef<HTMLDivElement>(null)
   const text = copy[language]
   const homeMembers = language === 'fa' ? [...members].reverse() : members
   usePageTitle(text.pageTitle)
@@ -94,10 +96,10 @@ function HomePage() {
         />
       </section>
 
-      <div className={`${sharedStyles.page} ${styles.home}`}>
+      <div ref={homeSections} className={`${sharedStyles.page} ${styles.home}`}>
         <section aria-labelledby="home-team">
           <h2 id="home-team" className={styles.sectionTitle}>{text.team}</h2>
-          <div className={`${styles.grid} ${styles.teamGrid}`}>
+          <div ref={teamGrid} className={`${styles.grid} ${styles.teamGrid}`}>
             {homeMembers.map((member) => (
               <MemberCard
                 key={member.slug}
@@ -144,7 +146,7 @@ function HomePage() {
           </Card>
         </div>
       </div>
-      <PortfolioIntro homeHeading={homeHeading} />
+      <PortfolioIntro homeHeading={homeHeading} homeSections={homeSections} teamGrid={teamGrid} />
     </div>
   )
 }

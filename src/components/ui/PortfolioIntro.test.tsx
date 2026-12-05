@@ -18,7 +18,7 @@ test.each([
     })
     const markup = renderToStaticMarkup(
       <LanguageContext.Provider value={{ language: 'en', setLanguage() {} }}>
-        <PortfolioIntro homeHeading={{ current: null }} />
+        <PortfolioIntro homeHeading={{ current: null }} homeSections={{ current: null }} teamGrid={{ current: null }} />
       </LanguageContext.Provider>,
     )
     expect(markup.includes('<dialog')).toBe(play)
@@ -46,7 +46,7 @@ test('omits the intro and its sources when session storage cannot be read', () =
 
   const markup = renderToStaticMarkup(
     <LanguageContext.Provider value={{ language: 'en', setLanguage() {} }}>
-      <PortfolioIntro homeHeading={{ current: null }} />
+      <PortfolioIntro homeHeading={{ current: null }} homeSections={{ current: null }} teamGrid={{ current: null }} />
     </LanguageContext.Provider>,
   )
 

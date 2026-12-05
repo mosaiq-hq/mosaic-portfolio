@@ -32,14 +32,21 @@
   display: block;
   inline-size: 100%;
   block-size: 100%;
-  object-fit: contain;
+  object-fit: cover;
   object-position: center;
+}
+
+@media (min-aspect-ratio: 3/2) {
+  .video {
+    object-position: 50% 47%;
+  }
 }
 
 .media {
   position: absolute;
   inset: 0;
-  background: #210e19;
+  overflow: clip;
+  background: linear-gradient(#26171d 35%, #003032 65%);
 }
 
 .maskDefinition {
