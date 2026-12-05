@@ -6,6 +6,10 @@
   display: none;
 }
 
+.homeLayout:has(> dialog[open]) .about {
+  display: none;
+}
+
 .home {
   gap: clamp(var(--space-8), 5vw, 4rem);
   --page-padding: var(--space-6) var(--space-4) var(--space-8);
@@ -179,13 +183,24 @@
   border-inline-start-width: var(--space-2);
 }
 
-@media (max-width: 56rem) {
+.homeLayout:has(> dialog[open]) .teamGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-inline: auto;
+}
+
+@media (width <= 56rem) {
   .teamGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .about {
     grid-column: 1 / -1;
+  }
+}
+
+@media (width > 56rem) {
+  .homeLayout:has(> dialog[open]) .teamGrid {
+    max-inline-size: calc((100% * 2 - var(--space-4)) / 3);
   }
 }
 

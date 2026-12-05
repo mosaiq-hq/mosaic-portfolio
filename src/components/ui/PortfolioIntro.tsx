@@ -91,7 +91,7 @@ export function PortfolioIntro({
   teamGrid,
   onReveal,
 }: {
-  onReveal: (teamTop: number) => void
+  onReveal: (teamTop: number, cardLefts: number[]) => void
   teamGrid: RefObject<HTMLDivElement | null>
 }) {
   const { language } = useLanguage()
@@ -131,9 +131,13 @@ export function PortfolioIntro({
   useIntroCamera(playing, dialog, building, teamGrid)
 
   function finishIntro() {
-    const teamTop = teamGrid.current?.getBoundingClientRect().top
+    const grid = teamGrid.current
+    const teamTop = grid?.getBoundingClientRect().top
+    const cardLefts = grid
+      ? Array.from(grid.children, (card) => card.getBoundingClientRect().left)
+      : []
     dialog.current?.close()
-    if (teamTop !== undefined) onReveal(teamTop)
+    if (teamTop !== undefined) onReveal(teamTop, cardLefts)
     setPlaying(false)
   }
 

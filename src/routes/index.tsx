@@ -73,7 +73,7 @@ function HomePage() {
   const homeMembers = language === 'fa' ? [...members].reverse() : members
   usePageTitle(text.pageTitle)
 
-  function revealHero(teamTop: number) {
+  function revealHero(teamTop: number, cardLefts: number[]) {
     const hero = heroSection.current
     const content = sections.current
     if (!hero || !content || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -81,18 +81,36 @@ function HomePage() {
     // Closing the dialog restores the final layout. Slide the team from its
     // previous position while the same motion uncovers the hero above it.
     if (!teamGrid.current) return
-    const distance = teamGrid.current.getBoundingClientRect().top - teamTop
+    const grid = teamGrid.current
+    const distance = grid.getBoundingClientRect().top - teamTop
     const timing = { duration: 360, easing: 'cubic-bezier(.22,.8,.25,1)' }
     content.animate([
       { transform: `translateY(-${distance}px)` },
       { transform: 'translateY(0)' },
     ], timing)
 
+    Array.from(grid.children).slice(0, homeMembers.length).forEach((card, index) => {
+      const offset = cardLefts[index] - card.getBoundingClientRect().left
+      if (offset) card.animate([
+        { transform: `translateX(${offset}px)` },
+        { transform: 'translateX(0)' },
+      ], timing)
+    })
+
     // Let the team start making space before the hero comes into view.
+    const entrance = { duration: 220, delay: 140, easing: 'ease-in-out', fill: 'backwards' } as const
     hero.animate([
       { opacity: 0, transform: 'translateY(-8px)' },
       { opacity: 1, transform: 'translateY(0)' },
-    ], { duration: 220, delay: 140, easing: 'ease-in-out', fill: 'backwards' })
+    ], entrance)
+
+    const aboutOffset = window.matchMedia('(width > 56rem)').matches
+      ? `translateX(${language === 'fa' ? -24 : 24}px)`
+      : 'translateY(-8px)'
+    grid.querySelector(`.${styles.about}`)?.animate([
+      { opacity: 0, transform: aboutOffset },
+      { opacity: 1, transform: 'none' },
+    ], entrance)
   }
 
   return (
