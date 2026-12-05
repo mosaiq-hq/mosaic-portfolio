@@ -13,7 +13,6 @@ import { artwork } from '../../data/introArtwork'
 import { ApartmentBlackout } from './ApartmentBlackout'
 import styles from './PortfolioIntro.module.css'
 
-const sessionKey = 'mosaic-home-intro'
 const reducedMotion = '(prefers-reduced-motion: reduce)'
 const scenes = {
   dark: { building: dusk, blackout: duskBlackout, garden: duskGarden, rooms },
@@ -25,30 +24,15 @@ const scenes = {
   },
 }
 
-function firstVisit() {
-  try {
-    return (
-      !window.sessionStorage.getItem(sessionKey) &&
-      !window.matchMedia(reducedMotion).matches
-    )
-  } catch {
-    return false
-  }
-}
-
-function rememberIntro() {
-  try {
-    window.sessionStorage.setItem(sessionKey, '1')
-  } catch {
-    // Playback also works when the browser denies storage writes.
-  }
-}
-
 export function PortfolioIntro() {
   const { language } = useLanguage()
   const { theme } = useTheme()
   const assets = scenes[theme]
-  const [playing, setPlaying] = useState(firstVisit)
+  const [playing, setPlaying] = useState(
+    () =>
+      typeof window !== 'undefined' &&
+      !window.matchMedia(reducedMotion).matches,
+  )
   const [loadedBuilding, setLoadedBuilding] = useState<string>()
   const dialog = useRef<HTMLDialogElement>(null)
   const ready = loadedBuilding === assets.building
@@ -72,7 +56,6 @@ export function PortfolioIntro() {
   }, [playing])
 
   function finishIntro() {
-    rememberIntro()
     setPlaying(false)
   }
 
@@ -116,10 +99,7 @@ export function PortfolioIntro() {
             className={styles.buildingImage}
             src={assets.building}
             alt=""
-            onLoad={() => {
-              rememberIntro()
-              setLoadedBuilding(assets.building)
-            }}
+            onLoad={() => setLoadedBuilding(assets.building)}
             onError={() => setPlaying(false)}
           />
           <ApartmentBlackout src={assets.blackout} />

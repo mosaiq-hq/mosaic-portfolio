@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
+import { useLayoutEffect, useState } from 'react'
 import darkHeroImage from '../assets/illustrations/hero-panorama-dark.webp'
 import heroImage from '../assets/illustrations/hero-panorama.webp'
 import { PortfolioIntro } from '../components/ui/PortfolioIntro'
@@ -62,7 +63,16 @@ const copy = {
 const selectedProjects = projects.filter((project) => project.featured)
 const [journalPost] = publishedPosts
 
+// Each document gets one intro if it was loaded on the home route.
+let playIntroOnMount =
+  typeof window !== 'undefined' &&
+  `${window.location.pathname.replace(/\/$/, '')}/` === import.meta.env.BASE_URL
+
 function HomePage() {
+  const [showIntro] = useState(() => playIntroOnMount)
+  useLayoutEffect(() => {
+    playIntroOnMount = false
+  }, [])
   const { language } = useLanguage()
   const { theme } = useTheme()
   const text = copy[language]
@@ -144,7 +154,7 @@ function HomePage() {
           </Card>
         </div>
       </div>
-      <PortfolioIntro />
+      {showIntro && <PortfolioIntro />}
     </div>
   )
 }

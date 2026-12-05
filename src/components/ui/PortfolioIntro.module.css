@@ -1,7 +1,7 @@
 .scene {
   --sky: #84303a;
-  --light-start: 500ms;
-  --light-beat: 300ms;
+  --light-start: 160ms;
+  --light-beat: 190ms;
   --neighbor-count: 6;
   --zoom-start: calc(
     var(--light-start) + var(--neighbor-count) * var(--light-beat)

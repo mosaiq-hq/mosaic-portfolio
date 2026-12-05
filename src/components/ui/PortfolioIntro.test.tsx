@@ -8,7 +8,7 @@ afterEach(() => vi.unstubAllGlobals())
 
 test.each([
   { seen: null, reduced: false, play: true },
-  { seen: '1', reduced: false, play: false },
+  { seen: '1', reduced: false, play: true },
   { seen: null, reduced: true, play: false },
 ])(
   'intro eligibility with seen=$seen and reduced motion=$reduced',
