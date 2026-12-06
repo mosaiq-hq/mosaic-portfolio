@@ -1,17 +1,19 @@
 import { useId } from 'react'
 import type { CSSProperties } from 'react'
-import type { introArtwork } from '../../data/introArtwork'
+import type { introScenes } from '../../data/introArtwork'
 import styles from './PortfolioIntro.module.css'
 
 export function ApartmentBlackout({
-  src,
   artwork,
+  onLoad,
+  onError,
 }: {
-  src: string
-  artwork: (typeof introArtwork)[keyof typeof introArtwork]
+  artwork: (typeof introScenes)[keyof typeof introScenes]
+  onLoad: () => void
+  onError: () => void
 }) {
   const maskId = useId()
-  const { width, height, lights } = artwork
+  const { width, height, lights, blackout } = artwork
 
   return (
     <svg
@@ -27,13 +29,13 @@ export function ApartmentBlackout({
             fill="white"
             className={styles.blackoutAmbient}
           />
-          {lights.map(([x, y, width, height], index) => (
+          {lights.map(([x, y, w, h], index) => (
             <rect
               key={`${x}-${y}`}
               x={x}
               y={y}
-              width={width}
-              height={height}
+              width={w}
+              height={h}
               fill="white"
               className={styles.blackoutWindow}
               style={{ '--i': index } as CSSProperties}
@@ -42,7 +44,9 @@ export function ApartmentBlackout({
         </mask>
       </defs>
       <image
-        href={src}
+        href={blackout}
+        onLoad={onLoad}
+        onError={onError}
         width={width}
         height={height}
         mask={`url(#${maskId})`}

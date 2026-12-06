@@ -7,14 +7,12 @@ import { PortfolioIntro } from './PortfolioIntro'
 afterEach(() => vi.unstubAllGlobals())
 
 test.each([
-  { seen: null, reduced: false, play: true },
-  { seen: '1', reduced: false, play: true },
-  { seen: null, reduced: true, play: false },
+  { reduced: false, play: true },
+  { reduced: true, play: false },
 ])(
-  'intro eligibility with seen=$seen and reduced motion=$reduced',
-  ({ seen, reduced, play }) => {
+  'plays only without reduced motion (reduced=$reduced)',
+  ({ reduced, play }) => {
     vi.stubGlobal('window', {
-      sessionStorage: { getItem: () => seen },
       matchMedia: () => ({ matches: reduced }),
     })
     const markup = renderToStaticMarkup(

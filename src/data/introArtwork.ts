@@ -1,6 +1,23 @@
-// Each scene's room panes and lit windows, in source pixels.
-export const introArtwork = {
+import darkBlackout from '../assets/windows/apartment-dark-blackout.avif'
+import darkCity from '../assets/windows/apartment-dark-city.avif'
+import lightBlackout from '../assets/windows/apartment-light-blackout.avif'
+import lightCity from '../assets/windows/apartment-light-city.avif'
+import rooms from '../assets/windows/apartment-rooms.webp'
+
+export const roomSprite = {
+  src: rooms,
+  width: 942,
+  panelWidth: 426,
+} as const
+
+// Room and light rectangles were traced by hand against each city/blackout pair.
+// Coordinates are [left, top, width, height] in source pixels, ordered by when
+// lights switch off. When replacing artwork, compare the two source images at
+// native size and remeasure the room panes and the areas the blackout reveals.
+export const introScenes = {
   light: {
+    city: lightCity,
+    blackout: lightBlackout,
     width: 1543,
     height: 1019,
     rooms: [
@@ -46,6 +63,8 @@ export const introArtwork = {
     ],
   },
   dark: {
+    city: darkCity,
+    blackout: darkBlackout,
     width: 1531,
     height: 1027,
     rooms: [

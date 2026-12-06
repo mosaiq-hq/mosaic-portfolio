@@ -17,7 +17,7 @@
     transition: grid-template-rows 360ms cubic-bezier(0.22, 0.8, 0.25, 1);
   }
 
-  .homeLayout:has(> dialog[data-portfolio-intro][open]) > .heroFrame {
+  :global(html[data-intro='playing']) .heroFrame {
     grid-template-rows: 0fr;
     visibility: hidden;
     transition: none;

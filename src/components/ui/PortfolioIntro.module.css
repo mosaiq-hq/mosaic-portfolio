@@ -34,7 +34,7 @@
   background: transparent;
 }
 
-:global(html):has(.scene[open]) {
+:global(html[data-intro='playing']) {
   overflow: hidden;
 }
 
