@@ -11,8 +11,8 @@
 
 .inner {
   display: grid;
-  grid-template-columns: auto 1fr auto;
-  grid-template-areas: 'brand nav controls';
+  grid-template-columns: auto 1fr auto auto;
+  grid-template-areas: 'brand nav tools controls';
   align-items: center;
   gap: var(--space-2);
   max-inline-size: var(--container-width);
@@ -44,6 +44,7 @@
 }
 
 .navList,
+.tools,
 .controls,
 .languages {
   display: flex;
@@ -77,6 +78,10 @@
 .navLink[data-status='active'] {
   background: var(--nav-accent);
   color: var(--surface-bg);
+}
+
+.tools {
+  grid-area: tools;
 }
 
 .controls {
@@ -135,7 +140,7 @@
   .inner {
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     grid-template-areas:
-      'menu brand controls'
+      'tools brand controls'
       'nav nav nav';
     gap: var(--space-1);
     padding-inline: var(--space-3);
@@ -152,8 +157,6 @@
 
   .menuButton {
     display: grid;
-    grid-area: menu;
-    justify-self: start;
   }
 
   .nav {
