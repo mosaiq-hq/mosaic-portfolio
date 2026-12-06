@@ -1,4 +1,5 @@
 import { useNavigate } from '@tanstack/react-router'
+import type { NavigateOptions, RegisteredRouter } from '@tanstack/react-router'
 import { useEffect, useId, useRef, useState } from 'react'
 import type { KeyboardEvent } from 'react'
 import { useLanguage } from '../../context/language'
@@ -82,8 +83,11 @@ export function CommandPalette({
   const navigate = useNavigate()
   const { language, setLanguage } = useLanguage()
   const { theme, toggleTheme } = useTheme()
-  const [query, setQuery] = useState('')
-  const [selectedId, setSelectedId] = useState<string>()
+  const [{ query, selectedId, listKey }, setResultsState] = useState<{
+    query: string
+    selectedId?: string
+    listKey: number
+  }>({ query: '', listKey: 0 })
   const dialog = useRef<HTMLDialogElement>(null)
   const search = useRef<HTMLInputElement>(null)
   const list = useRef<HTMLDivElement>(null)
@@ -92,12 +96,16 @@ export function CommandPalette({
   const text = copy[language]
   const nextTheme = theme === 'light' ? 'dark' : 'light'
   const nextLanguage = language === 'en' ? 'fa' : 'en'
+  function navigateTo<TTo extends string>(options: NavigateOptions<RegisteredRouter, string, TTo>) {
+    void navigate(options).then(onNavigate)
+  }
+
   const groups: { label: string; commands: Command[] }[] = [
     {
       label: text.navigation,
       commands: navigation.map(({ to, label }) => ({
         id: `page-${to}`, label, icon: navigationIcons[to],
-        run: () => void navigate({ to }).then(onNavigate),
+        run: () => navigateTo({ to }),
       })),
     },
     {
@@ -105,7 +113,7 @@ export function CommandPalette({
       commands: projects.map(({ slug, title }) => ({
         id: `project-${slug}`, label: title,
         icon: 'M3 7V5h6l2 2h10v12H3Z',
-        run: () => void navigate({ to: '/projects/$slug', params: { slug } }).then(onNavigate),
+        run: () => navigateTo({ to: '/projects/$slug', params: { slug } }),
       })),
     },
     {
@@ -113,7 +121,7 @@ export function CommandPalette({
       commands: publishedPosts.map(({ slug, title }) => ({
         id: `article-${slug}`, label: title,
         icon: 'M6 3h8l4 4v14H6Zm8 0v5h4M9 12h6m-6 4h6',
-        run: () => void navigate({ to: '/blog/$slug', params: { slug } }).then(onNavigate),
+        run: () => navigateTo({ to: '/blog/$slug', params: { slug } }),
       })),
     },
     {
@@ -121,7 +129,7 @@ export function CommandPalette({
       commands: members.map(({ slug, name }) => ({
         id: `resume-${slug}`, label: name,
         icon: 'M5 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2m-3-13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z',
-        run: () => void navigate({ to: '/team/$slug', params: { slug } }).then(onNavigate),
+        run: () => navigateTo({ to: '/team/$slug', params: { slug } }),
       })),
     },
     {
@@ -165,15 +173,8 @@ export function CommandPalette({
     return `${id}-${command.id}`
   }
 
-  function close() {
-    list.current?.scrollTo({ top: 0 })
-    dialog.current?.close()
-    setQuery('')
-    setSelectedId(undefined)
-  }
-
   function execute(command: Command) {
-    close()
+    dialog.current?.close()
     command.run()
   }
 
@@ -187,7 +188,7 @@ export function CommandPalette({
       event.preventDefault()
       const step = event.key === 'ArrowDown' ? 1 : -1
       const next = results[(results.indexOf(selected) + step + results.length) % results.length]
-      setSelectedId(next.id)
+      setResultsState((state) => ({ ...state, selectedId: next.id }))
       document.getElementById(optionId(next))?.scrollIntoView({ block: 'nearest' })
     }
   }
@@ -217,15 +218,15 @@ export function CommandPalette({
         ref={dialog}
         className={styles.dialog}
         aria-label={text.title}
-        onCancel={(event) => {
-          event.preventDefault()
-          close()
+        onClose={() => {
+          // A hidden dialog can retain the scroll position of its results.
+          setResultsState((state) => ({ query: '', listKey: state.listKey + 1 }))
         }}
         onKeyDown={(event) => {
           if (event.key === 'Escape') event.stopPropagation()
         }}
         onClick={(event) => {
-          if (event.target === event.currentTarget) close()
+          if (event.target === event.currentTarget) event.currentTarget.close()
         }}
       >
         <div className={styles.panel}>
@@ -247,14 +248,14 @@ export function CommandPalette({
                 autoComplete="off"
                 value={query}
                 onChange={(event) => {
-                  setQuery(event.target.value)
-                  setSelectedId(undefined)
+                  const query = event.target.value
+                  setResultsState((state) => ({ ...state, query, selectedId: undefined }))
                   list.current?.scrollTo({ top: 0 })
                 }}
                 onKeyDown={onSearchKeyDown}
               />
             </label>
-            <button type="button" className={buttonClassName} aria-label={text.close} onClick={close}>
+            <button type="button" className={buttonClassName} aria-label={text.close} onClick={() => dialog.current?.close()}>
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m6 6 12 12M18 6 6 18" />
               </svg>
@@ -262,6 +263,7 @@ export function CommandPalette({
           </div>
 
           <div
+            key={listKey}
             ref={list}
             id={listId}
             className={styles.results}
@@ -288,7 +290,6 @@ export function CommandPalette({
                       <path d={command.icon} />
                     </svg>
                     <bdi>{command.label[language]}</bdi>
-                    {command === selected && <kbd className={styles.enterHint} aria-hidden="true">↵</kbd>}
                   </div>
                 ))}
               </div>

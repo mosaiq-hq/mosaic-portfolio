@@ -124,7 +124,6 @@
 }
 
 .triggerHint,
-.enterHint,
 .hints kbd {
   padding-inline: var(--space-1);
   border: 1px solid var(--border-color);
@@ -135,7 +134,6 @@
 }
 
 .triggerHint,
-.enterHint,
 .hints {
   display: none;
 }
@@ -169,15 +167,8 @@
     padding-inline: var(--space-1);
   }
 
-  .triggerHint,
-  .enterHint {
+  .triggerHint {
     display: inline-block;
-  }
-
-  .enterHint {
-    flex: none;
-    margin-inline-start: auto;
-    border-color: currentColor;
   }
 
   .hints {
