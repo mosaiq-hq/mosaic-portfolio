@@ -1,6 +1,4 @@
 .scene {
-  --sky: #ffe7c0;
-  --ground: #b7adad;
   --light-start: 160ms;
   --switch-duration: 125ms;
   --zoom-start: 1.3s;
@@ -17,12 +15,7 @@
   overflow: clip;
   touch-action: none;
   overscroll-behavior: contain;
-  background: var(--sky);
-}
-
-:global([data-theme='dark']) .scene {
-  --sky: #152840;
-  --ground: #334543;
+  background: var(--page-bg);
 }
 
 .scene[data-ready='true'] {
@@ -39,15 +32,14 @@
 }
 
 .street {
-  --building-width: max(100vw, 88svh);
+  --building-width: max(100vw, calc(100dvh * var(--building-ratio)));
   --window-center: calc(50% + var(--building-width) * var(--window-offset));
   --window-center-x: calc(50% + var(--building-width) * var(--window-offset-x));
-  --zoom-scale: 2;
+  --zoom-scale: 1.5;
   position: absolute;
   inset: 0;
   direction: ltr;
   pointer-events: none;
-  background: linear-gradient(var(--sky) 22%, var(--ground) 82%);
   transform-origin: var(--window-center-x) var(--window-center);
 }
 
@@ -63,7 +55,6 @@
   transform: translate(-50%, -50%);
   width: var(--building-width);
   aspect-ratio: var(--building-ratio);
-  mask-image: linear-gradient(transparent, #000 4% 96%, transparent);
 }
 
 .buildingImage {
@@ -72,7 +63,7 @@
   height: 100%;
 }
 
-.scene[data-ready='false'] :is(.blackout, .room) {
+.scene[data-ready='false'] .street {
   visibility: hidden;
 }
 
@@ -141,15 +132,8 @@
   }
 }
 
-@media (width <= 23rem) {
-  .street {
-    --zoom-scale: 1.7;
-  }
-}
-
 @media (width > 56rem) {
   .street {
-    --building-width: max(100vw, 150svh);
     --zoom-scale: 3.8;
   }
 }
