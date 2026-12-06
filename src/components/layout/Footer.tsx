@@ -11,6 +11,7 @@ const repositoryUrl = getProject(mosaicProjectSlug)?.repositoryUrl
 
 const copy = {
   en: {
+    brand: 'MOSAIC',
     invitation: "Let's build something together.",
     tagline: 'Different pieces. One vision.',
     explore: 'Explore',
@@ -20,6 +21,7 @@ const copy = {
     attribution: 'Designed and built together.',
   },
   fa: {
+    brand: 'موزاییک',
     invitation: 'بیایید با هم چیزی بسازیم.',
     tagline: 'قطعه‌های متفاوت، یک چشم‌انداز مشترک.',
     explore: 'دسترسی سریع',
@@ -44,7 +46,7 @@ export function Footer() {
           <div className={styles.intro}>
             <div className={styles.brand}>
               <img src={logo} alt="" width="48" height="48" />
-              <bdi lang="en">MOSAIC</bdi>
+              <bdi lang={language}>{text.brand}</bdi>
             </div>
             <h2>{text.invitation}</h2>
             <p>{text.tagline}</p>
@@ -71,7 +73,7 @@ export function Footer() {
         </div>
 
         <div className={styles.credits}>
-          <small>© {year} <bdi lang="en">MOSAIC</bdi></small>
+          <small>© {year} <bdi lang={language}>{text.brand}</bdi></small>
           <small>{text.attribution}</small>
         </div>
       </div>
