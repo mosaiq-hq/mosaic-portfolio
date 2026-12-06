@@ -1,12 +1,13 @@
 import { members } from '../data/members'
 import { posts } from '../data/posts'
 import { projects } from '../data/projects'
-import type { Project } from '../data/types'
+import type { Post, Project } from '../data/types'
 
-export const publishedPosts = posts
-  .filter((post) => post.status === 'published')
-  .sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured))
+export const sortPosts = (list: readonly Post[]) =>
+  [...list].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured))
     || b.publishedAt.localeCompare(a.publishedAt))
+
+export const publishedPosts = sortPosts(posts.filter((post) => post.status === 'published'))
 
 export const getMember = (slug: string) => members.find((member) => member.slug === slug)
 export const getProject = (slug: string) => projects.find((project) => project.slug === slug)

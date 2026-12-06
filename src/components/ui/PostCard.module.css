@@ -1,11 +1,10 @@
 .card {
   display: grid;
-  grid-template-columns: var(--post-columns, 1fr);
   gap: var(--space-3);
 }
 
 .card:has(.cover) {
-  grid-template-rows: var(--post-rows, auto);
+  grid-template-rows: auto 1fr;
 }
 
 .body {
@@ -15,22 +14,15 @@
   min-inline-size: 0;
 }
 
-.body:only-child {
-  grid-column: 1 / -1;
-}
-
 .cover {
-  order: var(--post-cover-order, 0);
   inline-size: 100%;
-  block-size: var(--post-cover-height, auto);
-  aspect-ratio: var(--post-cover-ratio, 16 / 9);
-  contain: var(--post-cover-contain, none);
-  object-fit: var(--post-cover-fit, cover);
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
   border-radius: var(--radius-md);
 }
 
 .title {
-  font-size: var(--post-title-size, var(--font-size-xl));
+  font-size: var(--font-size-xl);
 }
 
 .metadata {
@@ -55,7 +47,7 @@
   display: flex;
   justify-content: space-between;
   gap: var(--space-2);
-  margin-block-start: var(--post-link-margin, auto);
+  margin-block-start: auto;
   padding-block-start: var(--space-3);
   border-block-start: 1px solid var(--card-accent);
   font-weight: var(--font-weight-semibold);
@@ -69,4 +61,18 @@
 .arrow {
   display: inline-block;
   text-decoration: none;
+}
+
+@container post (min-width: 40rem) {
+  .card:has(.cover) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: 1fr;
+  }
+
+  .cover {
+    order: 1;
+    block-size: 100%;
+    aspect-ratio: auto;
+    contain: size;
+  }
 }

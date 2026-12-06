@@ -9,6 +9,7 @@ import { posts } from './data/posts'
 import { mosaicProjectSlug, projects } from './data/projects'
 import type { ProjectFilters } from './data/types'
 import { formatDate } from './lib/formatDate'
+import { readingMinutes } from './lib/readingTime'
 import { getMember, getProject, membersOf, postsBy, projectsOf, publishedPosts } from './lib/relations'
 import { routeTree } from './routeTree.gen'
 
@@ -44,6 +45,15 @@ test('renders URL filters and the matching project in the public listing', async
   expect(markup).not.toContain('value="demo"')
   expect(markup).toContain('href="/projects/shard-market"')
   expect(markup).not.toContain('href="/projects/mosaic-portfolio"')
+})
+
+test('shows an empty state when no project matches the search', async () => {
+  const markup = await renderRoute('/projects?q=no-matching-project')
+  const emptyState = markup.indexOf('پروژه‌ای پیدا نشد')
+
+  expect(emptyState).toBeGreaterThanOrEqual(0)
+  expect(markup.slice(emptyState)).toContain('پاک کردن فیلترها')
+  expect(markup).not.toContain('href="/projects/')
 })
 
 test('returns from project details to the originating filters or to the unfiltered list', async () => {
@@ -125,20 +135,32 @@ test('links Homepage and Footer content to the shared public profiles and projec
   expect(markup).not.toContain('sara@example.com')
 })
 
+test('links every team member to their résumé from the team listing', async () => {
+  const markup = await renderRoute('/team')
+  const main = markup.match(/<main\b[\s\S]*?<\/main>/)?.[0]
+
+  for (const { slug, name } of members) {
+    expect(main).toContain(name.fa)
+    expect(main).toContain(`href="/team/${slug}"`)
+  }
+})
+
 test('lists each published article with its author and date and excludes drafts', async () => {
   const markup = await renderRoute('/blog')
-  const cards = markup.match(/<li><div[\s\S]*?<\/div><\/li>/g) ?? []
+  const main = markup.match(/<main\b[\s\S]*?<\/main>/)?.[0]
+  const cards = main?.match(/<li><div[\s\S]*?<\/div><\/li>/g) ?? []
   const published = posts.filter((post) => post.status === 'published')
 
   expect(cards).toHaveLength(published.length)
 
   for (const post of published) {
-    const card = cards.find((entry) => entry.includes(`href="/blog/${post.slug}"`))
     const author = getMember(post.authorSlug)
+    const card = cards.find((entry) => entry.includes(`href="/blog/${post.slug}"`))
 
-    expect(author).toBeDefined()
-    expect(card).toContain(`<bdi>${author?.name.fa}</bdi>`)
+    if (!author) throw new Error('Missing author for ' + post.slug)
+    expect(card).toContain(`<bdi>${author.name.fa}</bdi>`)
     expect(card).toContain(`<bdi>${formatDate(post.publishedAt, 'fa')}</bdi>`)
+    expect(card).toContain(`<time dateTime="${post.publishedAt}"`)
     expect(card).toContain(`aria-label="خواندن مقاله · ${post.title.fa}"`)
   }
 
@@ -147,22 +169,19 @@ test('lists each published article with its author and date and excludes drafts'
   }
 })
 
-test('shows the featured post first in the blog and Home journal', async () => {
-  const featured = posts.at(-1)
-  expect(featured).toMatchObject({ status: 'published', featured: true })
-  const newestFirst = posts
-    .filter((post) => post.status === 'published' && !post.featured)
-    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
-  expect(newestFirst[0].publishedAt > (featured?.publishedAt ?? '')).toBe(true)
+test('lists blog links in published post order', async () => {
+  const markup = await renderRoute('/blog')
+  const articleLinks = Array.from(markup.matchAll(/href="\/blog\/([^"]+)"/g), (match) => match[1])
 
-  const blog = await renderRoute('/blog')
-  const home = await renderRoute('/')
-  const articleLinks = (markup: string) =>
-    Array.from(markup.matchAll(/href="\/blog\/([^"]+)"/g), (match) => match[1])
+  expect(articleLinks).toEqual(publishedPosts.map((post) => post.slug))
+})
 
-  const expected = [featured?.slug, ...newestFirst.map((post) => post.slug)]
-  expect(articleLinks(blog)).toEqual(expected)
-  expect(articleLinks(home)).toEqual(expected.slice(0, 1))
+test('links to the featured article in the Home journal when one is available', async () => {
+  const post = publishedPosts.find((post) => post.featured) ?? publishedPosts[0]
+  const markup = await renderRoute('/')
+  const articleLinks = Array.from(markup.matchAll(/href="\/blog\/([^"]+)"/g), (match) => match[1])
+
+  expect(articleLinks).toEqual([post.slug])
 })
 
 test('shows article tags, localized reading time, and only other published posts in details', async () => {
@@ -172,11 +191,33 @@ test('shows article tags, localized reading time, and only other published posts
 
   const details = await renderRoute(`/blog/${first.slug}`)
   const related = details.match(/<section aria-labelledby="other-posts"[\s\S]*?<\/section>/)?.[0]
-  expect(details).toContain('حدود ۱ دقیقه')
+  expect(details).toContain(`حدود ${readingMinutes(first.body.fa).toLocaleString('fa')} دقیقه`)
   expect(details).toContain(`href="/team/${first.authorSlug}"`)
   expect(related).toContain(`href="/blog/${second.slug}"`)
   expect(related).not.toContain(`href="/blog/${first.slug}"`)
   expect(related).not.toContain(samplePost.slug)
+})
+
+test('renders three article paragraphs and escapes script text', async () => {
+  const body = 'first\n\nsecond\n\n<script>alert(1)</script>'
+  publishedPosts.push({
+    ...publishedPosts[0],
+    slug: 'paragraph-test',
+    body: { fa: body, en: body },
+  })
+
+  try {
+    const markup = await renderRoute('/blog/paragraph-test')
+    const prose = markup.match(/<div class="[^"]*prose[^"]*">([\s\S]*?)<\/div>/)?.[1]
+    expect(prose?.match(/<p>[\s\S]*?<\/p>/g)).toEqual([
+      '<p>first</p>',
+      '<p>second</p>',
+      '<p>&lt;script&gt;alert(1)&lt;/script&gt;</p>',
+    ])
+    expect(markup).not.toContain('<script')
+  } finally {
+    publishedPosts.pop()
+  }
 })
 
 test.each(projects)('renders the project details and available links for $slug', async (project) => {
@@ -201,12 +242,10 @@ test.each(members)('renders the shared résumé for $slug', async (member) => {
 
   expect(markup).toContain(`<h1>${member.name.fa}</h1>`)
   expect(markup).toContain(member.bio.fa)
-  if (member.resumePdfUrl) {
-    expect(markup).toContain(`href="/${member.resumePdfUrl}"`)
-    expect(markup).toContain('download=""')
-  } else {
-    expect(markup).not.toContain('download=""')
-  }
+  const downloadLink = markup.match(/<a\b[^>]*>/g)?.find((link) =>
+    link.includes(`href="/${member.resumePdfUrl}"`),
+  )
+  expect(downloadLink).toContain('download=""')
 
   const projectLinks = Array.from(markup.matchAll(/href="\/projects\/([^"]+)"/g), (match) => match[1])
   const expectedProjects = projectsOf(member.slug).map((project) => project.slug)

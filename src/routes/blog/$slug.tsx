@@ -39,7 +39,7 @@ function PostDetailsPage() {
   usePageTitle(post.title[language])
   const text = copy[language]
   const body = post.body[language]
-  const paragraphs = body.trim().split(/\r?\n(?:[ \t]*\r?\n)+/)
+  const paragraphs = body.split(/\n\s*\n/).filter((paragraph) => paragraph.trim())
   const minutes = readingMinutes(body).toLocaleString(language)
 
   return (
@@ -61,7 +61,7 @@ function PostDetailsPage() {
           {post.cover && <img className={styles.cover} src={post.cover.src} alt={post.cover.alt[language]} />}
         </Card>
 
-        <div>
+        <div className={styles.readingColumn}>
           <div className={styles.author}>
             {author.portrait && (
               <img src={author.portrait.src} alt={author.portrait.alt[language]} />
@@ -75,26 +75,28 @@ function PostDetailsPage() {
             </Link>
           </div>
           <div className={styles.prose}>
-            {paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+            {paragraphs.map((paragraph, index) => (
+              <p key={index}>{paragraph}</p>
+            ))}
           </div>
         </div>
-      </article>
 
-      {otherPosts.length > 0 && (
-        <section aria-labelledby="other-posts">
-          <h2 id="other-posts">{text.related}</h2>
-          <ul className={styles.related} role="list">
-            {otherPosts.map((entry) => (
-              <li key={entry.slug}>
-                <Link to="/blog/$slug" params={{ slug: entry.slug }}>
-                  {entry.title[language]}
-                  <span className={styles.arrow} aria-hidden="true">→</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+        {otherPosts.length > 0 && (
+          <section aria-labelledby="other-posts" className={styles.sidebar}>
+            <h2 id="other-posts">{text.related}</h2>
+            <ul className={styles.related} role="list">
+              {otherPosts.map((entry) => (
+                <li key={entry.slug}>
+                  <Link to="/blog/$slug" params={{ slug: entry.slug }}>
+                    {entry.title[language]}
+                    <span className={styles.arrow} aria-hidden="true">→</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </article>
     </div>
   )
 }

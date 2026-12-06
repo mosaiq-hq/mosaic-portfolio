@@ -167,10 +167,6 @@
 
 .articlePreview {
   --card-padding: var(--space-4);
-  --post-columns: clamp(4rem, 8vw, 6rem) minmax(0, 1fr);
-  --post-cover-ratio: 4 / 5;
-  --post-cover-fit: contain;
-  --post-title-size: var(--font-size-lg);
 
   inline-size: 100%;
 }
