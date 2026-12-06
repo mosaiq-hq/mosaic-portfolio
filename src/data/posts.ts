@@ -67,7 +67,10 @@ export const posts: readonly Post[] = [
       en: 'From design to code, what changed?',
       fa: 'از طراحی تا کد، چه چیزهایی عوض شد؟',
     },
-    summary: pendingSummary,
+    summary: {
+      en: 'Our experience of turning design ideas into code, the challenges of building a responsive, bilingual website, and the impact of teamwork on the final result.',
+      fa: 'تجربه تبدیل ایده‌های طراحی به کد، چالش‌های ساخت یک وب‌سایت دوزبانه و واکنش‌گرا و تأثیر همکاری تیمی بر کیفیت نتیجه نهایی.',
+    },
     // TODO(author): replace
     body: { fa: designToCodeFa, en: designToCodeEn },
     cover: {
