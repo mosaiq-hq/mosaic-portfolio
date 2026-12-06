@@ -27,6 +27,26 @@ async function renderRoute(pathname: string, projectFilters?: ProjectFilters) {
   return renderRouter(router)
 }
 
+test('exposes the localized command palette and existing content from the header', async () => {
+  const markup = await renderRoute('/projects')
+  const dialog = markup.match(/<dialog.*?<\/dialog>/)?.[0]
+
+  expect(markup).toContain('aria-label="پالت فرمان" aria-haspopup="dialog"')
+  expect(markup).toContain('aria-keyshortcuts="Control+K Meta+K"')
+  expect(dialog).toContain('role="combobox" aria-label="جست‌وجوی فرمان‌ها"')
+  expect(dialog).toMatch(/aria-selected="true">.*?<bdi>خانه<\/bdi>/)
+  expect(dialog?.match(/role="option"/g)).toHaveLength(
+    4 + projects.length + publishedPosts.length + members.length + 2,
+  )
+  for (const label of [
+    ...projects.map((project) => project.title.fa),
+    ...publishedPosts.map((post) => post.title.fa),
+    ...members.map((member) => member.name.fa),
+  ]) {
+    expect(dialog).toContain(label)
+  }
+})
+
 function renderRouter(router: ReturnType<typeof createRouter<typeof routeTree>>) {
   return renderToStaticMarkup(
     <ThemeContext.Provider value={{ theme: 'light', toggleTheme() {} }}>
