@@ -1,131 +1,56 @@
-import {
-  useCallback,
-  useEffect,
-  useId,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from 'react'
-import type { RefObject } from 'react'
-import dusk from '../../assets/windows/courtyard-dusk.webp'
-import sunset from '../../assets/windows/courtyard-sunset.webp'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import type { CSSProperties } from 'react'
 import { useLanguage } from '../../context/language'
 import { useTheme } from '../../context/theme'
-import { useIntroCamera } from '../../hooks/useIntroCamera'
-import { artwork } from '../../lib/introArtwork'
-import { mosaicTilePaths } from '../../lib/mosaicTiles'
+import { introScenes, roomSprite } from '../../data/introArtwork'
+import { ApartmentBlackout } from './ApartmentBlackout'
 import styles from './PortfolioIntro.module.css'
 
-const sessionKey = 'mosaic-home-intro'
-const waveDelay = 17
-const fadeDuration = 175
-const decodeTimeout = 1500
 const reducedMotion = '(prefers-reduced-motion: reduce)'
 
-function firstVisit() {
-  try {
-    return (
-      !window.sessionStorage.getItem(sessionKey) &&
-      !window.matchMedia(reducedMotion).matches
-    )
-  } catch {
-    return false
-  }
-}
-
-// True once the browser has decoded `src`, so the zoom never starts on an empty scene.
-function useDecoded(src: string, enabled: boolean, onTimeout: () => void) {
-  const [decoded, setDecoded] = useState<string | null>(null)
-
-  useEffect(() => {
-    if (!enabled) return
-    let settled = false
-    const image = new Image()
-    image.src = src
-    const timer = window.setTimeout(() => {
-      settled = true
-      onTimeout()
-    }, decodeTimeout)
-    // Even if decoding fails, start the intro rather than hang.
-    image
-      .decode()
-      .catch(() => {})
-      .then(() => {
-        if (settled) return
-        settled = true
-        window.clearTimeout(timer)
-        setDecoded(src)
-      })
-    return () => {
-      settled = true
-      window.clearTimeout(timer)
-    }
-  }, [src, enabled, onTimeout])
-
-  return decoded === src
-}
-
-export function PortfolioIntro({
-  teamGrid,
-  onReveal,
-}: {
-  onReveal: (teamTop: number) => void
-  teamGrid: RefObject<HTMLDivElement | null>
-}) {
+export function PortfolioIntro() {
   const { language } = useLanguage()
   const { theme } = useTheme()
-  const sceneSrc = theme === 'dark' ? dusk : sunset
-  const [playing, setPlaying] = useState(firstVisit)
-  const [tiles, setTiles] = useState<ReturnType<typeof mosaicTilePaths> | null>(
-    null,
+  const artwork = introScenes[theme]
+  const { city } = artwork
+  const [roomLeft, roomTop, , roomHeight] = artwork.rooms[0]
+  const [rightLeft, , rightWidth] = artwork.rooms[1]
+  const [playing, setPlaying] = useState(
+    () =>
+      typeof window !== 'undefined' &&
+      !window.matchMedia(reducedMotion).matches,
   )
-  const maskId = useId()
+  const [loaded, setLoaded] = useState(0)
+  const ready = loaded === 3
   const dialog = useRef<HTMLDialogElement>(null)
-  const building = useRef<HTMLDivElement>(null)
-  const dismiss = useCallback(() => setPlaying(false), [])
-  const ready = useDecoded(sceneSrc, playing, dismiss)
 
-  // Must run before the camera hook: the dialog needs layout to be measured.
   useLayoutEffect(() => {
     const scene = dialog.current
     if (!playing || !scene) return
-    try {
-      window.sessionStorage.setItem(sessionKey, '1')
-    } catch {
-      return
-    }
-    scene.showModal()
-
     const motion = window.matchMedia(reducedMotion)
-    motion.addEventListener('change', dismiss)
+    const stop = () => setPlaying(false)
+    scene.showModal()
+    document.documentElement.dataset.intro = 'playing'
+    motion.addEventListener('change', stop)
     return () => {
-      motion.removeEventListener('change', dismiss)
+      motion.removeEventListener('change', stop)
+      delete document.documentElement.dataset.intro
       scene.close()
     }
-  }, [playing, dismiss])
+  }, [playing])
 
-  useIntroCamera(playing, dialog, building, teamGrid)
+  useEffect(() => {
+    if (!playing || ready) return
+    const timer = window.setTimeout(() => setPlaying(false), 3000)
+    return () => window.clearTimeout(timer)
+  }, [playing, ready])
 
-  function finishIntro() {
-    const teamTop = teamGrid.current?.getBoundingClientRect().top
-    dialog.current?.close()
-    if (teamTop !== undefined) onReveal(teamTop)
-    setPlaying(false)
+  function imageLoaded() {
+    setLoaded((count) => count + 1)
   }
 
-  function breakIntoTiles() {
-    const scene = dialog.current
-    const art = building.current
-    if (!scene || !art) return
-    const bounds = art.getBoundingClientRect()
-    const roomX = artwork.windowCenterX.map(
-      (x) => bounds.left + (bounds.width * x) / artwork.width,
-    )
-    const roomY =
-      bounds.top + (bounds.height * artwork.windowCenterY) / artwork.height
-    setTiles(
-      mosaicTilePaths(scene.clientWidth, scene.clientHeight, roomX, roomY),
-    )
+  function finishIntro() {
+    setPlaying(false)
   }
 
   if (!playing) return null
@@ -134,74 +59,72 @@ export function PortfolioIntro({
     <dialog
       ref={dialog}
       className={styles.scene}
+      data-ready={ready}
       aria-label={language === 'fa' ? 'مقدمهٔ موزاییک' : 'Mosaic introduction'}
       onCancel={(event) => {
         event.preventDefault()
         finishIntro()
       }}
-      onClick={finishIntro}
-      style={tiles ? { maskImage: `url(#${maskId})` } : undefined}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) finishIntro()
+      }}
+      onAnimationEnd={(event) => {
+        if (event.target === event.currentTarget) finishIntro()
+      }}
     >
-      {tiles && (
-        <svg
-          width="0"
-          height="0"
-          aria-hidden="true"
-          className={styles.maskDefinition}
-        >
-          <defs>
-            <mask
-              id={maskId}
-              maskUnits="objectBoundingBox"
-              x="0"
-              y="0"
-              width="1"
-              height="1"
-              maskContentUnits="objectBoundingBox"
-            >
-              <g
-                transform={`scale(${1 / tiles.columns} ${1 / tiles.rows})`}
-                fill="white"
-                shapeRendering="crispEdges"
-              >
-                {tiles.batches.map((path, index) => (
-                  <path
-                    key={index}
-                    d={path}
-                    className={styles.tiles}
-                    onAnimationEnd={
-                      index === tiles.batches.length - 1
-                        ? finishIntro
-                        : undefined
-                    }
-                    style={{
-                      animationDelay: `${index * waveDelay}ms`,
-                      animationDuration: `${fadeDuration}ms`,
-                    }}
-                  />
-                ))}
-              </g>
-            </mask>
-          </defs>
-        </svg>
-      )}
       <div
         className={styles.street}
-        data-ready={ready}
         aria-hidden="true"
-        onAnimationEnd={breakIntoTiles}
+        style={
+          {
+            '--building-ratio': `${artwork.width} / ${artwork.height}`,
+            '--window-offset':
+              (roomTop + roomHeight / 2 - artwork.height / 2) / artwork.width,
+            '--window-offset-x':
+              ((roomLeft + rightLeft + rightWidth) / 2 - artwork.width / 2) /
+              artwork.width,
+          } as CSSProperties
+        }
       >
-        <div
-          className={styles.building}
-          ref={building}
-          style={{
-            backgroundImage: `url(${sceneSrc})`,
-            aspectRatio: `${artwork.width} / ${artwork.height}`,
-            transform: `translate(-50%, -${(artwork.lift / artwork.height) * 100}%)`,
-          }}
+        <img
+          src={roomSprite.src}
+          hidden
+          alt=""
+          onLoad={imageLoaded}
+          onError={finishIntro}
         />
+        <div className={styles.building}>
+          <img
+            className={styles.buildingImage}
+            src={city}
+            alt=""
+            onLoad={imageLoaded}
+            onError={finishIntro}
+          />
+          <ApartmentBlackout
+            artwork={artwork}
+            onLoad={imageLoaded}
+            onError={finishIntro}
+          />
+          {artwork.rooms.map(([left, top, width, height], index) => (
+            <div
+              key={left}
+              className={styles.room}
+              style={{
+                backgroundImage: `url(${roomSprite.src})`,
+                backgroundPosition:
+                  index === 0 ? 'left center' : 'right center',
+                backgroundSize: `${(roomSprite.width / roomSprite.panelWidth) * 100}% auto`,
+                left: `${(left / artwork.width) * 100}%`,
+                top: `${(top / artwork.height) * 100}%`,
+                width: `${(width / artwork.width) * 100}%`,
+                height: `${(height / artwork.height) * 100}%`,
+              }}
+            />
+          ))}
+        </div>
       </div>
-      <button className={styles.skip}>
+      <button type="button" className={styles.skip} onClick={finishIntro}>
         {language === 'fa' ? 'رد کردن مقدمه' : 'Skip intro'}
       </button>
     </dialog>
