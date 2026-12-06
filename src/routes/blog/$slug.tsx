@@ -1,5 +1,4 @@
 import { createFileRoute, Link, notFound } from '@tanstack/react-router'
-import Markdown from 'react-markdown'
 import { Card } from '../../components/ui/Card'
 import { TagList } from '../../components/ui/TagList'
 import { useLanguage } from '../../context/language'
@@ -40,6 +39,7 @@ function PostDetailsPage() {
   usePageTitle(post.title[language])
   const text = copy[language]
   const body = post.body[language]
+  const paragraphs = body.split(/\n\s*\n/).filter((paragraph) => paragraph.trim())
   const minutes = readingMinutes(body).toLocaleString(language)
 
   return (
@@ -75,7 +75,9 @@ function PostDetailsPage() {
             </Link>
           </div>
           <div className={styles.prose}>
-            <Markdown>{body}</Markdown>
+            {paragraphs.map((paragraph, index) => (
+              <p key={index}>{paragraph}</p>
+            ))}
           </div>
         </div>
 

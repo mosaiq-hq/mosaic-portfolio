@@ -148,15 +148,20 @@ test('links every team member to their résumé from the team listing', async ()
 test('lists each published article with its author and date and excludes drafts', async () => {
   const markup = await renderRoute('/blog')
   const main = markup.match(/<main\b[\s\S]*?<\/main>/)?.[0]
+  const cards = main?.match(/<li><div[\s\S]*?<\/div><\/li>/g) ?? []
+  const published = posts.filter((post) => post.status === 'published')
 
-  for (const post of posts.filter((post) => post.status === 'published')) {
+  expect(cards).toHaveLength(published.length)
+
+  for (const post of published) {
     const author = getMember(post.authorSlug)
+    const card = cards.find((entry) => entry.includes(`href="/blog/${post.slug}"`))
 
-    if (!author) throw new Error(`Missing author for ${post.slug}`)
-    expect(main).toContain(`href="/blog/${post.slug}"`)
-    expect(main).toContain(post.title.fa)
-    expect(main).toContain(author.name.fa)
-    expect(main).toContain(formatDate(post.publishedAt, 'fa'))
+    if (!author) throw new Error('Missing author for ' + post.slug)
+    expect(card).toContain(`<bdi>${author.name.fa}</bdi>`)
+    expect(card).toContain(`<bdi>${formatDate(post.publishedAt, 'fa')}</bdi>`)
+    expect(card).toContain(`<time dateTime="${post.publishedAt}"`)
+    expect(card).toContain(`aria-label="خواندن مقاله · ${post.title.fa}"`)
   }
 
   for (const draft of [samplePost, ...posts.filter((post) => post.status === 'draft')]) {
@@ -193,19 +198,22 @@ test('shows article tags, localized reading time, and only other published posts
   expect(related).not.toContain(samplePost.slug)
 })
 
-test('renders article Markdown without creating a script element', async () => {
-  const body = '## heading\n\n- List item\n\n```ts\nconst value = 1\n```\n\n<script>alert(1)</script>'
+test('renders three article paragraphs and escapes script text', async () => {
+  const body = 'first\n\nsecond\n\n<script>alert(1)</script>'
   publishedPosts.push({
     ...publishedPosts[0],
-    slug: 'markdown-test',
+    slug: 'paragraph-test',
     body: { fa: body, en: body },
   })
 
   try {
-    const markup = await renderRoute('/blog/markdown-test')
-    expect(markup).toContain('<h2>heading</h2>')
-    expect(markup).toContain('<ul>')
-    expect(markup).toContain('<pre>')
+    const markup = await renderRoute('/blog/paragraph-test')
+    const prose = markup.match(/<div class="[^"]*prose[^"]*">([\s\S]*?)<\/div>/)?.[1]
+    expect(prose?.match(/<p>[\s\S]*?<\/p>/g)).toEqual([
+      '<p>first</p>',
+      '<p>second</p>',
+      '<p>&lt;script&gt;alert(1)&lt;/script&gt;</p>',
+    ])
     expect(markup).not.toContain('<script')
   } finally {
     publishedPosts.pop()
@@ -260,6 +268,7 @@ test.each([
 
   expect(markup).toContain('<header')
   expect(main).toMatch(/<h1>.*۴۰۴: صفحه پیدا نشد\. .*یک قطعه گمشده\.<\/h1>/)
+  expect(main).toMatch(/<img[^>]*light-404[^>]*alt=""/)
   expect(main).toMatch(/href="\/"[^>]*>بازگشت به خانه<\/a>/)
   expect(main).toMatch(/href="\/projects"[^>]*>مشاهده پروژه‌ها<\/a>/)
   expect(markup).toContain('<footer')

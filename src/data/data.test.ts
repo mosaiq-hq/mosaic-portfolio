@@ -32,11 +32,10 @@ test('provides at least four published articles with every member represented an
 })
 
 test.each(posts.filter((post) => post.status === 'published'))(
-  'provides both Markdown bodies without a level-one heading for $slug',
+  'provides nonempty article text in both languages for $slug',
   ({ body }) => {
     for (const text of [body.fa, body.en]) {
       expect(text.trim()).not.toBe('')
-      expect(text).not.toMatch(/^# /m)
     }
   },
 )

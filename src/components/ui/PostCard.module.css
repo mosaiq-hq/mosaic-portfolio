@@ -63,7 +63,7 @@
   text-decoration: none;
 }
 
-@container post (min-width: 44rem) {
+@container post (min-width: 40rem) {
   .card:has(.cover) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: 1fr;
