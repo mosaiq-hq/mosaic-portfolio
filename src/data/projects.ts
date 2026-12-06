@@ -1,4 +1,5 @@
 import civilizationCover from '../assets/projects/civilization.webp'
+import filmCheckImage from '../assets/projects/filmcheck.webp'
 import idempotencyImage from '../assets/projects/idempotency.webp'
 import mosaicImage from '../assets/projects/mosaic.webp'
 import shardMarketImage from '../assets/projects/sharding.webp'
@@ -152,6 +153,53 @@ export const projects: readonly Project[] = [
       alt: { en: 'MOSAIC team portfolio illustration', fa: 'تصویرسازی پورتفولیوی تیم موزاییک' },
     },
     repositoryUrl: 'https://github.com/mosaic-dev-team/mosaic-portfolio',
+  },
+  {
+    slug: 'filmcheck',
+    color: 'champagne',
+    title: { en: 'FilmCheck', fa: 'فیلم‌چک' },
+    summary: {
+      en: 'A Persian-language film and series tracker that brings release schedules and viewing progress together in a personal calendar.',
+      fa: 'ردیاب فارسی فیلم و سریال که زمان پخش و پیشرفت تماشا را در یک تقویم شخصی کنار هم می‌آورد.',
+    },
+    problem: {
+      en: 'Release dates can change, and a public catalog knows which episodes have aired but has no record of where each viewer stopped. Someone following several series has to cross-check schedules and watch history to figure out which episodes they missed and when the next ones air.',
+      fa: 'تاریخ پخش ممکن است تغییر کند. کاتالوگ عمومی می‌داند کدام قسمت‌ها پخش شده‌اند، اما نمی‌داند هر نفر تا کجا تماشا کرده است. کسی که چند سریال را دنبال می‌کند باید تقویم پخش و سابقهٔ تماشایش را کنار هم بگذارد تا بفهمد کدام قسمت‌ها را از دست داده و قسمت‌های بعدی چه زمانی می‌رسند.',
+    },
+    solution: {
+      en: 'The demo already filters the release calendar to followed series and tracks viewing progress by episode. An ASP.NET Core Web API is in development. The proposed design uses it to combine TMDB release dates with each viewer’s history, so the calendar can surface missed episodes and upcoming releases. Cloudflare Workers could act as a reverse proxy in front of the API, caching public catalog responses while forwarding personal requests directly to the backend.',
+      fa: 'دمو از همین حالا تقویم انتشار را بر اساس سریال‌های دنبال‌شده فیلتر می‌کند و پیشرفت تماشا را به تفکیک قسمت ثبت می‌کند. بک‌اند با ASP.NET Core Web API در دست توسعه است. در طرح پیشنهادی، بک‌اند تاریخ پخش TMDB را با سابقهٔ تماشای هر کاربر ترکیب می‌کند تا قسمت‌های عقب‌افتاده و پخش‌های بعدی در تقویم مشخص شوند. Cloudflare Workers می‌تواند به‌عنوان پروکسی معکوس جلوی API قرار بگیرد، پاسخ‌های عمومی کاتالوگ را کش کند و درخواست‌های شخصی را مستقیم به بک‌اند بفرستد.',
+    },
+    lessons: {
+      en: 'Release dates and viewing history change independently. Keeping them separate means a schedule update can refresh the calendar without touching anyone’s viewing progress.',
+      fa: 'زمان پخش و سابقهٔ تماشا مستقل از هم تغییر می‌کنند. با نگهداری جداگانهٔ آن‌ها، تغییر تاریخ انتشار فقط تقویم را به‌روز می‌کند و پیشرفت تماشای کاربر دست‌نخورده می‌ماند.',
+    },
+    achievements: [
+      {
+        en: 'Added catalog search and detail pages for films and series.',
+        fa: 'جست‌وجوی کاتالوگ و صفحهٔ جزئیات فیلم‌ها و سریال‌ها اضافه شد.',
+      },
+      {
+        en: 'Built a release calendar with filters for films, series, and followed series.',
+        fa: 'تقویم انتشار با فیلترهای فیلم، سریال و سریال‌های دنبال‌شده ساخته شد.',
+      },
+      {
+        en: 'Saved followed series, watched films, and episode progress in the browser.',
+        fa: 'سریال‌های دنبال‌شده، فیلم‌های تماشاشده و پیشرفت تماشای قسمت‌ها در مرورگر ذخیره می‌شوند.',
+      },
+    ],
+    tools: ['Next.js', 'React', 'TypeScript', 'C#', 'ASP.NET Core Web API', 'Entity Framework Core', 'Cloudflare Workers', 'Vitest', 'GitHub Pages'],
+    tags: ['nextjs', 'react', 'typescript', 'film', 'rtl'],
+    memberSlugs: ['alireza'],
+    image: {
+      src: filmCheckImage,
+      alt: {
+        en: 'Illustration of a cinema clapperboard, film posters, and a release calendar.',
+        fa: 'تصویرسازی کلاکت سینما، پوسترهای فیلم و تقویم انتشار.',
+      },
+    },
+    liveUrl: 'https://alirezaarabshahi.github.io/filmcheck-web/',
+    repositoryUrl: 'https://github.com/AlirezaArabshahi/filmcheck-web',
   },
   {
     slug: 'civilization-vi',
