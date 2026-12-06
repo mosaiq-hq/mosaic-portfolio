@@ -3,6 +3,7 @@ import { useId, useRef, useState } from 'react'
 import logo from '../../assets/brand/mosaic-logo.svg'
 import { useLanguage } from '../../context/language'
 import { useTheme } from '../../context/theme'
+import { CommandPalette } from './CommandPalette'
 import styles from './Header.module.css'
 import { navigation } from './navigation'
 
@@ -64,19 +65,22 @@ export function Header() {
           <bdi lang={language}>{text.brand}</bdi>
         </Link>
 
-        <button
-          type="button"
-          ref={menuButton}
-          className={`${styles.iconButton} ${styles.menuButton}`}
-          aria-label={menuOpen ? text.closeMenu : text.openMenu}
-          aria-expanded={menuOpen}
-          aria-controls={navId}
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d={menuOpen ? 'm6 6 12 12M18 6 6 18' : 'M4 6h16M4 12h16M4 18h16'} />
-          </svg>
-        </button>
+        <div className={styles.tools}>
+          <button
+            type="button"
+            ref={menuButton}
+            className={`${styles.iconButton} ${styles.menuButton}`}
+            aria-label={menuOpen ? text.closeMenu : text.openMenu}
+            aria-expanded={menuOpen}
+            aria-controls={navId}
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d={menuOpen ? 'm6 6 12 12M18 6 6 18' : 'M4 6h16M4 12h16M4 18h16'} />
+            </svg>
+          </button>
+          <CommandPalette buttonClassName={styles.iconButton} onNavigate={() => setMenuOpen(false)} />
+        </div>
 
         <nav id={navId} className={styles.nav} data-open={menuOpen} aria-label={text.navigation}>
           <ul className={styles.navList} role="list">
