@@ -68,6 +68,24 @@ test('reads shareable project filters from the URL', async () => {
   expect(filterProjects(projects, search ?? {}).map((project) => project.slug)).toEqual(['mosaic-portfolio'])
 })
 
+test.each([
+  ['/team', undefined],
+  ['/team?available=true', true],
+  ['/team?available=false', undefined],
+  ['/team?available=yes', undefined],
+  ['/team?available=%22true%22', undefined],
+  ['/team?available=true&available=false', undefined],
+])('validates member availability at %s', (pathname, available) => {
+  const router = createRouter({
+    routeTree,
+    history: createMemoryHistory({ initialEntries: [pathname] }),
+  })
+
+  const match = router.matchRoutes(router.state.location).at(-1)
+  expect(match?.routeId).toBe('/team/')
+  expect(match?.search).toEqual({ available })
+})
+
 test('normalizes numeric searches while ignoring repeated and blank filters', async () => {
   const router = createRouter({
     routeTree,
