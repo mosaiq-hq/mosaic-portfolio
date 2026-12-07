@@ -1,6 +1,6 @@
 .badge {
-  --status-ink: var(--color-dark-green);
-  --status-fill: var(--color-soft-mint);
+  --status-ink: var(--color-forest-green);
+  --status-fill: color-mix(in srgb, var(--color-champagne) 65%, #b7efce);
   --button-border-color: color-mix(in srgb, var(--status-ink) 18%, var(--status-fill));
 
   gap: var(--space-2);
@@ -33,8 +33,8 @@
 }
 
 .badge[data-availability='unavailable'] {
-  --status-ink: var(--color-velvet);
-  --status-fill: var(--color-warm-pink);
+  --status-ink: var(--color-burgundy);
+  --status-fill: color-mix(in srgb, var(--color-champagne) 45%, var(--color-soft-pink));
 }
 
 .badge[data-availability='unavailable'] .icon::before {
