@@ -62,8 +62,15 @@
   --button-border-color: var(--card-text);
 }
 
-.profile .download {
+.resumeActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
   margin-block-start: var(--space-6);
+}
+
+.profile .download {
   background: var(--card-text);
   color: var(--card-bg);
   font-weight: var(--font-weight-semibold);
@@ -186,7 +193,7 @@
     --card-padding: var(--space-3);
   }
 
-  .page :is(.back, .profile .download) {
+  .page :is(.back, .resumeActions) {
     display: none;
   }
 

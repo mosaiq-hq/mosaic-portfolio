@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from '@tanstack/react-router'
 import { PostCard } from '../../components/ui/PostCard'
 import { Card } from '../../components/ui/Card'
+import { MemberAvailability } from '../../components/ui/MemberAvailability'
 import { ProjectCard } from '../../components/ui/ProjectCard'
 import { useLanguage } from '../../context/language'
 import { formatDate } from '../../lib/formatDate'
@@ -74,16 +75,19 @@ function ResumePage() {
         <div className={styles.profile}>
           <h1>{name[language]}</h1>
           <p className={styles.role}>{role[language]}</p>
-          {resumePdfUrl && (
-            <a
-              className={`${sharedStyles.button} ${styles.download}`}
-              href={`${import.meta.env.BASE_URL}${resumePdfUrl}`}
-              aria-label={`${text.download} · ${name[language]} (PDF)`}
-              download
-            >
-              {text.download}
-            </a>
-          )}
+          <div className={styles.resumeActions}>
+            {resumePdfUrl && (
+              <a
+                className={`${sharedStyles.button} ${styles.download}`}
+                href={`${import.meta.env.BASE_URL}${resumePdfUrl}`}
+                aria-label={`${text.download} · ${name[language]} (PDF)`}
+                download
+              >
+                {text.download}
+              </a>
+            )}
+            <MemberAvailability available={member.available} />
+          </div>
           {hasContact && (
             <div className={styles.heroLinks}>
               <p>{text.contact}</p>
