@@ -111,6 +111,21 @@
   min-inline-size: 0;
 }
 
+.sectionHeading {
+  margin-block-start: var(--space-3);
+  font-size: 1.35em;
+  line-height: 1.4;
+}
+
+.excerpt {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-inline-start: 3px solid var(--accent-color);
+  background: var(--surface-bg);
+}
+
 .related {
   display: grid;
   gap: var(--space-2);

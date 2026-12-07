@@ -104,11 +104,13 @@ export const posts: readonly Post[] = [
     featured: true,
     slug: 'bootcamp-winner',
     title: {
-      en: 'We took first place at the Hamrah Aval and Snapp frontend bootcamp.',
-      fa: 'در بوت‌کمپ فرانت‌اند همراه اول و اسنپ اول شدیم.',
+      en: 'We took first place at the Hamrah Aval and Snapp Market frontend bootcamp!',
+      fa: 'ما در بوت‌کمپ فرانت اند همراه اول و اسنپ مارکت اول شدیم!',
     },
-    summary: pendingSummary,
-    // TODO(author): replace
+    summary: {
+      en: 'This article isn’t what you think it is.',
+      fa: 'این مقاله آن چیزی نیست که فکر می‌کنید.',
+    },
     body: { fa: bootcampWinnerFa, en: bootcampWinnerEn },
     cover: {
       src: bootcampWinner,

@@ -75,9 +75,25 @@ function PostDetailsPage() {
             </Link>
           </div>
           <div className={styles.prose}>
-            {paragraphs.map((paragraph, index) => (
-              <p key={index}>{paragraph}</p>
-            ))}
+            {paragraphs.map((paragraph, index) => {
+              if (paragraph.startsWith('## ')) {
+                return <h2 className={styles.sectionHeading} key={index}>{paragraph.slice(3)}</h2>
+              }
+
+              return paragraph.startsWith('> ') ? (
+                <blockquote className={styles.excerpt} key={index}>
+                  {paragraph.slice(2).split(/\n> /).map((line, lineIndex) => (
+                    <p key={lineIndex}>{line}</p>
+                  ))}
+                </blockquote>
+              ) : (
+                <p key={index}>
+                  {paragraph.split(/\*\*([^*\n]+)\*\*/).map((part, partIndex) => (
+                    partIndex % 2 === 0 ? part : <strong key={partIndex}>{part}</strong>
+                  ))}
+                </p>
+              )
+            })}
           </div>
         </div>
 
