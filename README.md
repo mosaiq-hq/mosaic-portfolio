@@ -85,8 +85,7 @@ GitHub Actions برای هر PR وابستگی‌ها را از lockfile نصب 
 | عضو | تغییرات در حال بازبینی | PR |
 | --- | --- | --- |
 | علیرضا عربشاهی | نام دوزبانهٔ برند در هدر و فوتر، تنظیمات اینترو در موبایل، مستندات تحویل و اصلاح وابستگی‌ها | [#39](https://github.com/mosaiq-hq/mosaic-portfolio/pull/39) |
-
-نشان دوزبانهٔ «آمادهٔ همکاری» روی کارت تیم و کنار دانلود رزومه، سهم علیرضا عربشاهی در [درخواست تغییر #37](https://github.com/mosaiq-hq/mosaic-portfolio/issues/37)، برای بازبینی محلی آماده است.
+| علیرضا عربشاهی | نشان دوزبانهٔ وضعیت همکاری روی کارت تیم و کنار دانلود رزومه، و رابط فیلتر در [درخواست تغییر #37](https://github.com/mosaiq-hq/mosaic-portfolio/issues/37) | [#42](https://github.com/mosaiq-hq/mosaic-portfolio/pull/42) |
 
 باران در [#23](https://github.com/mosaiq-hq/mosaic-portfolio/pull/23) هم برای اعتبارسنجی فیلترهای پروژه و به‌روزرسانی README مشارکت کرد. آن PR بسته شد و تاریخچهٔ آن در GitHub در دسترس است.
 
