@@ -1,16 +1,13 @@
 .page {
   gap: clamp(var(--space-6), 4vw, 3rem);
-  --page-padding: clamp(var(--space-8), 6vw, 5rem) var(--space-4);
 }
 
 .intro {
-  display: grid;
-  gap: var(--space-3);
-  max-inline-size: 50rem;
-}
+  --card-padding: clamp(var(--space-6), 5vw, 4rem);
 
-.eyebrow {
-  color: var(--accent-color);
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
 }
 
 .intro h1 {
@@ -25,7 +22,7 @@
 }
 
 .intro p:last-child {
-  color: var(--text-secondary);
+  max-inline-size: 46ch;
   font-size: clamp(var(--font-size-base), 2vw, var(--font-size-lg));
 }
 

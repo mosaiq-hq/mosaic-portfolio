@@ -62,11 +62,11 @@ function TeamPage() {
 
   return (
     <div className={`${sharedStyles.page} ${styles.page}`}>
-      <div className={styles.intro}>
-        <p className={`${sharedStyles.eyebrow} ${styles.eyebrow}`}>{text.eyebrow}</p>
+      <Card color="midnight" className={styles.intro}>
+        <p className={sharedStyles.eyebrow}>{text.eyebrow}</p>
         <h1>{text.heading}</h1>
         <p>{text.description}</p>
-      </div>
+      </Card>
 
       <div className={styles.memberList}>
         <div className={styles.filterBar}>

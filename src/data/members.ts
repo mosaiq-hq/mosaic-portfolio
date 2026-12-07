@@ -80,7 +80,7 @@ export const members: readonly Member[] = [
   },
   {
     slug: 'alireza',
-    available: false,
+    available: true,
     color: 'berry',
     name: { en: 'Alireza Arabshahi', fa: 'علیرضا عربشاهی' },
     role: { en: 'Software Developer', fa: 'توسعه‌دهنده نرم‌افزار' },
