@@ -188,3 +188,13 @@
     block-size: 1.75rem;
   }
 }
+
+@media (max-width: 22rem) {
+  .inner {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      'brand brand'
+      'tools controls'
+      'nav nav';
+  }
+}

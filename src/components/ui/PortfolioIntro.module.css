@@ -132,6 +132,18 @@
   }
 }
 
+@media (width <= 56rem) and (orientation: portrait) {
+  .street {
+    --window-width: calc(var(--building-width) * var(--window-span));
+    /* Keep both windows centered with room on either side at peak zoom. */
+    --zoom-scale: clamp(
+      1,
+      tan(atan2(calc(100vw - 1rem), var(--window-width))),
+      1.5
+    );
+  }
+}
+
 @media (width > 56rem) {
   .street {
     --zoom-scale: 3.8;
