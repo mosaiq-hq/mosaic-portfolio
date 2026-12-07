@@ -146,7 +146,7 @@
 
 @media (width > 56rem) {
   .street {
-    --zoom-scale: min(3.8, calc((100vw - 1rem) / var(--window-width)));
+    --zoom-scale: min(3.8, tan(atan2(calc(100vw - 1rem), var(--window-width))));
   }
 }
 
