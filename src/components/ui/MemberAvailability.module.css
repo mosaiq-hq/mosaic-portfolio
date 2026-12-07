@@ -1,28 +1,25 @@
 .badge {
-  --status-accent: var(--color-forest-green);
+  --status-ink: var(--color-dark-green);
+  --status-fill: var(--color-soft-mint);
+  --button-border-color: color-mix(in srgb, var(--status-ink) 18%, var(--status-fill));
 
-  display: inline-flex;
-  align-items: center;
   gap: var(--space-2);
-  padding: var(--space-1);
-  padding-inline-end: var(--space-3);
-  border-radius: var(--radius-md);
-  background: var(--color-buttermilk);
-  color: var(--status-accent);
-  font-size: var(--font-size-base);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  background: var(--status-fill);
+  color: var(--status-ink);
   font-weight: var(--font-weight-semibold);
-  line-height: var(--line-height-tight);
 }
 
 .icon {
   display: grid;
   place-items: center;
   flex: none;
-  inline-size: 1.75rem;
-  block-size: 1.75rem;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
   border-radius: var(--radius-sm);
-  background: var(--status-accent);
-  color: var(--color-buttermilk);
+  background: var(--status-ink);
+  color: var(--status-fill);
 }
 
 .icon::before {
@@ -36,7 +33,8 @@
 }
 
 .badge[data-availability='unavailable'] {
-  --status-accent: var(--color-berry-burgundy);
+  --status-ink: var(--color-velvet);
+  --status-fill: var(--color-warm-pink);
 }
 
 .badge[data-availability='unavailable'] .icon::before {

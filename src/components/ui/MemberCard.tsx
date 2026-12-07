@@ -36,17 +36,19 @@ export function MemberCard({
       {portrait && <img data-member-portrait={slug} className={styles.portrait} src={portrait.src} alt={portrait.alt[language]} />}
       <NameHeading className={styles.name}><bdi>{name}</bdi></NameHeading>
       {role && <p className={styles.role}>{role}</p>}
-      {!compact && (
-        <div><MemberAvailability available={member.available} /></div>
-      )}
       {!compact && <p>{member.bio[language]}</p>}
       <TagList items={skills} />
       <div className={styles.actions}>
         <Link className={`${sharedStyles.button} ${styles.resume}`} to="/team/$slug" params={{ slug }} aria-label={`${text.resume} · ${name}`}>
           {text.resume}
         </Link>
-        {contact?.githubUrl && <a href={contact.githubUrl}><bdi lang="en">GitHub</bdi></a>}
-        {contact?.linkedinUrl && <a href={contact.linkedinUrl}><bdi lang="en">LinkedIn</bdi></a>}
+        {!compact && <MemberAvailability available={member.available} />}
+        {(contact?.githubUrl || contact?.linkedinUrl) && (
+          <div className={styles.socialLinks}>
+            {contact.githubUrl && <a href={contact.githubUrl}><bdi lang="en">GitHub</bdi></a>}
+            {contact.linkedinUrl && <a href={contact.linkedinUrl}><bdi lang="en">LinkedIn</bdi></a>}
+          </div>
+        )}
       </div>
     </Card>
   )
