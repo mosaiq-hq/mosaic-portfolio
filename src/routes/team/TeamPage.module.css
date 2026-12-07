@@ -94,9 +94,12 @@
 }
 
 @media (forced-colors: active) {
+  .availabilityFilter span {
+    border: 1px solid transparent;
+  }
+
   .availabilityFilter input:checked + span {
-    outline: 1px solid Highlight;
-    outline-offset: -2px;
+    border-color: Highlight;
   }
 }
 
