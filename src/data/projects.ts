@@ -152,7 +152,7 @@ export const projects: readonly Project[] = [
       src: mosaicImage,
       alt: { en: 'MOSAIC team portfolio illustration', fa: 'تصویرسازی پورتفولیوی تیم موزاییک' },
     },
-    repositoryUrl: 'https://github.com/mosaic-dev-team/mosaic-portfolio',
+    repositoryUrl: 'https://github.com/mosaiq-hq/mosaic-portfolio',
   },
   {
     slug: 'filmcheck',
