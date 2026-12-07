@@ -2,6 +2,7 @@ import { Link } from '@tanstack/react-router'
 import { useLanguage } from '../../context/language'
 import type { Member } from '../../data/types'
 import { Card } from './Card'
+import { MemberAvailability } from './MemberAvailability'
 import { TagList } from './TagList'
 import sharedStyles from '../../styles/shared.module.css'
 import styles from './MemberCard.module.css'
@@ -35,6 +36,9 @@ export function MemberCard({
       {portrait && <img data-member-portrait={slug} className={styles.portrait} src={portrait.src} alt={portrait.alt[language]} />}
       <NameHeading className={styles.name}><bdi>{name}</bdi></NameHeading>
       {role && <p className={styles.role}>{role}</p>}
+      {!compact && (
+        <div><MemberAvailability available={member.available} /></div>
+      )}
       {!compact && <p>{member.bio[language]}</p>}
       <TagList items={skills} />
       <div className={styles.actions}>

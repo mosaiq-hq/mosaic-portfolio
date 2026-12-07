@@ -1,0 +1,47 @@
+.badge {
+  --status-accent: var(--color-forest-green);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1);
+  padding-inline-end: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-buttermilk);
+  color: var(--status-accent);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--status-accent);
+  color: var(--color-buttermilk);
+}
+
+.icon::before {
+  content: '';
+  box-sizing: border-box;
+  width: 7px;
+  height: 12px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+
+.badge[data-availability='unavailable'] {
+  --status-accent: var(--color-berry-burgundy);
+}
+
+.badge[data-availability='unavailable'] .icon::before {
+  width: 7px;
+  height: 10px;
+  border-width: 0 2px;
+  transform: none;
+}
