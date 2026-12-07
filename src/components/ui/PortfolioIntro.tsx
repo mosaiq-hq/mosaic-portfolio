@@ -78,6 +78,7 @@ export function PortfolioIntro() {
         style={
           {
             '--building-ratio': `${artwork.width} / ${artwork.height}`,
+            '--window-span': (rightLeft + rightWidth - roomLeft) / artwork.width,
             '--window-offset':
               (roomTop + roomHeight / 2 - artwork.height / 2) / artwork.width,
             '--window-offset-x':

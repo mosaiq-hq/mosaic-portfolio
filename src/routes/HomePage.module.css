@@ -1,20 +1,17 @@
-:global(html):has(.homeLayout) {
+:global(html:not([data-intro='playing'])):has(.homeLayout) {
   scrollbar-gutter: stable;
-}
-
-.heroFrame {
-  display: grid;
-  grid-template-rows: 1fr;
-}
-
-.heroFrame > .hero {
-  min-block-size: 0;
-  overflow: clip;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .heroFrame {
+    display: grid;
+    grid-template-rows: 1fr;
     transition: grid-template-rows 360ms cubic-bezier(0.22, 0.8, 0.25, 1);
+  }
+
+  .heroFrame > .hero {
+    min-block-size: 0;
+    overflow: clip;
   }
 
   :global(html[data-intro='playing']) .heroFrame {

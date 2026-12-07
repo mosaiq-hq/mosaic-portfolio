@@ -6,11 +6,13 @@
 
 | مسیر | امکانات |
 | --- | --- |
-| `/` | معرفی تیم، تصویر پانورامای هماهنگ با تم، پروژه‌های منتخب، مقالهٔ ویژه و راه تماس. مقدمهٔ پیکسلی در نخستین بازدید هر نشست نمایش داده می‌شود و می‌توان آن را رد کرد. |
+| `/` | معرفی تیم، تصویر پانورامای هماهنگ با تم، پروژه‌های منتخب، مقالهٔ ویژه و راه تماس. مقدمهٔ پیکسلی هنگام بازکردن مستقیم صفحهٔ اصلی نمایش داده می‌شود و می‌توان آن را رد کرد. |
 | `/team` و `/team/:slug` | فهرست اعضا و رزومهٔ قابل‌اشتراک هر عضو با نسخهٔ PDF، پروژه‌ها و مقاله‌های او. |
 | `/projects` و `/projects/:slug` | جست‌وجوی عنوان فارسی و انگلیسی و فیلتر بر اساس عضو و برچسب. فیلترها در URL ذخیره می‌شوند. صفحهٔ جزئیات سهم اعضا، دستاوردها و لینک‌های پروژه را نمایش می‌دهد. |
 | `/blog` و `/blog/:slug` | فهرست نوشته‌های منتشرشده و صفحهٔ مقاله با کاور، نویسنده، تاریخ انتشار، زمان مطالعه و لینک نوشته‌های دیگر. |
 | مسیر یا شناسهٔ نامعتبر | صفحهٔ «پیدا نشد» با امکان بازگشت به بخش‌های سایت. |
+
+پالت فرمان دوزبانه با `Ctrl+K` یا `⌘K` باز می‌شود و برای جست‌وجو، ناوبری و تغییر تم و زبان در دسترس است. ترجیح تم و زبان بعد از بارگذاری مجدد حفظ می‌شود.
 
 ## اجرای محلی
 
@@ -63,9 +65,27 @@ GitHub Actions برای هر PR وابستگی‌ها را از lockfile نصب 
 
 ## سهم اعضای تیم
 
-| عضو | بخش‌های ساخته‌شده و PRهای ادغام‌شده |
-| --- | --- |
-| باران شیخ ستانی | [زیرساخت رابط، تم، زبان و اجزای مشترک #11](https://github.com/mosaiq-hq/mosaic-portfolio/pull/11) و [هویت بصری موزاییک، صفحهٔ اصلی و رابط صفحات #12](https://github.com/mosaiq-hq/mosaic-portfolio/pull/12) |
-| علیرضا عربشاهی | [اسکلت پروژه #5](https://github.com/mosaiq-hq/mosaic-portfolio/pull/5)، [Docker و انتشار خودکار #10](https://github.com/mosaiq-hq/mosaic-portfolio/pull/10)، [مدل داده و مسیرها #13](https://github.com/mosaiq-hq/mosaic-portfolio/pull/13)، [فیلترهای URL و بارگذاری جزئیات #15](https://github.com/mosaiq-hq/mosaic-portfolio/pull/15)، [بازآرایی ساختار و تست‌ها #24](https://github.com/mosaiq-hq/mosaic-portfolio/pull/24)، [مقدمهٔ پیکسلی #25](https://github.com/mosaiq-hq/mosaic-portfolio/pull/25)، [پانورامای تمام‌عرض #29](https://github.com/mosaiq-hq/mosaic-portfolio/pull/29) و [وبلاگ دوزبانه #30](https://github.com/mosaiq-hq/mosaic-portfolio/pull/30) |
+### تغییرات ادغام‌شده در `main`
 
-فهرست کامل در [PRهای بسته‌شدهٔ مخزن](https://github.com/mosaiq-hq/mosaic-portfolio/pulls?q=is%3Apr+state%3Aclosed) در دسترس است. کاربرد ابزارهای هوش مصنوعی و روش بررسی خروجی‌ها در [AI-USAGE.md](AI-USAGE.md) ثبت شده‌اند.
+| عضو | بخش‌های ساخته‌شده | PR |
+| --- | --- | --- |
+| علیرضا عربشاهی | اسکلت React و TypeScript، Docker و انتشار خودکار | [#5](https://github.com/mosaiq-hq/mosaic-portfolio/pull/5)، [#10](https://github.com/mosaiq-hq/mosaic-portfolio/pull/10) |
+| باران شیخ ستانی | زیرساخت رابط، تم و زبان، هویت بصری و پیاده‌سازی رابط صفحهٔ اصلی و صفحات داخلی | [#11](https://github.com/mosaiq-hq/mosaic-portfolio/pull/11)، [#12](https://github.com/mosaiq-hq/mosaic-portfolio/pull/12) |
+| علیرضا عربشاهی | مدل دادهٔ دوزبانه، مسیرها، فیلتر پروژه‌ها در URL، بارگذاری جزئیات و بازآرایی ساختار و تست‌ها | [#13](https://github.com/mosaiq-hq/mosaic-portfolio/pull/13)، [#15](https://github.com/mosaiq-hq/mosaic-portfolio/pull/15)، [#24](https://github.com/mosaiq-hq/mosaic-portfolio/pull/24) |
+| علیرضا عربشاهی | مقدمهٔ پیکسلی اولیه و پانورامای تمام‌عرض صفحهٔ اصلی | [#25](https://github.com/mosaiq-hq/mosaic-portfolio/pull/25)، [#29](https://github.com/mosaiq-hq/mosaic-portfolio/pull/29) |
+| باران شیخ ستانی و علیرضا عربشاهی | بازطراحی مقدمهٔ آپارتمان و گذار به صفحهٔ اصلی. باران روی نسخهٔ اولیه و هم‌ترازی پرتره‌ها کار کرد و علیرضا نسخهٔ نهایی انیمیشن و فشرده‌سازی تصاویر را پیاده کرد. | [#31](https://github.com/mosaiq-hq/mosaic-portfolio/pull/31) |
+| علیرضا عربشاهی | وبلاگ دوزبانه، انتقال متن مقاله‌ها به فایل‌های محتوایی، افزودن FilmCheck و گسترش تست‌های تحویل | [#30](https://github.com/mosaiq-hq/mosaic-portfolio/pull/30)، [#34](https://github.com/mosaiq-hq/mosaic-portfolio/pull/34) |
+| باران شیخ ستانی | پالت فرمان دوزبانه، میان‌بر کیبورد و فرمان‌های ناوبری و تغییر تم و زبان | [#35](https://github.com/mosaiq-hq/mosaic-portfolio/pull/35) |
+
+نویسندگی مقاله‌های منتشرشده با علیرضا عربشاهی (سه مقاله) و باران شیخ ستانی (دو مقاله) است. نام نویسنده در صفحهٔ هر مقاله به رزومهٔ او لینک می‌شود.
+
+### PRهای باز
+
+| عضو | تغییرات در حال بازبینی | PR |
+| --- | --- | --- |
+| علیرضا عربشاهی | نام دوزبانهٔ برند در هدر و فوتر، تنظیمات اینترو در موبایل، مستندات تحویل و اصلاح وابستگی‌ها | [#39](https://github.com/mosaiq-hq/mosaic-portfolio/pull/39) |
+| باران شیخ ستانی | مدل داده و فیلتر دوزبانهٔ «آماده همکاری» در `/team?available=true` همراه با تست‌ها. نشان کارت و رزومه در ادامهٔ درخواست تغییر پیگیری می‌شود. | [#40](https://github.com/mosaiq-hq/mosaic-portfolio/pull/40)، [درخواست تغییر #37](https://github.com/mosaiq-hq/mosaic-portfolio/issues/37) |
+
+باران در [#23](https://github.com/mosaiq-hq/mosaic-portfolio/pull/23) هم برای اعتبارسنجی فیلترهای پروژه و به‌روزرسانی README مشارکت کرد. آن PR بسته شد و تاریخچهٔ آن در GitHub در دسترس است.
+
+ابزارهای هوش مصنوعی استفاده‌شده، تغییرات نگه‌داشته‌شده و روش بررسی آن‌ها در [AI-USAGE.md](AI-USAGE.md) ثبت شده‌اند.

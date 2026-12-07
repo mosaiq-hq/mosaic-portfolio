@@ -27,15 +27,23 @@
   align-items: center;
   gap: var(--space-2);
   min-block-size: 2.75rem;
-  color: inherit;
+  color: var(--nav-accent);
   font-family: var(--font-display);
-  font-size: var(--font-size-lg);
+  font-size: 1.75rem;
   font-weight: var(--font-weight-bold);
+  line-height: 1;
+  letter-spacing: 0.045em;
   text-decoration: none;
 }
 
 .brand img {
   flex: none;
+}
+
+.brand :lang(fa) {
+  font-family: var(--font-persian);
+  line-height: var(--line-height-tight);
+  letter-spacing: normal;
 }
 
 .nav {
@@ -148,7 +156,7 @@
 
   .brand {
     justify-self: center;
-    font-size: var(--font-size-base);
+    font-size: 1.125rem;
   }
 
   .controls {
@@ -170,8 +178,23 @@
   }
 }
 
-@media (max-width: 24rem) {
-  .brand bdi {
-    display: none;
+@media (max-width: 26rem) {
+  .inner {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .brand img {
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+  }
+}
+
+@media (max-width: 22rem) {
+  .inner {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      'brand brand'
+      'tools controls'
+      'nav nav';
   }
 }
