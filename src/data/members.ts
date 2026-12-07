@@ -5,6 +5,7 @@ import type { Member } from './types'
 export const members: readonly Member[] = [
   {
     slug: 'baran',
+    available: true,
     color: 'darkGreen',
     name: { en: 'Baran Sheikhestani', fa: 'باران شیخ ستانی' },
     role: {
@@ -79,6 +80,7 @@ export const members: readonly Member[] = [
   },
   {
     slug: 'alireza',
+    available: true,
     color: 'berry',
     name: { en: 'Alireza Arabshahi', fa: 'علیرضا عربشاهی' },
     role: { en: 'Software Developer', fa: 'توسعه‌دهنده نرم‌افزار' },

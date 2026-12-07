@@ -22,6 +22,7 @@ export type Picture = {
 
 export type Member = {
   slug: string
+  available: boolean
   color: CardColor
   name: Localized
   role: Localized

@@ -4,6 +4,10 @@ import { members } from './members'
 import { posts } from './posts'
 import { projects } from './projects'
 
+test.each([...members, sampleMember])('provides boolean availability for $slug', ({ available }) => {
+  expect(typeof available).toBe('boolean')
+})
+
 test('project contributors and post authors resolve to members', () => {
   expect(members.length).toBeGreaterThan(0)
   expect(projects.length).toBeGreaterThan(0)
