@@ -9,6 +9,7 @@ import { navigation } from './navigation'
 
 const copy = {
   en: {
+    brand: 'MOSAIC',
     navigation: 'Main navigation',
     openMenu: 'Open navigation',
     closeMenu: 'Close navigation',
@@ -19,6 +20,7 @@ const copy = {
     fa: 'Persian',
   },
   fa: {
+    brand: 'موزاییک',
     navigation: 'ناوبری اصلی',
     openMenu: 'باز کردن منو',
     closeMenu: 'بستن منو',
@@ -57,11 +59,10 @@ export function Header() {
         <Link
           to="/"
           className={styles.brand}
-          aria-label="MOSAIC"
           onClick={() => setMenuOpen(false)}
         >
           <img src={logo} alt="" width="36" height="36" />
-          <bdi lang="en">MOSAIC</bdi>
+          <bdi lang={language}>{text.brand}</bdi>
         </Link>
 
         <div className={styles.tools}>
