@@ -1,0 +1,45 @@
+.badge {
+  --status-ink: var(--color-forest-green);
+  --status-fill: color-mix(in srgb, var(--color-champagne) 65%, #b7efce);
+  --button-border-color: color-mix(in srgb, var(--status-ink) 18%, var(--status-fill));
+
+  gap: var(--space-2);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  background: var(--status-fill);
+  color: var(--status-ink);
+  font-weight: var(--font-weight-semibold);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  border-radius: var(--radius-sm);
+  background: var(--status-ink);
+  color: var(--status-fill);
+}
+
+.icon::before {
+  content: '';
+  box-sizing: border-box;
+  width: 7px;
+  height: 12px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+
+.badge[data-availability='unavailable'] {
+  --status-ink: var(--color-burgundy);
+  --status-fill: color-mix(in srgb, var(--color-champagne) 45%, var(--color-soft-pink));
+}
+
+.badge[data-availability='unavailable'] .icon::before {
+  width: 7px;
+  height: 10px;
+  border-width: 0 2px;
+  transform: none;
+}

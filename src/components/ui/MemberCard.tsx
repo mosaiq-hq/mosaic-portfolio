@@ -2,6 +2,7 @@ import { Link } from '@tanstack/react-router'
 import { useLanguage } from '../../context/language'
 import type { Member } from '../../data/types'
 import { Card } from './Card'
+import { MemberAvailability } from './MemberAvailability'
 import { TagList } from './TagList'
 import sharedStyles from '../../styles/shared.module.css'
 import styles from './MemberCard.module.css'
@@ -41,8 +42,13 @@ export function MemberCard({
         <Link className={`${sharedStyles.button} ${styles.resume}`} to="/team/$slug" params={{ slug }} aria-label={`${text.resume} · ${name}`}>
           {text.resume}
         </Link>
-        {contact?.githubUrl && <a href={contact.githubUrl}><bdi lang="en">GitHub</bdi></a>}
-        {contact?.linkedinUrl && <a href={contact.linkedinUrl}><bdi lang="en">LinkedIn</bdi></a>}
+        {!compact && <MemberAvailability available={member.available} />}
+        {(contact?.githubUrl || contact?.linkedinUrl) && (
+          <div className={styles.socialLinks}>
+            {contact.githubUrl && <a href={contact.githubUrl}><bdi lang="en">GitHub</bdi></a>}
+            {contact.linkedinUrl && <a href={contact.linkedinUrl}><bdi lang="en">LinkedIn</bdi></a>}
+          </div>
+        )}
       </div>
     </Card>
   )

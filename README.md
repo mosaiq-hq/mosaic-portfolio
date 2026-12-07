@@ -76,6 +76,8 @@ GitHub Actions برای هر PR وابستگی‌ها را از lockfile نصب 
 | باران شیخ ستانی و علیرضا عربشاهی | بازطراحی مقدمهٔ آپارتمان و گذار به صفحهٔ اصلی. باران روی نسخهٔ اولیه و هم‌ترازی پرتره‌ها کار کرد و علیرضا نسخهٔ نهایی انیمیشن و فشرده‌سازی تصاویر را پیاده کرد. | [#31](https://github.com/mosaiq-hq/mosaic-portfolio/pull/31) |
 | علیرضا عربشاهی | وبلاگ دوزبانه، انتقال متن مقاله‌ها به فایل‌های محتوایی، افزودن FilmCheck و گسترش تست‌های تحویل | [#30](https://github.com/mosaiq-hq/mosaic-portfolio/pull/30)، [#34](https://github.com/mosaiq-hq/mosaic-portfolio/pull/34) |
 | باران شیخ ستانی | پالت فرمان دوزبانه، میان‌بر کیبورد و فرمان‌های ناوبری و تغییر تم و زبان | [#35](https://github.com/mosaiq-hq/mosaic-portfolio/pull/35) |
+| علیرضا عربشاهی | نام دوزبانهٔ برند در هدر و فوتر، تنظیمات اینترو در موبایل، مستندات تحویل و اصلاح وابستگی‌ها | [#39](https://github.com/mosaiq-hq/mosaic-portfolio/pull/39) |
+| باران شیخ ستانی | مدل داده، تست‌ها و فیلتر دوزبانهٔ «آماده همکاری» در `/team?available=true` | [#40](https://github.com/mosaiq-hq/mosaic-portfolio/pull/40) |
 
 نویسندگی مقاله‌های منتشرشده با علیرضا عربشاهی (سه مقاله) و باران شیخ ستانی (دو مقاله) است. نام نویسنده در صفحهٔ هر مقاله به رزومهٔ او لینک می‌شود.
 
@@ -83,8 +85,7 @@ GitHub Actions برای هر PR وابستگی‌ها را از lockfile نصب 
 
 | عضو | تغییرات در حال بازبینی | PR |
 | --- | --- | --- |
-| علیرضا عربشاهی | نام دوزبانهٔ برند در هدر و فوتر، تنظیمات اینترو در موبایل، مستندات تحویل و اصلاح وابستگی‌ها | [#39](https://github.com/mosaiq-hq/mosaic-portfolio/pull/39) |
-| باران شیخ ستانی | مدل داده و فیلتر دوزبانهٔ «آماده همکاری» در `/team?available=true` همراه با تست‌ها. نشان کارت و رزومه در ادامهٔ درخواست تغییر پیگیری می‌شود. | [#40](https://github.com/mosaiq-hq/mosaic-portfolio/pull/40)، [درخواست تغییر #37](https://github.com/mosaiq-hq/mosaic-portfolio/issues/37) |
+| علیرضا عربشاهی | نشان دوزبانهٔ وضعیت همکاری روی کارت تیم و کنار دانلود رزومه، و رابط فیلتر در [درخواست تغییر #37](https://github.com/mosaiq-hq/mosaic-portfolio/issues/37) | [#42](https://github.com/mosaiq-hq/mosaic-portfolio/pull/42) |
 
 باران در [#23](https://github.com/mosaiq-hq/mosaic-portfolio/pull/23) هم برای اعتبارسنجی فیلترهای پروژه و به‌روزرسانی README مشارکت کرد. آن PR بسته شد و تاریخچهٔ آن در GitHub در دسترس است.
 
