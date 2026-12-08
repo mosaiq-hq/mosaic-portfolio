@@ -11,7 +11,7 @@ import { sampleMember, samplePost } from './test/fixtures'
 import { members } from './data/members'
 import { posts } from './data/posts'
 import { mosaicProjectSlug, projects } from './data/projects'
-import type { ProjectFilters } from './data/types'
+import type { Language, ProjectFilters } from './data/types'
 import { formatDate } from './lib/formatDate'
 import { validateProjectFilters } from './lib/projectFilters'
 import { readingMinutes } from './lib/readingTime'
@@ -31,7 +31,11 @@ vi.mock('./data/posts', async (importOriginal) => {
   return { posts: [...posts, samplePost] }
 })
 
-async function renderRoute(pathname: string, projectFilters?: ProjectFilters) {
+async function renderRoute(
+  pathname: string,
+  projectFilters?: ProjectFilters,
+  language?: Language,
+) {
   const history = createMemoryHistory({ initialEntries: [pathname] })
   if (projectFilters) history.replace(pathname, { projectFilters })
 
@@ -42,7 +46,7 @@ async function renderRoute(pathname: string, projectFilters?: ProjectFilters) {
 
   await router.load()
 
-  return renderRouter(router)
+  return renderRouter(router, language)
 }
 
 test('exposes the localized command palette and existing content from the header', async () => {
@@ -70,10 +74,11 @@ test('exposes the localized command palette and existing content from the header
 
 function renderRouter(
   router: ReturnType<typeof createRouter<typeof routeTree>>,
+  language: Language = 'fa',
 ) {
   return renderToStaticMarkup(
     <ThemeContext.Provider value={{ theme: 'light', toggleTheme() {} }}>
-      <LanguageContext.Provider value={{ language: 'fa', setLanguage() {} }}>
+      <LanguageContext.Provider value={{ language, setLanguage() {} }}>
         <RouterProvider router={router} />
       </LanguageContext.Provider>
     </ThemeContext.Provider>,
@@ -362,6 +367,18 @@ test.each(members)('renders the shared résumé for $slug', async (member) => {
     .match(/<a\b[^>]*>/g)
     ?.find((link) => link.includes(`href="/${member.resumePdfUrl}"`))
   expect(downloadLink).toContain('download=""')
+  expect(markup).toMatch(
+    /<button[^>]*type="button"[^>]*>نسخه چاپی رزومه<\/button>/,
+  )
+
+  const englishMarkup = await renderRoute(
+    `/team/${member.slug}`,
+    undefined,
+    'en',
+  )
+  expect(englishMarkup).toMatch(
+    /<button[^>]*type="button"[^>]*>Print résumé<\/button>/,
+  )
 
   const projectLinks = Array.from(
     markup.matchAll(/href="\/projects\/([^"]+)"/g),
