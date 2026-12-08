@@ -56,7 +56,8 @@ export const Route = createFileRoute('/projects/')({
 function ProjectsPage() {
   const { language } = useLanguage()
   const { filters, results, onChange, onClear } = useProjectFilters()
-  const returnFilters = validateProjectFilters(filters)
+  const { q, member, tag } = filters
+  const returnFilters = { q, member, tag }
   const searchInput = useRef<HTMLInputElement>(null)
   const text = copy[language]
   usePageTitle(text.pageTitle)
