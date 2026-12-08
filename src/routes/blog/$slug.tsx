@@ -1,5 +1,6 @@
 import { createFileRoute, Link, notFound } from '@tanstack/react-router'
 import { Card } from '../../components/ui/Card'
+import { PostBody } from '../../components/ui/PostBody'
 import { TagList } from '../../components/ui/TagList'
 import { useLanguage } from '../../context/language'
 import { formatDate } from '../../lib/formatDate'
@@ -39,7 +40,6 @@ function PostDetailsPage() {
   usePageTitle(post.title[language])
   const text = copy[language]
   const body = post.body[language]
-  const paragraphs = body.split(/\n\s*\n/).filter((paragraph) => paragraph.trim())
   const minutes = readingMinutes(body).toLocaleString(language)
 
   return (
@@ -74,27 +74,12 @@ function PostDetailsPage() {
               {text.resume}
             </Link>
           </div>
-          <div className={styles.prose}>
-            {paragraphs.map((paragraph, index) => {
-              if (paragraph.startsWith('## ')) {
-                return <h2 className={styles.sectionHeading} key={index}>{paragraph.slice(3)}</h2>
-              }
-
-              return paragraph.startsWith('> ') ? (
-                <blockquote className={styles.excerpt} key={index}>
-                  {paragraph.slice(2).split(/\n> /).map((line, lineIndex) => (
-                    <p key={lineIndex}>{line}</p>
-                  ))}
-                </blockquote>
-              ) : (
-                <p key={index}>
-                  {paragraph.split(/\*\*([^*\n]+)\*\*/).map((part, partIndex) => (
-                    partIndex % 2 === 0 ? part : <strong key={partIndex}>{part}</strong>
-                  ))}
-                </p>
-              )
-            })}
-          </div>
+          <PostBody
+            body={body}
+            className={styles.prose}
+            headingClassName={styles.sectionHeading}
+            excerptClassName={styles.excerpt}
+          />
         </div>
 
         {otherPosts.length > 0 && (

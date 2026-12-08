@@ -66,6 +66,12 @@ test('preserves member and tag history when searching and clearing filters', asy
 
   await readFilters().onChange({ q: 'mosaic' })
   expect(history.length).toBe(4)
+  expect(history.location.pathname).toBe('/projects')
+  const search = new URLSearchParams(history.location.search)
+  expect(search.size).toBe(3)
+  expect(search.get('q')).toBe('mosaic')
+  expect(search.get('member')).toBe('baran')
+  expect(search.get('tag')).toBe('react')
   expect(readFilters().filters).toEqual({ q: 'mosaic', member: 'baran', tag: 'react' })
 
   history.back()

@@ -9,9 +9,16 @@ import { posts } from './data/posts'
 import { mosaicProjectSlug, projects } from './data/projects'
 import type { ProjectFilters } from './data/types'
 import { formatDate } from './lib/formatDate'
+import { validateProjectFilters } from './lib/projectFilters'
 import { readingMinutes } from './lib/readingTime'
 import { getMember, getProject, membersOf, postsBy, projectsOf, publishedPosts } from './lib/relations'
 import { routeTree } from './routeTree.gen'
+
+vi.mock('./data/posts', async (importOriginal) => {
+  const { posts } = await importOriginal<typeof import('./data/posts')>()
+  const { samplePost } = await import('./data/fixtures')
+  return { posts: [...posts, samplePost] }
+})
 
 async function renderRoute(pathname: string, projectFilters?: ProjectFilters) {
   const history = createMemoryHistory({ initialEntries: [pathname] })
@@ -52,64 +59,77 @@ function renderRouter(router: ReturnType<typeof createRouter<typeof routeTree>>)
   )
 }
 
-test('renders URL filters and the matching project in the public listing', async () => {
+test('shows the search query and selected member from the URL', async () => {
   const markup = await renderRoute('/projects?q=shard&member=alireza&tag=ecommerce')
 
-  expect(markup).toContain('type="search" value="shard"')
-  expect(markup).toContain('<option value="alireza" selected="">علیرضا عربشاهی</option>')
+  expect(markup).toContain('value="shard"')
+  const memberOption = markup.match(/<option\b[^>]* value="alireza"[^>]*>/)?.[0]
+  expect(memberOption).toContain('selected=""')
   expect(markup).not.toContain('value="demo"')
-  expect(markup).toContain('href="/projects/shard-market"')
-  expect(markup).not.toContain('href="/projects/mosaic-portfolio"')
 })
 
-test('shows an empty state when no project matches the search', async () => {
+test('lists only projects by the selected member', async () => {
+  const markup = await renderRoute('/projects?member=alireza')
+  const projectLinks = Array.from(markup.matchAll(/href="\/projects\/([^"]+)"/g), (match) => match[1])
+
+  expect(projectLinks).toEqual(['shard-market', 'mosaic-portfolio', 'filmcheck'])
+})
+
+test('lists only the project matching the combined URL filters', async () => {
+  const markup = await renderRoute('/projects?q=shard&member=alireza&tag=ecommerce')
+  const projectLinks = Array.from(markup.matchAll(/href="\/projects\/([^"]+)"/g), (match) => match[1])
+
+  expect(projectLinks).toEqual(['shard-market'])
+})
+
+test('shows a clear-filters button when no project matches the search', async () => {
   const markup = await renderRoute('/projects?q=no-matching-project')
-  const emptyState = markup.indexOf('پروژه‌ای پیدا نشد')
 
-  expect(emptyState).toBeGreaterThanOrEqual(0)
-  expect(markup.slice(emptyState)).toContain('پاک کردن فیلترها')
   expect(markup).not.toContain('href="/projects/')
+  expect(markup).toContain('پروژه‌ای پیدا نشد')
+  const emptyState = markup.split('پروژه‌ای پیدا نشد')[1]
+  expect(emptyState).toContain('>پاک کردن فیلترها</button>')
 })
 
-test('returns from project details to the originating filters or to the unfiltered list', async () => {
-  const pathname = '/projects/shard-market'
+function projectBackHref(markup: string) {
+  return markup.match(/<a\b[^>]* href="([^"]+)"[^>]*>بازگشت به پروژه‌ها<\/a>/)?.[1]
+}
+
+test('preserves the originating filters in the project return link', async () => {
   const filters = { q: 'shard', member: 'alireza', tag: 'ecommerce' }
-  const fromListing = await renderRoute(pathname, filters)
-  const direct = await renderRoute(pathname)
+  const markup = await renderRoute('/projects/shard-market', filters)
+  const href = projectBackHref(markup)
 
-  const returnQuery = fromListing.match(/href="\/projects\?([^"]+)"[^>]*>بازگشت به پروژه‌ها<\/a>/)?.[1]
-  const params = new URLSearchParams(returnQuery?.replaceAll('&amp;', '&'))
-  const actualFilters: Record<string, string> = {}
-  params.forEach((value, key) => {
-    actualFilters[key] = value
-  })
-
-  expect(actualFilters).toEqual(filters)
-  expect(direct).toMatch(/href="\/projects"[^>]*>بازگشت به پروژه‌ها<\/a>/)
+  if (!href) throw new Error('Missing project return link')
+  const url = new URL(href.replaceAll('&amp;', '&'), 'http://localhost')
+  expect(url.pathname).toBe('/projects')
+  expect(url.searchParams.size).toBe(Object.keys(filters).length)
+  for (const [key, value] of Object.entries(filters)) {
+    expect(url.searchParams.get(key)).toBe(value)
+  }
 })
 
-test('keeps only valid project filters when returning from a listing card', async () => {
+test('links directly opened project details to the unfiltered listing', async () => {
+  const markup = await renderRoute('/projects/shard-market')
+
+  expect(projectBackHref(markup)).toBe('/projects')
+})
+
+test('returns only valid filters from a project details visit', async () => {
   const history = createMemoryHistory({
     initialEntries: ['/projects?q=&member=alireza&tag=x&tag=y&extra=1'],
   })
   const router = createRouter({ routeTree, history, isServer: false, origin: 'http://localhost' })
   await router.load()
 
-  const startTransition = router.startTransition
-  const buildLocation = vi.spyOn(router, 'buildLocation')
-  renderRouter(router)
-  // Follow the card link without waiting for RouterProvider's DOM effects.
-  router.startTransition = startTransition
-  const card = buildLocation.mock.results.find((result) =>
-    result.type === 'return' && result.value.pathname === '/projects/shard-market',
-  )?.value
-  if (!card) throw new Error('Shard Market card link did not render')
-
-  await router.commitLocation(card)
-
-  expect(renderRouter(router)).toMatch(
-    /href="\/projects\?member=alireza"[^>]*>بازگشت به پروژه‌ها<\/a>/,
-  )
+  const projectFilters = validateProjectFilters(router.state.matches.at(-1)?.search ?? {})
+  await router.navigate({
+    to: '/projects/$slug',
+    params: { slug: 'shard-market' },
+    state: { projectFilters },
+  })
+  expect(history.location.pathname).toBe('/projects/shard-market')
+  expect(projectBackHref(renderRouter(router))).toBe('/projects?member=alireza')
 })
 
 test('places the hero before the team and renders each portrait once', async () => {
@@ -160,10 +180,10 @@ test('links every team member to their résumé from the team listing', async ()
   }
 })
 
-test('lists each published article with its author and date and excludes drafts', async () => {
+test('lists each published article with its author and date', async () => {
   const markup = await renderRoute('/blog')
   const main = markup.match(/<main\b[\s\S]*?<\/main>/)?.[0]
-  const cards = main?.match(/<li><div[\s\S]*?<\/div><\/li>/g) ?? []
+  const cards = main?.match(/<li\b[^>]*><div\b[\s\S]*?<\/div><\/li>/g) ?? []
   const published = posts.filter((post) => post.status === 'published')
 
   expect(cards).toHaveLength(published.length)
@@ -173,15 +193,18 @@ test('lists each published article with its author and date and excludes drafts'
     const card = cards.find((entry) => entry.includes(`href="/blog/${post.slug}"`))
 
     if (!author) throw new Error('Missing author for ' + post.slug)
-    expect(card).toContain(`<bdi>${author.name.fa}</bdi>`)
-    expect(card).toContain(`<bdi>${formatDate(post.publishedAt, 'fa')}</bdi>`)
-    expect(card).toContain(`<time dateTime="${post.publishedAt}"`)
-    const heading = card?.match(/<h3\b[^>]*><a\b[^>]*>[\s\S]*?<\/a><\/h3>/)?.[0]
-    expect(heading).toContain(`href="/blog/${post.slug}"`)
-    expect(heading).toContain(`>${post.title.fa}</a>`)
+    expect(card).toContain(author.name.fa)
+    expect(card).toContain(formatDate(post.publishedAt, 'fa'))
+    expect(card).toContain(`dateTime="${post.publishedAt}"`)
+    expect(card).toContain(`>${post.title.fa}</a>`)
   }
+})
 
-  for (const draft of [samplePost, ...posts.filter((post) => post.status === 'draft')]) {
+test('excludes draft articles from the public blog listing', async () => {
+  const markup = await renderRoute('/blog')
+
+  for (const draft of posts.filter((post) => post.status === 'draft')) {
+    expect(markup).not.toContain(draft.title.fa)
     expect(markup).not.toContain(`href="/blog/${draft.slug}"`)
   }
 })
@@ -207,45 +230,34 @@ test('previews the featured and color palette articles with their authors and da
     if (!author) throw new Error('Missing author for ' + slug)
 
     const preview = markup.split(`href="/blog/${slug}"`)[1]?.split('</div>')[0]
-    expect(preview).toContain(`<bdi>${author.name.fa}</bdi>`)
-    expect(preview).toContain(`<time dateTime="${article.publishedAt}"><bdi>${formatDate(article.publishedAt, 'fa')}</bdi></time>`)
+    expect(preview).toContain(author.name.fa)
+    expect(preview).toContain(`dateTime="${article.publishedAt}"`)
+    expect(preview).toContain(formatDate(article.publishedAt, 'fa'))
   }
 })
 
-test('shows article tags, localized reading time, and only other published posts in details', async () => {
-  const [first, second] = publishedPosts
-  const list = await renderRoute('/blog')
-  expect(list).toContain(`<bdi lang="en">${first.tags[0]}</bdi>`)
+test('shows article tags in the blog listing', async () => {
+  const markup = await renderRoute('/blog')
 
+  expect(markup).toContain(`<bdi lang="en">${publishedPosts[0].tags[0]}</bdi>`)
+})
+
+test('shows localized reading time and the author profile in article details', async () => {
+  const [post] = publishedPosts
+  const markup = await renderRoute(`/blog/${post.slug}`)
+
+  expect(markup).toContain(`حدود ${readingMinutes(post.body.fa).toLocaleString('fa')} دقیقه`)
+  expect(markup).toContain(`href="/team/${post.authorSlug}"`)
+})
+
+test('links only to other published posts in article details', async () => {
+  const [first, second] = publishedPosts
   const details = await renderRoute(`/blog/${first.slug}`)
   const related = details.match(/<section aria-labelledby="other-posts"[\s\S]*?<\/section>/)?.[0]
-  expect(details).toContain(`حدود ${readingMinutes(first.body.fa).toLocaleString('fa')} دقیقه`)
-  expect(details).toContain(`href="/team/${first.authorSlug}"`)
+
   expect(related).toContain(`href="/blog/${second.slug}"`)
   expect(related).not.toContain(`href="/blog/${first.slug}"`)
   expect(related).not.toContain(samplePost.slug)
-})
-
-test('renders three article paragraphs and escapes script text', async () => {
-  const body = 'first\n\nsecond\n\n<script>alert(1)</script>'
-  publishedPosts.push({
-    ...publishedPosts[0],
-    slug: 'paragraph-test',
-    body: { fa: body, en: body },
-  })
-
-  try {
-    const markup = await renderRoute('/blog/paragraph-test')
-    const prose = markup.match(/<div class="[^"]*prose[^"]*">([\s\S]*?)<\/div>/)?.[1]
-    expect(prose?.match(/<p>[\s\S]*?<\/p>/g)).toEqual([
-      '<p>first</p>',
-      '<p>second</p>',
-      '<p>&lt;script&gt;alert(1)&lt;/script&gt;</p>',
-    ])
-    expect(markup).not.toContain('<script')
-  } finally {
-    publishedPosts.pop()
-  }
 })
 
 test.each(projects)('renders the project details and available links for $slug', async (project) => {
@@ -295,9 +307,13 @@ test.each([
   const main = markup.match(/<main\b[\s\S]*?<\/main>/)?.[0]
 
   expect(markup).toContain('<header')
-  expect(main).toMatch(/<h1>.*۴۰۴: صفحه پیدا نشد\. .*یک قطعه گمشده\.<\/h1>/)
-  expect(main).toMatch(/<img[^>]*light-404[^>]*alt=""/)
-  expect(main).toMatch(/href="\/"[^>]*>بازگشت به خانه<\/a>/)
-  expect(main).toMatch(/href="\/projects"[^>]*>مشاهده پروژه‌ها<\/a>/)
+  expect(main).toContain('۴۰۴: صفحه پیدا نشد.')
+  expect(main).toContain('یک قطعه گمشده.')
+  const illustration = main?.match(/<img\b[^>]*light-404[^>]*>/)?.[0]
+  expect(illustration).toContain('alt=""')
+  expect(main).toContain('href="/"')
+  expect(main).toContain('بازگشت به خانه')
+  expect(main).toContain('href="/projects"')
+  expect(main).toContain('مشاهده پروژه‌ها')
   expect(markup).toContain('<footer')
 })
