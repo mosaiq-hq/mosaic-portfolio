@@ -5,7 +5,7 @@ import { useLanguage } from '../../context/language'
 import { members } from '../../data/members'
 import { mosaicProjectSlug } from '../../data/projects'
 import { usePageTitle } from '../../hooks/usePageTitle'
-import { filterMembers } from '../../lib/memberFilters'
+import { filterMembers, validateMemberFilters } from '../../lib/memberFilters'
 import sharedStyles from '../../styles/shared.module.css'
 import styles from './TeamPage.module.css'
 
@@ -39,9 +39,7 @@ const copy = {
 }
 
 export const Route = createFileRoute('/team/')({
-  validateSearch: (search: Record<string, unknown>): { available?: boolean } => ({
-    available: search.available === true ? true : undefined,
-  }),
+  validateSearch: validateMemberFilters,
   component: TeamPage,
 })
 
@@ -49,7 +47,8 @@ function TeamPage() {
   const { language } = useLanguage()
   const { available } = Route.useSearch()
   const navigate = Route.useNavigate()
-  const visibleMembers = filterMembers(members, available === true)
+  const onlyAvailable = available ?? false
+  const visibleMembers = filterMembers(members, onlyAvailable)
   const text = copy[language]
   usePageTitle(text.pageTitle)
 
@@ -75,7 +74,7 @@ function TeamPage() {
               <input
                 type="radio"
                 name="availability"
-                checked={available !== true}
+                checked={!onlyAvailable}
                 onChange={() => setAvailability(false)}
               />
               <span>{text.allMembers}</span>
@@ -84,7 +83,7 @@ function TeamPage() {
               <input
                 type="radio"
                 name="availability"
-                checked={available === true}
+                checked={onlyAvailable}
                 onChange={() => setAvailability(true)}
               />
               <span>{text.onlyAvailable}</span>

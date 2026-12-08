@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest'
+import { projects as publicProjects } from '../data/projects'
 import type { Project, ProjectFilters } from '../data/types'
 import { filterProjects } from './projectFilters'
 
@@ -27,6 +28,10 @@ test('searches both titles and tags with case-insensitive, trimmed queries', () 
   expect(filteredSlugs({ q: '  SHOP ' })).toEqual(['book-shop', 'plant-shop'])
   expect(filteredSlugs({ q: 'کتاب' })).toEqual(['book-shop'])
   expect(filteredSlugs({ q: 'TYPESCRIPT' })).toEqual(['portfolio'])
+})
+
+test.each(['فیلم چک', 'فیلم‌چک', 'فيلم چك'])('finds FilmCheck for %s', (q) => {
+  expect(filterProjects(publicProjects, { q }).map((project) => project.slug)).toEqual(['filmcheck'])
 })
 
 test('requires the query, member and tag filters to all match', () => {

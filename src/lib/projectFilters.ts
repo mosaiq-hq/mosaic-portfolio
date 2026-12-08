@@ -1,6 +1,7 @@
 import { members } from '../data/members'
 import { projects } from '../data/projects'
 import type { Project, ProjectFilters } from '../data/types'
+import { normalize } from './matchesLocalizedLabel'
 
 export const projectTags = [...new Set(projects.flatMap((project) => project.tags))].sort()
 export const projectMembers = members.filter((member) =>
@@ -26,14 +27,14 @@ export function filterProjects(
   list: readonly Project[],
   { q, member, tag }: ProjectFilters,
 ): Project[] {
-  const query = q?.trim().toLowerCase()
+  const query = normalize(q ?? '')
 
   return list.filter((project) =>
     (!member || project.memberSlugs.includes(member)) &&
     (!tag || project.tags.includes(tag)) &&
     (!query ||
       [project.title.fa, project.title.en, ...project.tags].some((text) =>
-        text.toLowerCase().includes(query),
+        normalize(text).includes(query),
       )),
   )
 }

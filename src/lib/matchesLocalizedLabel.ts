@@ -1,6 +1,6 @@
 import type { Localized } from '../data/types'
 
-function normalize(text: string): string {
+export function normalize(text: string): string {
   return text.toLowerCase().replaceAll('ي', 'ی').replaceAll('ك', 'ک').replace(/[\s\u200c]+/g, '')
 }
 
