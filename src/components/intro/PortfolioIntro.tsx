@@ -99,7 +99,10 @@ export function PortfolioIntro() {
                 introZoom(scenes[theme], window.innerWidth, window.innerHeight),
               )
             }
-            onError={stop}
+            onError={(event) => {
+              // A source can fail while the browser is trying the next one.
+              if (event.target === event.currentTarget) stop()
+            }}
           >
             <source src={video[0]} type="video/webm" />
             <source src={video[1]} type="video/mp4" />

@@ -107,6 +107,13 @@
   color: var(--surface-bg);
 }
 
+@media (forced-colors: active) {
+  .results [role='option'][aria-selected='true'] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
+
 .status:not(:empty) {
   padding: var(--space-4);
   color: var(--text-secondary);

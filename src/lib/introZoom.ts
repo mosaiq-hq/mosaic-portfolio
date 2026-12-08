@@ -22,7 +22,10 @@ export function introZoom(
   if (viewportWidth > 896) {
     scale = Math.min(3.8, fit)
   } else if (viewportHeight >= viewportWidth) {
-    scale = Math.max(1.15, Math.min(1.5, fit))
+    scale = Math.min(
+      viewportWidth / paneWidth,
+      Math.max(1.15, Math.min(1.5, fit)),
+    )
   }
 
   return {
