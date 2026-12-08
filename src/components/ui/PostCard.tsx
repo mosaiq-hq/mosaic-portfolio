@@ -13,15 +13,8 @@ interface PostCardProps {
   showAuthor?: boolean
 }
 
-const copy = {
-  en: { read: 'Read article' },
-  fa: { read: 'خواندن مقاله' },
-}
-
 export function PostCard({ post, color, showAuthor = true }: PostCardProps) {
   const { language } = useLanguage()
-  const text = copy[language]
-  const title = post.title[language]
   const { slug, cover } = post
   const author = showAuthor && getMember(post.authorSlug)
 
@@ -29,22 +22,17 @@ export function PostCard({ post, color, showAuthor = true }: PostCardProps) {
     <Card color={color} className={styles.card}>
       {cover && <img className={styles.cover} src={cover.src} alt={cover.alt[language]} />}
       <div className={styles.body}>
-        <h3 className={styles.title}>{title}</h3>
+        <h3 className={styles.title}>
+          <Link to="/blog/$slug" params={{ slug }}>
+            {post.title[language]}
+          </Link>
+        </h3>
         <p className={styles.metadata}>
           {author && <><bdi>{author.name[language]}</bdi><span aria-hidden="true">·</span></>}
           <time dateTime={post.publishedAt}><bdi>{formatDate(post.publishedAt, language)}</bdi></time>
         </p>
         <p className={styles.summary}>{post.summary[language]}</p>
         <TagList items={post.tags} compact />
-        <Link
-          to="/blog/$slug"
-          params={{ slug }}
-          className={styles.readLink}
-          aria-label={`${text.read} · ${title}`}
-        >
-          {text.read}
-          <span className={styles.arrow} aria-hidden="true">→</span>
-        </Link>
       </div>
     </Card>
   )

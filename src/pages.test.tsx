@@ -176,7 +176,9 @@ test('lists each published article with its author and date and excludes drafts'
     expect(card).toContain(`<bdi>${author.name.fa}</bdi>`)
     expect(card).toContain(`<bdi>${formatDate(post.publishedAt, 'fa')}</bdi>`)
     expect(card).toContain(`<time dateTime="${post.publishedAt}"`)
-    expect(card).toContain(`aria-label="خواندن مقاله · ${post.title.fa}"`)
+    const heading = card?.match(/<h3\b[^>]*><a\b[^>]*>[\s\S]*?<\/a><\/h3>/)?.[0]
+    expect(heading).toContain(`href="/blog/${post.slug}"`)
+    expect(heading).toContain(`>${post.title.fa}</a>`)
   }
 
   for (const draft of [samplePost, ...posts.filter((post) => post.status === 'draft')]) {

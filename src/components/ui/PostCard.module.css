@@ -25,6 +25,17 @@
   font-size: var(--font-size-xl);
 }
 
+.title a {
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .title a:hover {
+    text-decoration: underline 1px;
+    text-underline-offset: 0.2em;
+  }
+}
+
 .metadata {
   display: flex;
   flex-wrap: wrap;
@@ -41,26 +52,6 @@
   overflow: hidden;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
-}
-
-.readLink {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--space-2);
-  margin-block-start: auto;
-  padding-block-start: var(--space-3);
-  border-block-start: 1px solid var(--card-accent);
-  font-weight: var(--font-weight-semibold);
-  text-underline-offset: 0.2em;
-}
-
-.arrow:dir(rtl) {
-  transform: scaleX(-1);
-}
-
-.arrow {
-  display: inline-block;
-  text-decoration: none;
 }
 
 @container post (min-width: 40rem) {
