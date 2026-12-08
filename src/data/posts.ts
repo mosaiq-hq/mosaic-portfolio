@@ -41,6 +41,7 @@ export const posts: readonly Post[] = [
   },
   {
     status: 'published',
+    featuredOnHome: true,
     slug: 'mosaic-color-palette',
     title: {
       en: 'How did we build Mosaic’s color palette?',
@@ -102,6 +103,7 @@ export const posts: readonly Post[] = [
   {
     status: 'published',
     featured: true,
+    featuredOnHome: true,
     slug: 'bootcamp-winner',
     title: {
       en: 'We took first place at the Hamrah Aval and Snapp Market frontend bootcamp!',

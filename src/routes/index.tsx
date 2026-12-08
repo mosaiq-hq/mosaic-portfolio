@@ -59,16 +59,13 @@ const copy = {
 }
 
 const selectedProjects = projects.filter((project) => project.featured)
-const palettePostSlug = 'mosaic-color-palette'
-const journalPosts = [
-  publishedPosts.find((post) => post.slug !== palettePostSlug),
-  publishedPosts.find((post) => post.slug === palettePostSlug),
-].filter((post) => post !== undefined)
+const journalPosts = publishedPosts.filter((post) => post.featuredOnHome).slice(0, 2)
 
 function HomePage() {
   const { language } = useLanguage()
   const { theme } = useTheme()
   const text = copy[language]
+  // RTL mirrors the grid. Reverse the members to match the intro’s fixed left-to-right portraits.
   const homeMembers = language === 'fa' ? [...members].reverse() : members
   usePageTitle(text.pageTitle)
 

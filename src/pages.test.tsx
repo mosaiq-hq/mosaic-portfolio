@@ -216,12 +216,11 @@ test('lists blog links in published post order', async () => {
   expect(articleLinks).toEqual(publishedPosts.map((post) => post.slug))
 })
 
-test('previews the featured and color palette articles with their authors and dates on the home page', async () => {
-  const post = publishedPosts.find((post) => post.featured) ?? publishedPosts[0]
+test('previews the articles selected for the home page with their authors and dates', async () => {
   const markup = await renderRoute('/')
   const articleLinks = Array.from(markup.matchAll(/href="\/blog\/([^"]+)"/g), (match) => match[1])
 
-  expect(articleLinks).toEqual([post.slug, 'mosaic-color-palette'])
+  expect(articleLinks).toEqual(['bootcamp-winner', 'mosaic-color-palette'])
 
   for (const slug of articleLinks) {
     const article = publishedPosts.find((post) => post.slug === slug)
