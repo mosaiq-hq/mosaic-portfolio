@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { sampleMember, samplePost } from './fixtures'
+import { sampleMember, samplePost } from '../test/fixtures'
 import { members } from './members'
 import { posts } from './posts'
 import { projects } from './projects'

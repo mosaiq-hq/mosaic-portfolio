@@ -1,4 +1,4 @@
-import { samplePost } from './data/fixtures'
+import { samplePost } from './test/fixtures'
 import { createMemoryHistory, createRouter } from '@tanstack/react-router'
 import { expect, test } from 'vitest'
 import { filterProjects } from './lib/projectFilters'

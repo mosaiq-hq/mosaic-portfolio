@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { expect, test, vi } from 'vitest'
 import { LanguageContext } from './context/language'
 import { ThemeContext } from './context/theme'
-import { sampleMember, samplePost } from './data/fixtures'
+import { sampleMember, samplePost } from './test/fixtures'
 import { members } from './data/members'
 import { posts } from './data/posts'
 import { mosaicProjectSlug, projects } from './data/projects'
@@ -16,7 +16,7 @@ import { routeTree } from './routeTree.gen'
 
 vi.mock('./data/posts', async (importOriginal) => {
   const { posts } = await importOriginal<typeof import('./data/posts')>()
-  const { samplePost } = await import('./data/fixtures')
+  const { samplePost } = await import('./test/fixtures')
   return { posts: [...posts, samplePost] }
 })
 

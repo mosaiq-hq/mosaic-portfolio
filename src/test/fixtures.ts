@@ -1,4 +1,4 @@
-import type { Member, Post } from './types'
+import type { Member, Post } from '../data/types'
 
 export const sampleMember: Member = {
   slug: 'demo',
