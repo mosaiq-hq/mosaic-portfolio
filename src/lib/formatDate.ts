@@ -1,9 +1,8 @@
 import type { Language } from '../data/types'
+import { localeFromLanguage } from './localeFromLanguage'
 
 export function formatDate(date: string, language: Language): string {
-  const locale = language === 'fa' ? 'fa-IR' : 'en-US'
-
-  return new Intl.DateTimeFormat(locale, {
+  return new Intl.DateTimeFormat(localeFromLanguage(language), {
     dateStyle: 'long',
     timeZone: 'UTC',
   }).format(new Date(date))

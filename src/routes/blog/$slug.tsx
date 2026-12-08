@@ -4,6 +4,7 @@ import { PostBody } from '../../components/ui/PostBody'
 import { TagList } from '../../components/ui/TagList'
 import { useLanguage } from '../../context/language'
 import { formatDate } from '../../lib/formatDate'
+import { localeFromLanguage } from '../../lib/localeFromLanguage'
 import { readingMinutes } from '../../lib/readingTime'
 import { getMember, publishedPosts } from '../../lib/relations'
 import { usePageTitle } from '../../hooks/usePageTitle'
@@ -40,7 +41,7 @@ function PostDetailsPage() {
   usePageTitle(post.title[language])
   const text = copy[language]
   const body = post.body[language]
-  const minutes = readingMinutes(body).toLocaleString(language)
+  const minutes = readingMinutes(body).toLocaleString(localeFromLanguage(language))
 
   return (
     <div className={`${sharedStyles.page} ${styles.page}`}>

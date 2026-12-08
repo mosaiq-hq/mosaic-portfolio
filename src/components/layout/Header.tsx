@@ -3,6 +3,7 @@ import { useId, useRef, useState } from 'react'
 import logo from '../../assets/brand/mosaic-logo.svg'
 import { useLanguage } from '../../context/language'
 import { useTheme } from '../../context/theme'
+import { themeLabels } from '../../lib/commandPalette'
 import { CommandPalette } from './CommandPalette'
 import styles from './Header.module.css'
 import { navigation } from './navigation'
@@ -13,8 +14,6 @@ const copy = {
     navigation: 'Main navigation',
     openMenu: 'Open navigation',
     closeMenu: 'Close navigation',
-    light: 'Switch to light theme',
-    dark: 'Switch to dark theme',
     language: 'Language',
     en: 'English',
     fa: 'Persian',
@@ -24,8 +23,6 @@ const copy = {
     navigation: 'ناوبری اصلی',
     openMenu: 'باز کردن منو',
     closeMenu: 'بستن منو',
-    light: 'تغییر به تم روشن',
-    dark: 'تغییر به تم تیره',
     language: 'زبان',
     en: 'انگلیسی',
     fa: 'فارسی',
@@ -100,7 +97,7 @@ export function Header() {
         </nav>
 
         <div className={styles.controls}>
-          <button type="button" className={styles.iconButton} aria-label={text[nextTheme]} onClick={toggleTheme}>
+          <button type="button" className={styles.iconButton} aria-label={themeLabels[nextTheme][language]} onClick={toggleTheme}>
             <svg viewBox="0 0 24 24" aria-hidden="true">
               {nextTheme === 'dark' ? (
                 <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z" />

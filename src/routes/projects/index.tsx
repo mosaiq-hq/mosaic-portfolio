@@ -4,6 +4,7 @@ import { Card } from '../../components/ui/Card'
 import { ProjectCard } from '../../components/ui/ProjectCard'
 import { useLanguage } from '../../context/language'
 import { projectMembers, projectTags, validateProjectFilters } from '../../lib/projectFilters'
+import { localeFromLanguage } from '../../lib/localeFromLanguage'
 import { useProjectFilters } from '../../hooks/useProjectFilters'
 import { usePageTitle } from '../../hooks/usePageTitle'
 import sharedStyles from '../../styles/shared.module.css'
@@ -60,7 +61,7 @@ function ProjectsPage() {
   const text = copy[language]
   usePageTitle(text.pageTitle)
   const count = results.length
-  const resultCount = new Intl.NumberFormat(language === 'fa' ? 'fa-IR' : 'en').format(count)
+  const resultCount = new Intl.NumberFormat(localeFromLanguage(language)).format(count)
 
   function clearFromEmptyState() {
     searchInput.current?.focus()

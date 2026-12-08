@@ -33,7 +33,7 @@ export const commandPaletteCopy = {
   },
 }
 
-const themeLabels = {
+export const themeLabels = {
   light: { en: 'Switch to light theme', fa: 'تغییر به تم روشن' },
   dark: { en: 'Switch to dark theme', fa: 'تغییر به تم تیره' },
 }
