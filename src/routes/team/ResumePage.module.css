@@ -81,6 +81,17 @@
   text-decoration: underline;
 }
 
+.print {
+  background: transparent;
+  color: inherit;
+  font-weight: var(--font-weight-semibold);
+  text-align: start;
+}
+
+.print:hover {
+  text-decoration: underline;
+}
+
 .heroLinks {
   margin-block-start: var(--space-4);
 }
@@ -174,6 +185,10 @@
 }
 
 @media print {
+  @page resume {
+    margin: 14mm;
+  }
+
   :root[data-theme]:has(.page) {
     color-scheme: light;
   }
@@ -183,6 +198,11 @@
     color: #222;
   }
 
+  :global(#root):has(.page) {
+    display: block;
+    min-block-size: 0;
+  }
+
   :global(#root):has(.page) > :is(:global(header), :global(footer)) {
     display: none;
   }
@@ -190,29 +210,96 @@
   .page {
     --page-display: block;
     --page-padding: 0;
-    --card-padding: var(--space-3);
+    --card-padding: 0;
+
+    page: resume;
+    font-size: 11pt;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
   }
 
-  .page :is(.back, .resumeActions) {
+  .page :is(.back, .download, .print, .portrait),
+  .page :is(.projectGrid, .related) :is(img, a),
+  .resumeActions [aria-hidden='true'] {
     display: none;
   }
 
   .page [data-color] {
     --card-bg: white;
     --card-text: #222;
-    --card-accent: #888;
     --text-secondary: #333;
+
+    display: block;
+    border: 0;
     box-shadow: none;
   }
 
-  .card,
-  .projectGrid > li > *,
-  .related > * {
-    margin-block-end: var(--space-3);
+  .page > * + * {
+    margin-block-start: 10pt;
   }
 
-  .page .hero {
-    grid-template-columns: auto minmax(0, 1fr);
+  .card h2,
+  .projects h2 {
+    margin-block-end: 4pt;
+    padding-block-end: 2pt;
+    border-block-end: 1px solid #bbb;
+    font-size: 14pt;
+  }
+
+  .profile h1 {
+    font-size: 22pt;
+  }
+
+  .card .role,
+  .page h3 {
+    font-size: 12pt;
+  }
+
+  .resumeActions,
+  .heroLinks {
+    margin-block-start: 4pt;
+  }
+
+  .resumeActions [data-availability] {
+    display: inline;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+  }
+
+  .links a[href^='https:'] {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
+  .links a[href^='https:']::after {
+    content: ' · ' attr(href);
+  }
+
+  .projectGrid,
+  .related {
+    display: block;
+  }
+
+  .related p {
+    display: block;
+    overflow: visible;
+  }
+
+  .projectGrid h3 ~ ul,
+  .related h3 ~ ul {
+    margin-block-start: 3pt;
+  }
+
+  .entries > li + li,
+  .projectGrid > li + li,
+  .related > * + * {
+    margin-block-start: 6pt;
+  }
+
+  .entries > li + li {
+    padding-block-start: 4pt;
   }
 
   .hero,
@@ -220,15 +307,6 @@
   .related > *,
   .entries > li {
     break-inside: avoid;
-  }
-
-  .portrait {
-    max-inline-size: 7rem;
-  }
-
-  .projectGrid,
-  .related {
-    display: block;
   }
 
   .page :is(h2, h3) {

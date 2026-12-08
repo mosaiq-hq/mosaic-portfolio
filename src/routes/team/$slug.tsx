@@ -15,6 +15,7 @@ const copy = {
   en: {
     back: 'Back to Team',
     download: 'Download Résumé',
+    print: 'Print résumé',
     about: 'About Me',
     skills: 'Technical Skills',
     education: 'Education',
@@ -30,6 +31,7 @@ const copy = {
   fa: {
     back: 'بازگشت به تیم',
     download: 'دانلود رزومه',
+    print: 'نسخه چاپی رزومه',
     about: 'دربارهٔ من',
     skills: 'مهارت‌های فنی',
     education: 'تحصیلات',
@@ -86,6 +88,13 @@ function ResumePage() {
                 {text.download}
               </a>
             )}
+            <button
+              className={`${sharedStyles.button} ${styles.print}`}
+              type="button"
+              onClick={() => window.print()}
+            >
+              {text.print}
+            </button>
             <MemberAvailability available={member.available} />
           </div>
           {hasContact && (
