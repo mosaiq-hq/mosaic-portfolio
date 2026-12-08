@@ -135,9 +135,9 @@
 
 @media (width <= 56rem) and (orientation: portrait) {
   .street {
-    /* Keep both windows centered with room on either side at peak zoom. */
+    /* Fit both windows when space allows and keep a visible zoom on narrow screens. */
     --zoom-scale: clamp(
-      1,
+      1.15,
       tan(atan2(calc(100vw - 1rem), var(--window-width))),
       1.5
     );
