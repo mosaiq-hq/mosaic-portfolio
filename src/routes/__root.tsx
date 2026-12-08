@@ -1,6 +1,6 @@
 import { createRootRoute, Outlet, useLocation } from '@tanstack/react-router'
 import { useState } from 'react'
-import { PortfolioIntro } from '../components/ui/PortfolioIntro'
+import { PortfolioIntro } from '../components/intro/PortfolioIntro'
 import { Footer } from '../components/layout/Footer'
 import { Header } from '../components/layout/Header'
 import { NotFoundPage } from '../components/layout/NotFoundPage'
