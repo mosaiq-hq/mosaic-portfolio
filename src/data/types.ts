@@ -28,8 +28,17 @@ export type Member = {
   role: Localized
   bio: Localized
   skills: readonly string[]
-  education: readonly { title: Localized; institution: Localized; period: Localized }[]
-  experience: readonly { title: Localized; organization: Localized; period: Localized; responsibilities?: readonly Localized[] }[]
+  education: readonly {
+    title: Localized
+    institution: Localized
+    period: Localized
+  }[]
+  experience: readonly {
+    title: Localized
+    organization: Localized
+    period: Localized
+    responsibilities?: readonly Localized[]
+  }[]
   languages?: readonly { name: Localized; level: Localized }[]
   ielts?: { overallBand: number; date: string }
   contact?: {

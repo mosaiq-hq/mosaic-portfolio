@@ -2,7 +2,10 @@
   display: var(--page-display, grid);
   max-inline-size: var(--container-width);
   margin-inline: auto;
-  padding: var(--page-padding, var(--space-8) var(--space-4) clamp(var(--space-8), 6vw, 5rem));
+  padding: var(
+    --page-padding,
+    var(--space-8) var(--space-4) clamp(var(--space-8), 6vw, 5rem)
+  );
 }
 
 .eyebrow {

@@ -29,7 +29,8 @@ const copy = {
     meetTeam: 'Meet the Team',
     team: 'Team and About',
     about: 'About MOSAIC',
-    aboutText: 'MOSAIC is our shared frontend portfolio, bringing together individual projects, collaborative work, and our experiences as developers.',
+    aboutText:
+      'MOSAIC is our shared frontend portfolio, bringing together individual projects, collaborative work, and our experiences as developers.',
     projects: 'Selected Projects',
     allProjects: 'View All Projects',
     journal: 'Our Journal',
@@ -47,7 +48,8 @@ const copy = {
     meetTeam: 'آشنایی با تیم',
     team: 'تیم و دربارهٔ ما',
     about: 'دربارهٔ موزاییک',
-    aboutText: 'موزاییک پورتفولیوی مشترک ماست؛ فضایی برای نمایش پروژه‌های فردی، کارهای تیمی و تجربه‌های ما در مسیر توسعه نرم‌افزار.',
+    aboutText:
+      'موزاییک پورتفولیوی مشترک ماست؛ فضایی برای نمایش پروژه‌های فردی، کارهای تیمی و تجربه‌های ما در مسیر توسعه نرم‌افزار.',
     projects: 'پروژه‌های منتخب',
     allProjects: 'دیدن همهٔ پروژه‌ها',
     journal: 'نوشته‌های ما',
@@ -59,7 +61,9 @@ const copy = {
 }
 
 const selectedProjects = projects.filter((project) => project.featured)
-const journalPosts = publishedPosts.filter((post) => post.featuredOnHome).slice(0, 2)
+const journalPosts = publishedPosts
+  .filter((post) => post.featuredOnHome)
+  .slice(0, 2)
 
 function HomePage() {
   const { language } = useLanguage()
@@ -75,13 +79,16 @@ function HomePage() {
         <section className={styles.hero} aria-labelledby="home-hero">
           <div className={`${sharedStyles.page} ${styles.heroContent}`}>
             <h1 id="home-hero">
-              {text.title}{' '}
-              <span>{text.titleEnd}</span>
+              {text.title} <span>{text.titleEnd}</span>
             </h1>
             <p>{text.introduction}</p>
             <div className={`${sharedStyles.buttonGroup} ${styles.actions}`}>
-              <Link to="/projects" className={styles.primaryLink}>{text.exploreProjects}</Link>
-              <Link to="/team" className={styles.secondaryLink}>{text.meetTeam}</Link>
+              <Link to="/projects" className={styles.primaryLink}>
+                {text.exploreProjects}
+              </Link>
+              <Link to="/team" className={styles.secondaryLink}>
+                {text.meetTeam}
+              </Link>
             </div>
           </div>
           <img
@@ -96,7 +103,9 @@ function HomePage() {
 
       <div className={`${sharedStyles.page} ${styles.home}`}>
         <section aria-labelledby="home-team">
-          <h2 id="home-team" className={styles.sectionTitle}>{text.team}</h2>
+          <h2 id="home-team" className={styles.sectionTitle}>
+            {text.team}
+          </h2>
           <div className={`${styles.grid} ${styles.teamGrid}`}>
             {homeMembers.map((member) => (
               <MemberCard
@@ -106,7 +115,10 @@ function HomePage() {
                 compact
               />
             ))}
-            <Card color="midnight" className={`${styles.feature} ${styles.about}`}>
+            <Card
+              color="midnight"
+              className={`${styles.feature} ${styles.about}`}
+            >
               <h3>{text.about}</h3>
               <p>{text.aboutText}</p>
               <Link to="/team">{text.meetTeam}</Link>
@@ -116,8 +128,12 @@ function HomePage() {
 
         <section aria-labelledby="home-projects">
           <div className={styles.sectionHeader}>
-            <h2 id="home-projects" className={styles.sectionTitle}>{text.projects}</h2>
-            <Link to="/projects" search={{}}>{text.allProjects}</Link>
+            <h2 id="home-projects" className={styles.sectionTitle}>
+              {text.projects}
+            </h2>
+            <Link to="/projects" search={{}}>
+              {text.allProjects}
+            </Link>
           </div>
           <div className={`${styles.grid} ${styles.projectGrid}`}>
             {selectedProjects.map((project) => (
@@ -133,11 +149,16 @@ function HomePage() {
             <Link to="/blog">{text.visitJournal}</Link>
             {journalPosts.length > 0 && (
               <div className={styles.articlePreviews}>
-                {journalPosts.map((post) => <PostCard key={post.slug} post={post} compact />)}
+                {journalPosts.map((post) => (
+                  <PostCard key={post.slug} post={post} compact />
+                ))}
               </div>
             )}
           </Card>
-          <Card color="midnight" className={`${styles.feature} ${styles.contact}`}>
+          <Card
+            color="midnight"
+            className={`${styles.feature} ${styles.contact}`}
+          >
             <h2>{text.contact}</h2>
             <p>{text.contactText}</p>
             <MemberContacts />

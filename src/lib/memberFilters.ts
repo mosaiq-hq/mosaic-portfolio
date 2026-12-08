@@ -1,8 +1,8 @@
 import type { Member } from '../data/types'
 
-export function validateMemberFilters(
-  search: Record<string, unknown>,
-): { available?: true } {
+export function validateMemberFilters(search: Record<string, unknown>): {
+  available?: true
+} {
   return { available: search.available === true ? true : undefined }
 }
 

@@ -46,7 +46,12 @@
   --card-bg: #bd245f;
 }
 
-.card:is([data-color='darkGreen'], [data-color='berry'], [data-color='forestGreen'], [data-color='magenta']) {
+.card:is(
+  [data-color='darkGreen'],
+  [data-color='berry'],
+  [data-color='forestGreen'],
+  [data-color='magenta']
+) {
   --card-text: var(--color-buttermilk);
   --card-accent: var(--card-text);
 }

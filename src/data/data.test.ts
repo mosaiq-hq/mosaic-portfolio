@@ -4,9 +4,12 @@ import { members } from './members'
 import { posts } from './posts'
 import { projects } from './projects'
 
-test.each([...members, sampleMember])('provides boolean availability for $slug', ({ available }) => {
-  expect(typeof available).toBe('boolean')
-})
+test.each([...members, sampleMember])(
+  'provides boolean availability for $slug',
+  ({ available }) => {
+    expect(typeof available).toBe('boolean')
+  },
+)
 
 test('project contributors and post authors resolve to members', () => {
   expect(members.length).toBeGreaterThan(0)
@@ -23,7 +26,9 @@ test('project contributors and post authors resolve to members', () => {
 
 test('keeps the sample author and article out of public data', () => {
   expect(posts.some((post) => post.slug === samplePost.slug)).toBe(false)
-  expect(members.some((member) => member.slug === sampleMember.slug)).toBe(false)
+  expect(members.some((member) => member.slug === sampleMember.slug)).toBe(
+    false,
+  )
 })
 
 test('provides at least three published articles with every member represented and at most one featured', () => {
@@ -32,7 +37,9 @@ test('provides at least three published articles with every member represented a
 
   expect(published.length).toBeGreaterThanOrEqual(3)
   expect(authors).toEqual(new Set(members.map((member) => member.slug)))
-  expect(published.filter((post) => post.featured).length).toBeLessThanOrEqual(1)
+  expect(published.filter((post) => post.featured).length).toBeLessThanOrEqual(
+    1,
+  )
 })
 
 test.each(posts.filter((post) => post.status === 'published'))(
@@ -104,6 +111,8 @@ test('provides a résumé PDF URL for every member', () => {
 test('uses valid YYYY-MM-DD publication dates for every post', () => {
   for (const { slug, publishedAt } of posts) {
     expect(publishedAt, slug).toMatch(/^\d{4}-\d{2}-\d{2}$/)
-    expect(new Date(publishedAt).toISOString().slice(0, 10), slug).toBe(publishedAt)
+    expect(new Date(publishedAt).toISOString().slice(0, 10), slug).toBe(
+      publishedAt,
+    )
   }
 })

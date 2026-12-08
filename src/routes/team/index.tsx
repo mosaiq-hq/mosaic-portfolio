@@ -20,7 +20,8 @@ const copy = {
     onlyAvailable: 'Only available members for work',
     noAvailableMembers: 'No members are currently available.',
     philosophy: 'Different pieces. One vision.',
-    philosophyDescription: 'A shared passion for building, learning, and creating meaningful digital experiences.',
+    philosophyDescription:
+      'A shared passion for building, learning, and creating meaningful digital experiences.',
     projectLink: 'Explore MOSAIC',
   },
   fa: {
@@ -33,7 +34,8 @@ const copy = {
     onlyAvailable: 'فقط اعضای آماده همکاری',
     noAvailableMembers: 'در حال حاضر عضوی آمادهٔ همکاری نیست.',
     philosophy: 'قطعات متفاوت، یک چشم‌انداز.',
-    philosophyDescription: 'علاقه‌ای مشترک به ساختن، یادگیری و خلق تجربه‌های دیجیتال معنادار.',
+    philosophyDescription:
+      'علاقه‌ای مشترک به ساختن، یادگیری و خلق تجربه‌های دیجیتال معنادار.',
     projectLink: 'مشاهده پروژه موزاییک',
   },
 }
@@ -54,7 +56,10 @@ function TeamPage() {
 
   function setAvailability(checked: boolean) {
     void navigate({
-      search: (previous) => ({ ...previous, available: checked ? true : undefined }),
+      search: (previous) => ({
+        ...previous,
+        available: checked ? true : undefined,
+      }),
       resetScroll: false,
     })
   }
@@ -69,7 +74,10 @@ function TeamPage() {
 
       <div className={styles.memberList}>
         <div className={styles.filterBar}>
-          <fieldset aria-label={text.filter} className={styles.availabilityFilter}>
+          <fieldset
+            aria-label={text.filter}
+            className={styles.availabilityFilter}
+          >
             <label>
               <input
                 type="radio"
@@ -98,11 +106,16 @@ function TeamPage() {
             ))}
           </div>
         ) : (
-          <Card><p role="status">{text.noAvailableMembers}</p></Card>
+          <Card>
+            <p role="status">{text.noAvailableMembers}</p>
+          </Card>
         )}
       </div>
 
-      <Card color="orange" className={`${sharedStyles.buttonGroup} ${styles.philosophy}`}>
+      <Card
+        color="orange"
+        className={`${sharedStyles.buttonGroup} ${styles.philosophy}`}
+      >
         <div>
           <h2>{text.philosophy}</h2>
           <p>{text.philosophyDescription}</p>

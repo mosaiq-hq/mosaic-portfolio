@@ -13,11 +13,17 @@ import styles from './PostDetailsPage.module.css'
 
 const copy = {
   en: {
-    back: 'Back to Blog', resume: 'View Résumé', tags: 'Article tags', related: 'Other posts',
+    back: 'Back to Blog',
+    resume: 'View Résumé',
+    tags: 'Article tags',
+    related: 'Other posts',
     readingTime: (minutes: string) => `${minutes} min read`,
   },
   fa: {
-    back: 'بازگشت به وبلاگ', resume: 'مشاهده رزومه', tags: 'برچسب‌های مقاله', related: 'نوشته‌های دیگر',
+    back: 'بازگشت به وبلاگ',
+    resume: 'مشاهده رزومه',
+    tags: 'برچسب‌های مقاله',
+    related: 'نوشته‌های دیگر',
     readingTime: (minutes: string) => `حدود ${minutes} دقیقه`,
   },
 }
@@ -30,7 +36,11 @@ export const Route = createFileRoute('/blog/$slug')({
     const author = getMember(post.authorSlug)
     if (!author) throw new Error(`Unknown author: ${post.authorSlug}`)
 
-    return { post, author, otherPosts: publishedPosts.filter((entry) => entry.slug !== slug) }
+    return {
+      post,
+      author,
+      otherPosts: publishedPosts.filter((entry) => entry.slug !== slug),
+    }
   },
   component: PostDetailsPage,
 })
@@ -41,37 +51,64 @@ function PostDetailsPage() {
   usePageTitle(post.title[language])
   const text = copy[language]
   const body = post.body[language]
-  const minutes = readingMinutes(body).toLocaleString(localeFromLanguage(language))
+  const minutes = readingMinutes(body).toLocaleString(
+    localeFromLanguage(language),
+  )
 
   return (
     <div className={`${sharedStyles.page} ${styles.page}`}>
-      <Link to="/blog" className={styles.back}><span className={styles.arrow} aria-hidden="true">←</span>{text.back}</Link>
+      <Link to="/blog" className={styles.back}>
+        <span className={styles.arrow} aria-hidden="true">
+          ←
+        </span>
+        {text.back}
+      </Link>
 
       <article className={styles.article}>
-        <Card color={post.featured ? 'darkGreen' : 'midnight'} className={styles.hero}>
+        <Card
+          color={post.featured ? 'darkGreen' : 'midnight'}
+          className={styles.hero}
+        >
           <div className={styles.intro}>
             <h1>{post.title[language]}</h1>
             <p className={styles.summary}>{post.summary[language]}</p>
             <p className={styles.date}>
-              <time dateTime={post.publishedAt}><bdi>{formatDate(post.publishedAt, language)}</bdi></time>
+              <time dateTime={post.publishedAt}>
+                <bdi>{formatDate(post.publishedAt, language)}</bdi>
+              </time>
               {' · '}
               <bdi>{text.readingTime(minutes)}</bdi>
             </p>
             <TagList items={post.tags} label={text.tags} compact />
           </div>
-          {post.cover && <img className={styles.cover} src={post.cover.src} alt={post.cover.alt[language]} />}
+          {post.cover && (
+            <img
+              className={styles.cover}
+              src={post.cover.src}
+              alt={post.cover.alt[language]}
+            />
+          )}
         </Card>
 
         <div className={styles.readingColumn}>
           <div className={styles.author}>
             {author.portrait && (
-              <img src={author.portrait.src} alt={author.portrait.alt[language]} />
+              <img
+                src={author.portrait.src}
+                alt={author.portrait.alt[language]}
+              />
             )}
             <div>
-              <p className={styles.authorName}><bdi>{author.name[language]}</bdi></p>
+              <p className={styles.authorName}>
+                <bdi>{author.name[language]}</bdi>
+              </p>
               <p>{author.role[language]}</p>
             </div>
-            <Link to="/team/$slug" params={{ slug: author.slug }} aria-label={`${text.resume} · ${author.name[language]}`}>
+            <Link
+              to="/team/$slug"
+              params={{ slug: author.slug }}
+              aria-label={`${text.resume} · ${author.name[language]}`}
+            >
               {text.resume}
             </Link>
           </div>
@@ -91,7 +128,9 @@ function PostDetailsPage() {
                 <li key={entry.slug}>
                   <Link to="/blog/$slug" params={{ slug: entry.slug }}>
                     {entry.title[language]}
-                    <span className={styles.arrow} aria-hidden="true">→</span>
+                    <span className={styles.arrow} aria-hidden="true">
+                      →
+                    </span>
                   </Link>
                 </li>
               ))}

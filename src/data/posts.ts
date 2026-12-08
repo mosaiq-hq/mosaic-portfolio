@@ -33,7 +33,10 @@ export const posts: readonly Post[] = [
     body: { fa: twoPersonTeamFa, en: twoPersonTeamEn },
     cover: {
       src: twoPersonTeam,
-      alt: { en: 'A seesaw balances two large blocks against four small ones.', fa: 'یک الاکلنگ دو قطعهٔ بزرگ را در برابر چهار قطعهٔ کوچک نشان می‌دهد.' },
+      alt: {
+        en: 'A seesaw balances two large blocks against four small ones.',
+        fa: 'یک الاکلنگ دو قطعهٔ بزرگ را در برابر چهار قطعهٔ کوچک نشان می‌دهد.',
+      },
     },
     authorSlug: 'alireza',
     publishedAt: '2026-11-29',
@@ -55,7 +58,10 @@ export const posts: readonly Post[] = [
     body: { fa: mosaicColorPaletteFa, en: mosaicColorPaletteEn },
     cover: {
       src: mosaicColorPalette,
-      alt: { en: 'Four mosaic tiles in burgundy, salmon, green, and gold.', fa: 'چهار قطعهٔ موزاییک به رنگ‌های زرشکی، گلبهی، سبز و طلایی.' },
+      alt: {
+        en: 'Four mosaic tiles in burgundy, salmon, green, and gold.',
+        fa: 'چهار قطعهٔ موزاییک به رنگ‌های زرشکی، گلبهی، سبز و طلایی.',
+      },
     },
     authorSlug: 'baran',
     publishedAt: '2026-11-27',
@@ -76,7 +82,10 @@ export const posts: readonly Post[] = [
     body: { fa: designToCodeFa, en: designToCodeEn },
     cover: {
       src: designToCode,
-      alt: { en: 'Nested orange, gold, and cream arches.', fa: 'قوس‌های تودرتوی نارنجی، طلایی و کرم.' },
+      alt: {
+        en: 'Nested orange, gold, and cream arches.',
+        fa: 'قوس‌های تودرتوی نارنجی، طلایی و کرم.',
+      },
     },
     authorSlug: 'baran',
     publishedAt: '2026-11-25',
@@ -94,7 +103,10 @@ export const posts: readonly Post[] = [
     body: { fa: firstCommitToFinalFa, en: firstCommitToFinalEn },
     cover: {
       src: firstCommitToFinal,
-      alt: { en: 'A green asterisk on a yellow background.', fa: 'ستاره‌ای سبز روی زمینهٔ زرد.' },
+      alt: {
+        en: 'A green asterisk on a yellow background.',
+        fa: 'ستاره‌ای سبز روی زمینهٔ زرد.',
+      },
     },
     authorSlug: 'alireza',
     publishedAt: '2026-11-26',
@@ -116,7 +128,10 @@ export const posts: readonly Post[] = [
     body: { fa: bootcampWinnerFa, en: bootcampWinnerEn },
     cover: {
       src: bootcampWinner,
-      alt: { en: 'Two teammates at a laptop under a gold medal.', fa: 'دو هم‌تیمی پشت لپ‌تاپ زیر یک مدال طلا.' },
+      alt: {
+        en: 'Two teammates at a laptop under a gold medal.',
+        fa: 'دو هم‌تیمی پشت لپ‌تاپ زیر یک مدال طلا.',
+      },
     },
     authorSlug: 'alireza',
     publishedAt: '2026-11-28',

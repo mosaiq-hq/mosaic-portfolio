@@ -1,4 +1,8 @@
-import { createMemoryHistory, createRouter, RouterContextProvider } from '@tanstack/react-router'
+import {
+  createMemoryHistory,
+  createRouter,
+  RouterContextProvider,
+} from '@tanstack/react-router'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { expect, test } from 'vitest'
@@ -7,7 +11,12 @@ import { useProjectFilters } from './useProjectFilters'
 
 function createProjectSearchRouter() {
   const history = createMemoryHistory({ initialEntries: ['/projects'] })
-  const router = createRouter({ routeTree, history, isServer: false, origin: 'http://localhost' })
+  const router = createRouter({
+    routeTree,
+    history,
+    isServer: false,
+    origin: 'http://localhost',
+  })
 
   function readFilters() {
     let filters: ReturnType<typeof useProjectFilters> | undefined
@@ -18,7 +27,10 @@ function createProjectSearchRouter() {
     }
 
     renderToStaticMarkup(
-      createElement(RouterContextProvider, { router, children: createElement(ReadFilters) }),
+      createElement(RouterContextProvider, {
+        router,
+        children: createElement(ReadFilters),
+      }),
     )
     if (!filters) throw new Error('Project filters did not render')
     return filters
@@ -72,7 +84,11 @@ test('preserves member and tag history when searching and clearing filters', asy
   expect(search.get('q')).toBe('mosaic')
   expect(search.get('member')).toBe('baran')
   expect(search.get('tag')).toBe('react')
-  expect(readFilters().filters).toEqual({ q: 'mosaic', member: 'baran', tag: 'react' })
+  expect(readFilters().filters).toEqual({
+    q: 'mosaic',
+    member: 'baran',
+    tag: 'react',
+  })
 
   history.back()
   await router.load()
@@ -81,7 +97,11 @@ test('preserves member and tag history when searching and clearing filters', asy
 
   history.forward()
   await router.load()
-  expect(readFilters().filters).toEqual({ q: 'mosaic', member: 'baran', tag: 'react' })
+  expect(readFilters().filters).toEqual({
+    q: 'mosaic',
+    member: 'baran',
+    tag: 'react',
+  })
 
   await readFilters().onClear()
   expect(history.location.href).toBe('/projects')
@@ -90,5 +110,9 @@ test('preserves member and tag history when searching and clearing filters', asy
 
   history.back()
   await router.load()
-  expect(readFilters().filters).toEqual({ q: 'mosaic', member: 'baran', tag: 'react' })
+  expect(readFilters().filters).toEqual({
+    q: 'mosaic',
+    member: 'baran',
+    tag: 'react',
+  })
 })

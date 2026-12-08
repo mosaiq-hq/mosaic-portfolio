@@ -2,7 +2,10 @@ import { useLanguage } from '../../context/language'
 import styles from './MemberAvailability.module.css'
 
 const label = {
-  en: { available: 'Available for work', unavailable: 'Not available for work' },
+  en: {
+    available: 'Available for work',
+    unavailable: 'Not available for work',
+  },
   fa: { available: 'آمادهٔ همکاری', unavailable: 'فعلاً آمادهٔ همکاری نیست' },
 }
 

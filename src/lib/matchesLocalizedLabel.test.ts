@@ -16,10 +16,14 @@ test.each([
 test.each(['فیلم‌چک', 'فیلم چک', 'فيلم چك', 'فیلمچک'])(
   'matches FilmCheck with Persian spelling and spacing variants (%s)',
   (query) => {
-    expect(matchesLocalizedLabel({ en: 'FilmCheck', fa: 'فیلم‌چک' }, query)).toBe(true)
+    expect(
+      matchesLocalizedLabel({ en: 'FilmCheck', fa: 'فیلم‌چک' }, query),
+    ).toBe(true)
   },
 )
 
 test('normalizes Arabic letters and spaces in labels too', () => {
-  expect(matchesLocalizedLabel({ en: 'FilmCheck', fa: 'فيلم چك' }, 'فیلم‌چک')).toBe(true)
+  expect(
+    matchesLocalizedLabel({ en: 'FilmCheck', fa: 'فيلم چك' }, 'فیلم‌چک'),
+  ).toBe(true)
 })

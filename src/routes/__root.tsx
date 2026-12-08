@@ -18,7 +18,9 @@ function RootLayout() {
   return (
     <>
       <Header />
-      <main><Outlet /></main>
+      <main>
+        <Outlet />
+      </main>
       <Footer />
       {playIntro && <PortfolioIntro />}
     </>

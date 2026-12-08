@@ -9,7 +9,8 @@
   max-inline-size: 100%;
   min-block-size: 2.75rem;
   padding: var(--space-1) var(--space-2);
-  border: 1px solid color-mix(in srgb, var(--status-ink) 18%, var(--status-fill));
+  border: 1px solid
+    color-mix(in srgb, var(--status-ink) 18%, var(--status-fill));
   border-radius: var(--radius-sm);
   background: var(--status-fill);
   color: var(--status-ink);
@@ -40,7 +41,11 @@
 
 .badge[data-availability='unavailable'] {
   --status-ink: var(--color-burgundy);
-  --status-fill: color-mix(in srgb, var(--color-champagne) 45%, var(--color-soft-pink));
+  --status-fill: color-mix(
+    in srgb,
+    var(--color-champagne) 45%,
+    var(--color-soft-pink)
+  );
 }
 
 .badge[data-availability='unavailable'] .icon::before {

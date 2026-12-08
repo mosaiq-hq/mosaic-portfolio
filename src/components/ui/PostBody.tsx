@@ -7,25 +7,36 @@ type PostBodyProps = {
   excerptClassName?: string
 }
 
-export function PostBody({ body, className, headingClassName, excerptClassName }: PostBodyProps) {
+export function PostBody({
+  body,
+  className,
+  headingClassName,
+  excerptClassName,
+}: PostBodyProps) {
   return (
     <div className={className}>
       {parseArticleBody(body).map((block, index) => {
         switch (block.kind) {
           case 'heading':
-            return <h2 className={headingClassName} key={index}>{block.text}</h2>
+            return (
+              <h2 className={headingClassName} key={index}>
+                {block.text}
+              </h2>
+            )
           case 'quote':
             return (
               <blockquote className={excerptClassName} key={index}>
-                {block.lines.map((line, lineIndex) => <p key={lineIndex}>{line}</p>)}
+                {block.lines.map((line, lineIndex) => (
+                  <p key={lineIndex}>{line}</p>
+                ))}
               </blockquote>
             )
           case 'paragraph':
             return (
               <p key={index}>
-                {block.parts.map(({ text, bold }, partIndex) => (
-                  bold ? <strong key={partIndex}>{text}</strong> : text
-                ))}
+                {block.parts.map(({ text, bold }, partIndex) =>
+                  bold ? <strong key={partIndex}>{text}</strong> : text,
+                )}
               </p>
             )
         }

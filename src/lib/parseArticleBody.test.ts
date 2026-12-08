@@ -2,10 +2,12 @@ import { expect, test } from 'vitest'
 import { parseArticleBody } from './parseArticleBody'
 
 test('parses headings and multiline quotes in article order', () => {
-  expect(parseArticleBody('## Heading\n\n> First line\n> Second line')).toEqual([
-    { kind: 'heading', text: 'Heading' },
-    { kind: 'quote', lines: ['First line', 'Second line'] },
-  ])
+  expect(parseArticleBody('## Heading\n\n> First line\n> Second line')).toEqual(
+    [
+      { kind: 'heading', text: 'Heading' },
+      { kind: 'quote', lines: ['First line', 'Second line'] },
+    ],
+  )
 })
 
 test('splits bold spans from surrounding paragraph text', () => {

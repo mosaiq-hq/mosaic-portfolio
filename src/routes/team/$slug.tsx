@@ -64,14 +64,26 @@ function ResumePage() {
   usePageTitle(member.name[language])
   const text = copy[language]
   const { name, role, portrait, contact, resumePdfUrl, ielts } = member
-  const hasContact = contact?.email || contact?.githubUrl || contact?.linkedinUrl
+  const hasContact =
+    contact?.email || contact?.githubUrl || contact?.linkedinUrl
 
   return (
     <div className={`${sharedStyles.page} ${styles.page}`}>
-      <Link to="/team" className={styles.back}>{text.back}</Link>
+      <Link to="/team" className={styles.back}>
+        {text.back}
+      </Link>
 
-      <Card color={member.color} className={`${styles.full} ${styles.card} ${styles.hero}`}>
-        {portrait && <img className={styles.portrait} src={portrait.src} alt={portrait.alt[language]} />}
+      <Card
+        color={member.color}
+        className={`${styles.full} ${styles.card} ${styles.hero}`}
+      >
+        {portrait && (
+          <img
+            className={styles.portrait}
+            src={portrait.src}
+            alt={portrait.alt[language]}
+          />
+        )}
         <div className={styles.profile}>
           <h1>{name[language]}</h1>
           <p className={styles.role}>{role[language]}</p>
@@ -92,9 +104,27 @@ function ResumePage() {
             <div className={styles.heroLinks}>
               <p>{text.contact}</p>
               <ul className={styles.links} role="list">
-                {contact.email && <li><a href={`mailto:${contact.email}`}><bdi>{contact.email}</bdi></a></li>}
-                {contact.githubUrl && <li><a href={contact.githubUrl}><bdi lang="en">GitHub</bdi></a></li>}
-                {contact.linkedinUrl && <li><a href={contact.linkedinUrl}><bdi lang="en">LinkedIn</bdi></a></li>}
+                {contact.email && (
+                  <li>
+                    <a href={`mailto:${contact.email}`}>
+                      <bdi>{contact.email}</bdi>
+                    </a>
+                  </li>
+                )}
+                {contact.githubUrl && (
+                  <li>
+                    <a href={contact.githubUrl}>
+                      <bdi lang="en">GitHub</bdi>
+                    </a>
+                  </li>
+                )}
+                {contact.linkedinUrl && (
+                  <li>
+                    <a href={contact.linkedinUrl}>
+                      <bdi lang="en">LinkedIn</bdi>
+                    </a>
+                  </li>
+                )}
               </ul>
             </div>
           )}
@@ -134,18 +164,22 @@ function ResumePage() {
         <section>
           <h2>{text.experience}</h2>
           <ul className={styles.entries} role="list">
-            {member.experience.map(({ title, organization, period, responsibilities }) => (
-              <li key={`${organization.en}-${title.en}`}>
-                <h3>{title[language]}</h3>
-                <p>{organization[language]}</p>
-                <p className={styles.period}>{period[language]}</p>
-                {!!responsibilities?.length && (
-                  <ul className={styles.responsibilities}>
-                    {responsibilities.map((item) => <li key={item.en}>{item[language]}</li>)}
-                  </ul>
-                )}
-              </li>
-            ))}
+            {member.experience.map(
+              ({ title, organization, period, responsibilities }) => (
+                <li key={`${organization.en}-${title.en}`}>
+                  <h3>{title[language]}</h3>
+                  <p>{organization[language]}</p>
+                  <p className={styles.period}>{period[language]}</p>
+                  {!!responsibilities?.length && (
+                    <ul className={styles.responsibilities}>
+                      {responsibilities.map((item) => (
+                        <li key={item.en}>{item[language]}</li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              ),
+            )}
           </ul>
         </section>
       </Card>
@@ -160,7 +194,9 @@ function ResumePage() {
               </li>
             ))}
           </ul>
-        ) : <p>{text.noProjects}</p>}
+        ) : (
+          <p>{text.noProjects}</p>
+        )}
       </section>
 
       <Card color="berry" className={`${styles.card} ${styles.full}`}>
@@ -172,7 +208,9 @@ function ResumePage() {
                 <PostCard key={post.slug} post={post} showAuthor={false} />
               ))}
             </div>
-          ) : <p>{text.noArticles}</p>}
+          ) : (
+            <p>{text.noArticles}</p>
+          )}
         </section>
       </Card>
 
@@ -193,7 +231,10 @@ function ResumePage() {
             {ielts && (
               <p className={styles.ielts}>
                 {text.ielts} <bdi>{ielts.overallBand.toFixed(1)}</bdi>
-                {' · '}<time dateTime={ielts.date}>{formatDate(ielts.date, language)}</time>
+                {' · '}
+                <time dateTime={ielts.date}>
+                  {formatDate(ielts.date, language)}
+                </time>
               </p>
             )}
           </section>

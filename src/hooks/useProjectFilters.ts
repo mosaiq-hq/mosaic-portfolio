@@ -14,7 +14,8 @@ export function useProjectFilters() {
     filters,
     results,
     onChange: (patch: ProjectFilters) => {
-      const onlyQueryChanges = 'q' in patch && !('member' in patch) && !('tag' in patch)
+      const onlyQueryChanges =
+        'q' in patch && !('member' in patch) && !('tag' in patch)
       const startsSearch = !filters.q?.trim() && Boolean(patch.q?.trim())
 
       return navigate({

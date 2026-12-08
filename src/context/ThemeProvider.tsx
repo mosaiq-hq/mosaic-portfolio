@@ -9,7 +9,9 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     const stored = readPreference(storageKey)
     if (stored === 'light' || stored === 'dark') return stored
     try {
-      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+      return window.matchMedia('(prefers-color-scheme: dark)').matches
+        ? 'dark'
+        : 'light'
     } catch {
       return 'light'
     }

@@ -17,14 +17,35 @@ export const members: readonly Member[] = [
       fa: 'دانشجوی ریاضیات کاربردی دانشگاه صنعتی شریف و توسعه‌دهنده فرانت‌اند هستم و به دنبال پیشرفت در مسیر مهندسی نرم‌افزار و طراحی خلاقانه‌ام. از کشف ارتباط میان ریاضیات و علوم کامپیوتر و خلق تجربه‌های دیجیتال هدفمند لذت می‌برم.',
     },
     skills: [
-      'HTML', 'CSS', 'JavaScript', 'TypeScript', 'React', 'Java', 'Python', 'Responsive Web Design',
-      'Git', 'Java Swing', 'Docker', 'Data Analysis', 'Object-Oriented Programming', 'Problem Solving',
+      'HTML',
+      'CSS',
+      'JavaScript',
+      'TypeScript',
+      'React',
+      'Java',
+      'Python',
+      'Responsive Web Design',
+      'Git',
+      'Java Swing',
+      'Docker',
+      'Data Analysis',
+      'Object-Oriented Programming',
+      'Problem Solving',
     ],
     education: [
       {
-        title: { en: 'B.Sc. in Mathematics and Applications', fa: 'کارشناسی ریاضیات و کاربردها' },
-        institution: { en: 'Sharif University of Technology', fa: 'دانشگاه صنعتی شریف' },
-        period: { en: '2024–2028 (Expected)', fa: '۱۴۰۳ تا ۱۴۰۷ (پیش‌بینی‌شده)' },
+        title: {
+          en: 'B.Sc. in Mathematics and Applications',
+          fa: 'کارشناسی ریاضیات و کاربردها',
+        },
+        institution: {
+          en: 'Sharif University of Technology',
+          fa: 'دانشگاه صنعتی شریف',
+        },
+        period: {
+          en: '2024–2028 (Expected)',
+          fa: '۱۴۰۳ تا ۱۴۰۷ (پیش‌بینی‌شده)',
+        },
       },
       {
         title: {
@@ -41,15 +62,27 @@ export const members: readonly Member[] = [
           en: 'Teaching Assistant — Basic Programming (Java)',
           fa: 'دستیار آموزشی درس مبانی برنامه‌نویسی (Java)',
         },
-        organization: { en: 'Sharif University of Technology', fa: 'دانشگاه صنعتی شریف' },
+        organization: {
+          en: 'Sharif University of Technology',
+          fa: 'دانشگاه صنعتی شریف',
+        },
         period: { en: 'Present', fa: 'تاکنون' },
         responsibilities: [
-          { en: 'Designing Java programming exercises.', fa: 'طراحی و تألیف تمرین‌های برنامه‌نویسی جاوا.' },
-          { en: 'Grading programming assignments.', fa: 'تصحیح تکالیف دانشجویان.' },
+          {
+            en: 'Designing Java programming exercises.',
+            fa: 'طراحی و تألیف تمرین‌های برنامه‌نویسی جاوا.',
+          },
+          {
+            en: 'Grading programming assignments.',
+            fa: 'تصحیح تکالیف دانشجویان.',
+          },
         ],
       },
       {
-        title: { en: 'Frontend Development Bootcamp', fa: 'بوت‌کمپ توسعه فرانت‌اند' },
+        title: {
+          en: 'Frontend Development Bootcamp',
+          fa: 'بوت‌کمپ توسعه فرانت‌اند',
+        },
         organization: { en: 'Hamrah Academy', fa: 'آکادمی همراه اول' },
         period: { en: 'Autumn 2026', fa: 'شهریور تا آذر ۱۴۰۵' },
       },
@@ -63,8 +96,14 @@ export const members: readonly Member[] = [
       },
     ],
     languages: [
-      { name: { en: 'Persian', fa: 'فارسی' }, level: { en: 'Native', fa: 'زبان مادری' } },
-      { name: { en: 'English', fa: 'انگلیسی' }, level: { en: 'Advanced', fa: 'پیشرفته' } },
+      {
+        name: { en: 'Persian', fa: 'فارسی' },
+        level: { en: 'Native', fa: 'زبان مادری' },
+      },
+      {
+        name: { en: 'English', fa: 'انگلیسی' },
+        level: { en: 'Advanced', fa: 'پیشرفته' },
+      },
     ],
     ielts: { overallBand: 7.0, date: '2023-12-25' },
     resumePdfUrl: 'resumes/BaranSheikhestaniResume.pdf',
@@ -75,7 +114,10 @@ export const members: readonly Member[] = [
     },
     portrait: {
       src: baranPortrait,
-      alt: { en: 'Pencil portrait of Baran Sheikhestani', fa: 'پرتره مدادی باران شیخ ستانی' },
+      alt: {
+        en: 'Pencil portrait of Baran Sheikhestani',
+        fa: 'پرتره مدادی باران شیخ ستانی',
+      },
     },
   },
   {
@@ -89,23 +131,44 @@ export const members: readonly Member[] = [
       fa: 'توسعه‌دهنده نرم‌افزار و علاقه‌مند به حوزه‌های مختلف هستم و بیش از پنج سال تجربه توسعه برنامه‌های وب دارم. توسعه محصول برایم نقطه تلاقی منطق و خلاقیت است. در کنار برنامه‌نویسی، به سینما، ساخت ویدیو و داستان‌گویی علاقه دارم. معتقدم آنچه بیش از همه اهمیت دارد، تأثیری است که از طریق ساخته‌ها و ارتباطاتمان بر زندگی دیگران می‌گذاریم.',
     },
     skills: [
-      'JavaScript', 'TypeScript', 'Vue.js', 'React', 'HTML', 'CSS', 'C#', 'ASP.NET Core',
-      'Bootstrap', 'Tailwind CSS', 'REST APIs', 'Entity Framework Core', 'Git', 'Docker',
+      'JavaScript',
+      'TypeScript',
+      'Vue.js',
+      'React',
+      'HTML',
+      'CSS',
+      'C#',
+      'ASP.NET Core',
+      'Bootstrap',
+      'Tailwind CSS',
+      'REST APIs',
+      'Entity Framework Core',
+      'Git',
+      'Docker',
     ],
     education: [
       {
-        title: { en: "Bachelor's Degree in Information Technology", fa: 'کارشناسی فناوری اطلاعات' },
+        title: {
+          en: "Bachelor's Degree in Information Technology",
+          fa: 'کارشناسی فناوری اطلاعات',
+        },
         institution: {
           en: 'Islamic Azad University, North Tehran Branch',
           fa: 'دانشگاه آزاد اسلامی، واحد تهران شمال',
         },
-        period: { en: 'September 2015 – June 2019', fa: 'سپتامبر ۲۰۱۵ تا ژوئن ۲۰۱۹' },
+        period: {
+          en: 'September 2015 – June 2019',
+          fa: 'سپتامبر ۲۰۱۵ تا ژوئن ۲۰۱۹',
+        },
       },
     ],
     experience: [
       {
         title: { en: 'Frontend Developer', fa: 'توسعه‌دهنده فرانت‌اند' },
-        organization: { en: 'Department of Environment', fa: 'سازمان حفاظت محیط زیست' },
+        organization: {
+          en: 'Department of Environment',
+          fa: 'سازمان حفاظت محیط زیست',
+        },
         period: { en: 'July 2020 – July 2025', fa: 'جولای ۲۰۲۰ تا جولای ۲۰۲۵' },
       },
       {
@@ -114,17 +177,32 @@ export const members: readonly Member[] = [
           en: 'Kish Airport Resource Management System',
           fa: 'سیستم مدیریت منابع فرودگاه کیش',
         },
-        period: { en: 'November 2023 – December 2023', fa: 'نوامبر ۲۰۲۳ تا دسامبر ۲۰۲۳' },
+        period: {
+          en: 'November 2023 – December 2023',
+          fa: 'نوامبر ۲۰۲۳ تا دسامبر ۲۰۲۳',
+        },
       },
       {
-        title: { en: 'Volunteer Frontend Developer', fa: 'توسعه‌دهنده داوطلب فرانت‌اند' },
+        title: {
+          en: 'Volunteer Frontend Developer',
+          fa: 'توسعه‌دهنده داوطلب فرانت‌اند',
+        },
         organization: { en: 'UX Shiraz', fa: 'UX شیراز' },
-        period: { en: 'January 2024 – January 2025', fa: 'ژانویه ۲۰۲۴ تا ژانویه ۲۰۲۵' },
+        period: {
+          en: 'January 2024 – January 2025',
+          fa: 'ژانویه ۲۰۲۴ تا ژانویه ۲۰۲۵',
+        },
       },
     ],
     languages: [
-      { name: { en: 'Persian', fa: 'فارسی' }, level: { en: 'Native', fa: 'زبان مادری' } },
-      { name: { en: 'English', fa: 'انگلیسی' }, level: { en: 'Intermediate', fa: 'متوسط' } },
+      {
+        name: { en: 'Persian', fa: 'فارسی' },
+        level: { en: 'Native', fa: 'زبان مادری' },
+      },
+      {
+        name: { en: 'English', fa: 'انگلیسی' },
+        level: { en: 'Intermediate', fa: 'متوسط' },
+      },
     ],
     resumePdfUrl: 'resumes/AlirezaArabshahiResume.pdf',
     contact: {
@@ -134,7 +212,10 @@ export const members: readonly Member[] = [
     },
     portrait: {
       src: alirezaPortrait,
-      alt: { en: 'Pencil portrait of Alireza Arabshahi', fa: 'پرتره مدادی علیرضا عربشاهی' },
+      alt: {
+        en: 'Pencil portrait of Alireza Arabshahi',
+        fa: 'پرتره مدادی علیرضا عربشاهی',
+      },
     },
   },
 ]

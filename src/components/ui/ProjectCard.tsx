@@ -20,7 +20,10 @@ const copy = {
 }
 
 export function ProjectCard({
-  project, compact = false, showContributors = false, returnFilters,
+  project,
+  compact = false,
+  showContributors = false,
+  returnFilters,
 }: ProjectCardProps) {
   const { language } = useLanguage()
   const text = copy[language]
@@ -32,13 +35,22 @@ export function ProjectCard({
 
   return (
     <Card color={color} className={styles.card}>
-      {image && <img className={styles.illustration} src={image.src} alt={image.alt[language]} />}
+      {image && (
+        <img
+          className={styles.illustration}
+          src={image.src}
+          alt={image.alt[language]}
+        />
+      )}
       <h3 className={styles.title}>{title}</h3>
       <p>{project.summary[language]}</p>
       {!compact && <TagList items={tools} compact />}
       {contributorNames.length > 0 && (
         <p className={styles.contributors}>
-          {text.contributors}: {new Intl.ListFormat(localeFromLanguage(language)).format(contributorNames)}
+          {text.contributors}:{' '}
+          {new Intl.ListFormat(localeFromLanguage(language)).format(
+            contributorNames,
+          )}
         </p>
       )}
       <Link
