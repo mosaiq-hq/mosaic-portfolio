@@ -47,7 +47,7 @@ function TeamPage() {
   const { language } = useLanguage()
   const { available } = Route.useSearch()
   const navigate = Route.useNavigate()
-  const onlyAvailable = available ?? false
+  const onlyAvailable = Boolean(available)
   const visibleMembers = filterMembers(members, onlyAvailable)
   const text = copy[language]
   usePageTitle(text.pageTitle)
