@@ -54,11 +54,11 @@ Any account of what we gained from these two months has to include the people wh
 
 Our sincere thanks to Mr. **Cheraghipour** and the **Hamrah Aval team** for leading the bootcamp and making this experience possible.
 
-Thank you to **Saeed Akasteh** and the **Snapp Market team** for teaching the course, designing the curriculum, sharing their professional experience, and giving us the opportunity to spend time at the company and take part in technical and HR interviews.
+A special thank-you to **Saeed Akasteh** and the **Snapp Market team** for teaching the course, designing the curriculum, sharing their professional experience, and giving us the chance to spend time at Snapp and go through technical and HR interviews.
 
 We’re grateful to our mentors, **Farbood Deylami**, **Ali Meshkinfam**, **Amin Azarpey**, **Amirabbas Sadri**, **Mehran Sadeghi**, **Mohammadjavad Shiri**, and **Esrafil Elahi**. Thank you for making time for us, giving us feedback that helped us find our way, and sharing your experience so generously.
 
-Thank you to our classmates, who were one of the most valuable parts of these two months. We got to learn from what you knew, how you saw things, and how you worked through problems. We also got to be part of each other’s progress.
+Thank you to our classmates, who were one of the most valuable parts of these two months. We got to learn from your perspectives and ways of thinking, and to be part of each other’s growth.
 
 Finally, I want to thank my teammate, **Baran**.
 
@@ -70,7 +70,7 @@ On my own, I might have built something else. I doubt the experience of building
 
 Baran and I will present Mosaic on Thursday. The results will follow.
 
-Of course we want our work to be seen, and we hope to do well. The pleasure we took in building Mosaic is already ours, whatever place we finish in.
+Of course we want our efforts to be seen, and we hope for the best possible result. But no ranking can add to or take away from the joy we found in building Mosaic.
 
-> A few years from now, we might forget where we placed at this bootcamp. I doubt we’ll forget what it felt like to build Mosaic.
-> That’s why we think we’ve already won.
+> A few years from now, we might forget where we placed at this bootcamp, but I doubt we’ll forget what it felt like to build Mosaic.
+> That’s why we think we’ve already won, before the results have even been announced.
