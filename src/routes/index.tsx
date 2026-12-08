@@ -59,7 +59,11 @@ const copy = {
 }
 
 const selectedProjects = projects.filter((project) => project.featured)
-const [journalPost] = publishedPosts
+const palettePostSlug = 'mosaic-color-palette'
+const journalPosts = [
+  publishedPosts.find((post) => post.slug !== palettePostSlug),
+  publishedPosts.find((post) => post.slug === palettePostSlug),
+].filter((post) => post !== undefined)
 
 function HomePage() {
   const { language } = useLanguage()
@@ -130,9 +134,9 @@ function HomePage() {
             <h2>{text.journal}</h2>
             <p>{text.journalText}</p>
             <Link to="/blog">{text.visitJournal}</Link>
-            {journalPost && (
-              <div className={styles.articlePreview}>
-                <PostCard post={journalPost} />
+            {journalPosts.length > 0 && (
+              <div className={styles.articlePreviews}>
+                {journalPosts.map((post) => <PostCard key={post.slug} post={post} compact />)}
               </div>
             )}
           </Card>

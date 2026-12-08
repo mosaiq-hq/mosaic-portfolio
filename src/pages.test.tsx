@@ -193,12 +193,23 @@ test('lists blog links in published post order', async () => {
   expect(articleLinks).toEqual(publishedPosts.map((post) => post.slug))
 })
 
-test('links to the featured article in the Home journal when one is available', async () => {
+test('previews the featured and color palette articles with their authors and dates on the home page', async () => {
   const post = publishedPosts.find((post) => post.featured) ?? publishedPosts[0]
   const markup = await renderRoute('/')
   const articleLinks = Array.from(markup.matchAll(/href="\/blog\/([^"]+)"/g), (match) => match[1])
 
-  expect(articleLinks).toEqual([post.slug])
+  expect(articleLinks).toEqual([post.slug, 'mosaic-color-palette'])
+
+  for (const slug of articleLinks) {
+    const article = publishedPosts.find((post) => post.slug === slug)
+    if (!article) throw new Error('Missing published article for ' + slug)
+    const author = getMember(article.authorSlug)
+    if (!author) throw new Error('Missing author for ' + slug)
+
+    const preview = markup.split(`href="/blog/${slug}"`)[1]?.split('</div>')[0]
+    expect(preview).toContain(`<bdi>${author.name.fa}</bdi>`)
+    expect(preview).toContain(`<time dateTime="${article.publishedAt}"><bdi>${formatDate(article.publishedAt, 'fa')}</bdi></time>`)
+  }
 })
 
 test('shows article tags, localized reading time, and only other published posts in details', async () => {
