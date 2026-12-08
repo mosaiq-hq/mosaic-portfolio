@@ -12,7 +12,7 @@ const reducedMotion = '(prefers-reduced-motion: reduce)'
 export function PortfolioIntro() {
   const { language } = useLanguage()
   const { theme } = useTheme()
-  const { video, poster, width, height, rooms } = scenes[theme]
+  const { video, mobileVideo, poster, width, height, rooms } = scenes[theme]
   const [playing, setPlaying] = useState(
     () =>
       typeof window !== 'undefined' &&
@@ -56,6 +56,9 @@ export function PortfolioIntro() {
   }, [playing, zoom])
 
   if (!playing) return null
+  const [webm, mp4] = window.matchMedia('(max-width: 896px)').matches
+    ? mobileVideo
+    : video
   const stop = () => setPlaying(false)
 
   return (
@@ -104,8 +107,8 @@ export function PortfolioIntro() {
               if (event.target === event.currentTarget) stop()
             }}
           >
-            <source src={video[0]} type="video/webm" />
-            <source src={video[1]} type="video/mp4" />
+            <source src={webm} type="video/webm" />
+            <source src={mp4} type="video/mp4" />
           </video>
           {rooms.map(([left, top, roomWidth, roomHeight]) => (
             <div

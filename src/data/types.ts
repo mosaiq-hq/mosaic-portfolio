@@ -46,7 +46,7 @@ export type Member = {
     githubUrl?: string
     linkedinUrl?: string
   }
-  portrait?: Picture
+  portrait?: Picture & { smallSrc?: string }
   resumePdfUrl?: string
 }
 

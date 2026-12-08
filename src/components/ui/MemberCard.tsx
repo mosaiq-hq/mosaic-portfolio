@@ -33,6 +33,9 @@ export function MemberCard({
   const skills = compact ? [] : member.skills.slice(0, 8)
   const contact = compact ? undefined : member.contact
   const NameHeading = headingLevel === 2 ? 'h2' : 'h3'
+  const portraitSizes = compact
+    ? '(max-width: 56rem) 40vw, min(30vw, 22rem)'
+    : 'auto, (min-width: 48rem) 50vw, 100vw'
 
   return (
     <Card
@@ -44,6 +47,12 @@ export function MemberCard({
           data-member-portrait={slug}
           className={styles.portrait}
           src={portrait.src}
+          srcSet={
+            portrait.smallSrc
+              ? `${portrait.smallSrc} 400w, ${portrait.src} 1000w`
+              : undefined
+          }
+          sizes={portrait.smallSrc ? portraitSizes : undefined}
           alt={portrait.alt[language]}
           loading={compact ? 'eager' : 'lazy'}
         />

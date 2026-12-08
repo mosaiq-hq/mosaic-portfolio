@@ -1,4 +1,6 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
+import darkMobileHeroImage from '../assets/illustrations/hero-panorama-dark-mobile.webp'
+import mobileHeroImage from '../assets/illustrations/hero-panorama-mobile.webp'
 import darkHeroImage from '../assets/illustrations/hero-panorama-dark.webp'
 import heroImage from '../assets/illustrations/hero-panorama.webp'
 import { PostCard } from '../components/ui/PostCard'
@@ -91,13 +93,19 @@ function HomePage() {
               </Link>
             </div>
           </div>
-          <img
-            className={styles.heroImage}
-            src={theme === 'dark' ? darkHeroImage : heroImage}
-            alt=""
-            width="2172"
-            height="652"
-          />
+          <picture>
+            <source
+              media="(max-width: 896px)"
+              srcSet={theme === 'dark' ? darkMobileHeroImage : mobileHeroImage}
+            />
+            <img
+              className={styles.heroImage}
+              src={theme === 'dark' ? darkHeroImage : heroImage}
+              alt=""
+              width="2172"
+              height="652"
+            />
+          </picture>
         </section>
       </div>
 
