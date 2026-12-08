@@ -12,7 +12,7 @@ const reducedMotion = '(prefers-reduced-motion: reduce)'
 export function PortfolioIntro() {
   const { language } = useLanguage()
   const { theme } = useTheme()
-  const { video, width, height, rooms } = scenes[theme]
+  const { video, poster, width, height, rooms } = scenes[theme]
   const [playing, setPlaying] = useState(
     () =>
       typeof window !== 'undefined' &&
@@ -20,6 +20,7 @@ export function PortfolioIntro() {
   )
   const [zoom, setZoom] = useState<ReturnType<typeof introZoom>>()
   const dialog = useRef<HTMLDialogElement>(null)
+  const player = useRef<HTMLVideoElement>(null)
 
   useLayoutEffect(() => {
     const scene = dialog.current
@@ -40,8 +41,18 @@ export function PortfolioIntro() {
 
   useEffect(() => {
     if (!playing || zoom) return
-    const timer = window.setTimeout(() => setPlaying(false), 3000)
-    return () => window.clearTimeout(timer)
+    const startupTimer = window.setTimeout(() => {
+      if (
+        (player.current?.readyState ?? 0) < HTMLMediaElement.HAVE_FUTURE_DATA
+      ) {
+        setPlaying(false)
+      }
+    }, 2800)
+    const playbackTimer = window.setTimeout(() => setPlaying(false), 4500)
+    return () => {
+      window.clearTimeout(startupTimer)
+      window.clearTimeout(playbackTimer)
+    }
   }, [playing, zoom])
 
   if (!playing) return null
@@ -78,6 +89,8 @@ export function PortfolioIntro() {
       >
         <div className={styles.building}>
           <video
+            ref={player}
+            poster={poster}
             autoPlay
             muted
             playsInline
