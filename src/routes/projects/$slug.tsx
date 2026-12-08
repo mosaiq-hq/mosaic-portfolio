@@ -143,6 +143,7 @@ function ProjectDetailsPage() {
                       className={styles.portrait}
                       src={maker.portrait.src}
                       alt={maker.portrait.alt[language]}
+                      loading="lazy"
                     />
                   )}
                   <div>

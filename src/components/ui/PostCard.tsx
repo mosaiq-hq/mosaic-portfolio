@@ -34,6 +34,7 @@ export function PostCard({
           className={styles.cover}
           src={cover.src}
           alt={cover.alt[language]}
+          loading="lazy"
         />
       )}
       <div className={styles.body}>

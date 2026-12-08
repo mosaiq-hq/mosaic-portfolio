@@ -96,6 +96,7 @@ function PostDetailsPage() {
               <img
                 src={author.portrait.src}
                 alt={author.portrait.alt[language]}
+                loading="lazy"
               />
             )}
             <div>

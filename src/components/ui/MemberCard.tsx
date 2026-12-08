@@ -45,6 +45,7 @@ export function MemberCard({
           className={styles.portrait}
           src={portrait.src}
           alt={portrait.alt[language]}
+          loading={compact ? 'eager' : 'lazy'}
         />
       )}
       <NameHeading className={styles.name}>

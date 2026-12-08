@@ -45,7 +45,7 @@ export function Footer() {
         <div className={styles.columns}>
           <div className={styles.intro}>
             <div className={styles.brand}>
-              <img src={logo} alt="" width="48" height="48" />
+              <img src={logo} alt="" width="48" height="48" loading="lazy" />
               <bdi lang={language}>{text.brand}</bdi>
             </div>
             <h2>{text.invitation}</h2>

@@ -40,6 +40,7 @@ export function ProjectCard({
           className={styles.illustration}
           src={image.src}
           alt={image.alt[language]}
+          loading="lazy"
         />
       )}
       <h3 className={styles.title}>{title}</h3>
