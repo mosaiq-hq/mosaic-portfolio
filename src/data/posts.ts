@@ -3,6 +3,12 @@ import twoPersonTeam from '../assets/posts/two-person-team.webp'
 import mosaicColorPalette from '../assets/posts/mosaic-color-palette.webp'
 import firstCommitToFinal from '../assets/posts/first-commit-to-final.webp'
 import designToCode from '../assets/posts/design-to-code.webp'
+import firstCommit from '../assets/posts/two-person-team/first-commit.webp'
+import uiFoundation from '../assets/posts/two-person-team/ui-foundation.webp'
+import mosaicThen from '../assets/posts/two-person-team/mosaic-then.webp'
+import mosaicNow from '../assets/posts/two-person-team/mosaic-now.webp'
+import communicationChannels from '../assets/posts/two-person-team/communication-channels.svg'
+import gitHistory from '../assets/posts/two-person-team/git-history.webp'
 import twoPersonTeamFa from './articles/two-person-team.fa.md?raw'
 import twoPersonTeamEn from './articles/two-person-team.en.md?raw'
 import mosaicColorPaletteFa from './articles/mosaic-color-palette.fa.md?raw'
@@ -22,15 +28,29 @@ const pendingSummary = {
 
 export const posts: readonly Post[] = [
   {
-    status: 'draft',
+    status: 'published',
     slug: 'two-person-team',
     title: {
       en: 'How was a team of two more productive than teams of four?',
-      fa: 'چطور تیم ۲ نفره از تیم‌های ۴ نفره پروداکتیوتر بود؟',
+      fa: 'چطور یک تیم دونفره از تیم‌های چهارنفره بهره‌ورتر بود؟',
     },
-    summary: pendingSummary,
-    // TODO(author): replace
+    summary: {
+      en: 'From the first commit to Mosaic’s visual identity in under 15 hours. A reflection on Brooks’ Law, coordination costs, and team productivity in the age of AI.',
+      fa: 'از اولین کامیت تا شکل‌گیری هویت موزاییک در کمتر از ۱۵ ساعت؛ تأملی بر قانون بروکس، هزینهٔ هماهنگی و معنای بهره‌وری تیمی در عصر هوش مصنوعی.',
+    },
     body: { fa: twoPersonTeamFa, en: twoPersonTeamEn },
+    bodyImages: {
+      'first-commit': { src: firstCommit, width: 1138, height: 362 },
+      'ui-foundation': { src: uiFoundation, width: 884, height: 284 },
+      'mosaic-then': { src: mosaicThen, width: 3004, height: 1722 },
+      'mosaic-now': { src: mosaicNow, width: 3004, height: 1722 },
+      'communication-channels': {
+        src: communicationChannels,
+        width: 640,
+        height: 280,
+      },
+      'git-history': { src: gitHistory, width: 1680, height: 872 },
+    },
     cover: {
       src: twoPersonTeam,
       alt: {

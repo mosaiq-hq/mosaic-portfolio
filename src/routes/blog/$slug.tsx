@@ -115,6 +115,7 @@ function PostDetailsPage() {
           </div>
           <PostBody
             body={body}
+            images={post.bodyImages}
             className={styles.prose}
             headingClassName={styles.sectionHeading}
             excerptClassName={styles.excerpt}

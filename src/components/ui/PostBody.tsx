@@ -1,7 +1,10 @@
+import type { ArticleImage } from '../../data/types'
 import { parseArticleBody } from '../../lib/parseArticleBody'
+import styles from './PostBody.module.css'
 
 type PostBodyProps = {
   body: string
+  images?: Readonly<Record<string, ArticleImage>>
   className?: string
   headingClassName?: string
   excerptClassName?: string
@@ -9,6 +12,7 @@ type PostBodyProps = {
 
 export function PostBody({
   body,
+  images,
   className,
   headingClassName,
   excerptClassName,
@@ -31,6 +35,17 @@ export function PostBody({
                 ))}
               </blockquote>
             )
+          case 'figure': {
+            const image = images?.[block.key]
+            if (!image) return null
+
+            return (
+              <figure className={styles.figure} key={index}>
+                <img {...image} alt={block.alt} loading="lazy" />
+                {block.caption && <figcaption>{block.caption}</figcaption>}
+              </figure>
+            )
+          }
           case 'paragraph':
             return (
               <p key={index}>

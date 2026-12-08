@@ -72,6 +72,8 @@ export type Project = {
 
 export type ProjectFilters = { q?: string; member?: string; tag?: string }
 
+export type ArticleImage = { src: string; width: number; height: number }
+
 export type Post = {
   status: 'draft' | 'published'
   featured?: boolean
@@ -80,6 +82,7 @@ export type Post = {
   title: Localized
   summary: Localized
   body: Localized
+  bodyImages?: Readonly<Record<string, ArticleImage>>
   cover?: Picture
   authorSlug: string
   /** Publication date in YYYY-MM-DD format. */
