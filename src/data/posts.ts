@@ -22,7 +22,7 @@ const pendingSummary = {
 
 export const posts: readonly Post[] = [
   {
-    status: 'published',
+    status: 'draft',
     slug: 'two-person-team',
     title: {
       en: 'How was a team of two more productive than teams of four?',
@@ -83,7 +83,7 @@ export const posts: readonly Post[] = [
     tags: ['design', 'development'],
   },
   {
-    status: 'published',
+    status: 'draft',
     slug: 'first-commit-to-final',
     title: {
       en: 'From the first commit to the final version',

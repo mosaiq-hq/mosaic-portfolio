@@ -26,21 +26,22 @@ test('keeps the sample author and article out of public data', () => {
   expect(members.some((member) => member.slug === sampleMember.slug)).toBe(false)
 })
 
-test('provides at least four published articles with every member represented and at most one featured', () => {
+test('provides at least three published articles with every member represented and at most one featured', () => {
   const published = posts.filter((post) => post.status === 'published')
   const authors = new Set(published.map((post) => post.authorSlug))
 
-  expect(published.length).toBeGreaterThanOrEqual(4)
+  expect(published.length).toBeGreaterThanOrEqual(3)
   expect(authors).toEqual(new Set(members.map((member) => member.slug)))
   expect(published.filter((post) => post.featured).length).toBeLessThanOrEqual(1)
 })
 
 test.each(posts.filter((post) => post.status === 'published'))(
-  'provides nonempty article text in both languages for $slug',
+  'provides article text in both languages without placeholder copy for $slug',
   ({ body }) => {
-    for (const text of [body.fa, body.en]) {
-      expect(text.trim()).not.toBe('')
-    }
+    expect(body.fa.trim()).not.toBe('')
+    expect(body.en.trim()).not.toBe('')
+    expect(body.fa).not.toContain('متن کامل مقاله به‌زودی اضافه می‌شود')
+    expect(body.en).not.toContain('The full article will be added soon')
   },
 )
 
