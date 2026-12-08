@@ -1,3 +1,5 @@
+import { parseArticleBody } from '../../lib/parseArticleBody'
+
 type PostBodyProps = {
   body: string
   className?: string
@@ -6,28 +8,27 @@ type PostBodyProps = {
 }
 
 export function PostBody({ body, className, headingClassName, excerptClassName }: PostBodyProps) {
-  const paragraphs = body.split(/\n\s*\n/).filter((paragraph) => paragraph.trim())
-
   return (
     <div className={className}>
-      {paragraphs.map((paragraph, index) => {
-        if (paragraph.startsWith('## ')) {
-          return <h2 className={headingClassName} key={index}>{paragraph.slice(3)}</h2>
+      {parseArticleBody(body).map((block, index) => {
+        switch (block.kind) {
+          case 'heading':
+            return <h2 className={headingClassName} key={index}>{block.text}</h2>
+          case 'quote':
+            return (
+              <blockquote className={excerptClassName} key={index}>
+                {block.lines.map((line, lineIndex) => <p key={lineIndex}>{line}</p>)}
+              </blockquote>
+            )
+          case 'paragraph':
+            return (
+              <p key={index}>
+                {block.parts.map(({ text, bold }, partIndex) => (
+                  bold ? <strong key={partIndex}>{text}</strong> : text
+                ))}
+              </p>
+            )
         }
-
-        return paragraph.startsWith('> ') ? (
-          <blockquote className={excerptClassName} key={index}>
-            {paragraph.slice(2).split(/\n> /).map((line, lineIndex) => (
-              <p key={lineIndex}>{line}</p>
-            ))}
-          </blockquote>
-        ) : (
-          <p key={index}>
-            {paragraph.split(/\*\*([^*\n]+)\*\*/).map((part, partIndex) => (
-              partIndex % 2 === 0 ? part : <strong key={partIndex}>{part}</strong>
-            ))}
-          </p>
-        )
       })}
     </div>
   )
