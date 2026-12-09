@@ -2,7 +2,7 @@
   scrollbar-gutter: stable;
 }
 
-@media (prefers-reduced-motion: no-preference) {
+@media (width > 896px) and (prefers-reduced-motion: no-preference) {
   .heroFrame {
     display: grid;
     grid-template-rows: 1fr;
