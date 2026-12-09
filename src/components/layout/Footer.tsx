@@ -34,7 +34,7 @@ const copy = {
   },
 }
 
-export function Footer({ showWave }: { showWave: boolean }) {
+export function Footer() {
   const { language } = useLanguage()
   const text = copy[language]
   const year = new Intl.NumberFormat(language, { useGrouping: false }).format(
@@ -94,19 +94,17 @@ export function Footer({ showWave }: { showWave: boolean }) {
           <small>{text.attribution}</small>
         </div>
       </div>
-      {showWave && (
-        <div className={styles.wave}>
-          <img
-            src={wave}
-            srcSet={`${waveSmall} 960w, ${wave} 1600w`}
-            sizes="100vw"
-            width="1600"
-            height="533"
-            alt=""
-            loading="lazy"
-          />
-        </div>
-      )}
+      <div className={styles.wave}>
+        <img
+          src={wave}
+          srcSet={`${waveSmall} 960w, ${wave} 1600w`}
+          sizes="100vw"
+          width="1600"
+          height="533"
+          alt=""
+          loading="lazy"
+        />
+      </div>
     </footer>
   )
 }
