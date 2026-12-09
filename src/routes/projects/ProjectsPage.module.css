@@ -2,12 +2,10 @@
   gap: clamp(var(--space-4), 3vw, var(--space-8));
 }
 
-.hero {
-  --card-padding: clamp(var(--space-6), 5vw, 4rem);
-
-  display: grid;
-  justify-items: start;
-  gap: var(--space-3);
+@media (width < 48rem) {
+  .hero .art {
+    inline-size: min(80%, 16rem);
+  }
 }
 
 .hero h1 {

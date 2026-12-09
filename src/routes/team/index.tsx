@@ -1,4 +1,6 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
+import botanicalArt from '../../assets/decorations/cta-botanical-asset.webp'
+import makersArt from '../../assets/decorations/meet-the-makers-asset.webp'
 import { Card } from '../../components/ui/Card'
 import { MemberCard } from '../../components/ui/MemberCard'
 import { useLanguage } from '../../context/language'
@@ -52,7 +54,7 @@ function TeamPage() {
   const onlyAvailable = Boolean(available)
   const visibleMembers = filterMembers(members, onlyAvailable)
   const text = copy[language]
-  usePageTitle(text.pageTitle)
+  usePageTitle(text.pageTitle, text.description)
 
   function setAvailability(checked: boolean) {
     void navigate({
@@ -66,10 +68,22 @@ function TeamPage() {
 
   return (
     <div className={`${sharedStyles.page} ${styles.page}`}>
-      <Card color="midnight" className={styles.intro}>
-        <p className={sharedStyles.eyebrow}>{text.eyebrow}</p>
-        <h1>{text.heading}</h1>
-        <p>{text.description}</p>
+      <Card
+        color="midnight"
+        className={`${sharedStyles.illustratedBanner} ${styles.intro}`}
+      >
+        <div className={sharedStyles.bannerCopy}>
+          <p className={sharedStyles.eyebrow}>{text.eyebrow}</p>
+          <h1>{text.heading}</h1>
+          <p>{text.description}</p>
+        </div>
+        <img
+          className={`${sharedStyles.bannerArt} ${styles.makers}`}
+          src={makersArt}
+          width="640"
+          height="213"
+          alt=""
+        />
       </Card>
 
       <div className={styles.memberList}>
@@ -112,17 +126,26 @@ function TeamPage() {
         )}
       </div>
 
-      <Card
-        color="orange"
-        className={`${sharedStyles.buttonGroup} ${styles.philosophy}`}
-      >
+      <Card color="orange" className={styles.philosophy}>
         <div>
           <h2>{text.philosophy}</h2>
           <p>{text.philosophyDescription}</p>
+          <Link
+            className={sharedStyles.button}
+            to="/projects/$slug"
+            params={{ slug: mosaicProjectSlug }}
+          >
+            {text.projectLink}
+          </Link>
         </div>
-        <Link to="/projects/$slug" params={{ slug: mosaicProjectSlug }}>
-          {text.projectLink}
-        </Link>
+        <img
+          className={styles.botanical}
+          src={botanicalArt}
+          width="640"
+          height="256"
+          alt=""
+          loading="lazy"
+        />
       </Card>
     </div>
   )

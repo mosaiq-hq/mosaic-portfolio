@@ -2,14 +2,6 @@
   gap: clamp(var(--space-6), 4vw, 3rem);
 }
 
-.intro {
-  --card-padding: clamp(var(--space-6), 5vw, 4rem);
-
-  display: grid;
-  justify-items: start;
-  gap: var(--space-3);
-}
-
 .intro h1 {
   font-size: clamp(2rem, 6vw, 5rem);
   line-height: 1.18;
@@ -114,14 +106,34 @@
   }
 }
 
+.intro {
+  padding-block-end: 0;
+  overflow: clip;
+}
+
+.intro .makers,
+.botanical {
+  align-self: end;
+  justify-self: center;
+  /* Align the visible base by removing only transparent canvas. */
+  clip-path: inset(0 var(--art-side-inset, 0%) var(--art-bottom));
+  transform: translateY(calc(var(--art-bottom) + 1px));
+}
+
+.intro .makers {
+  --art-side-inset: 7.8%;
+  --art-bottom: calc(19 / 213 * 100%);
+
+  inline-size: min(88%, 26rem);
+}
+
 .philosophy {
   --card-padding: clamp(var(--space-6), 4vw, 3rem);
 
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4) var(--space-8);
+  gap: var(--space-4);
+  padding-block: var(--space-6) 0;
 }
 
 .philosophy h2 {
@@ -130,6 +142,57 @@
 }
 
 .philosophy a {
+  margin-block-start: var(--space-4);
   font-weight: var(--font-weight-semibold);
   text-underline-offset: 0.2em;
+}
+
+.botanical {
+  --art-bottom: calc(43 / 256 * 100%);
+
+  display: block;
+  inline-size: min(88%, 21rem);
+  block-size: auto;
+}
+
+@media (min-width: 48rem) {
+  .intro .makers {
+    /* Fit the 540px visible span into the column using the original 640px canvas. */
+    inline-size: calc(100% * 640 / 540);
+    max-inline-size: none;
+  }
+
+  .intro > div {
+    padding-block-end: var(--card-padding);
+  }
+
+  .philosophy > div {
+    padding-block-end: var(--space-6);
+  }
+
+  .philosophy {
+    grid-template-columns: minmax(0, 1fr) min(39%, 23rem);
+    column-gap: var(--space-6);
+  }
+
+  .botanical {
+    inline-size: 100%;
+  }
+}
+
+@media (min-width: 64rem) {
+  .intro {
+    --card-padding: var(--space-8);
+
+    grid-template-columns: minmax(0, 1fr) min(38%, 25rem);
+    gap: var(--space-4);
+  }
+}
+
+@media (min-width: 75rem) {
+  .intro {
+    grid-template-columns: minmax(0, 1fr) 24rem;
+    column-gap: var(--space-2);
+    padding-inline: var(--space-6) var(--space-3);
+  }
 }

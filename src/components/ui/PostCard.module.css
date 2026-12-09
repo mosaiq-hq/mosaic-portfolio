@@ -1,4 +1,5 @@
 .card {
+  composes: interactive from './Card.module.css';
   display: grid;
   gap: var(--space-3);
 }

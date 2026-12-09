@@ -9,7 +9,6 @@ test('sorts featured posts first and then newest first without changing the inpu
     color: 'midnight',
     title: text,
     summary: text,
-    body: text,
     authorSlug: 'author',
     tags: [],
   } satisfies Omit<Post, 'slug' | 'publishedAt'>

@@ -65,7 +65,12 @@ function ProjectDetailsPage() {
 
   return (
     <div className={`${sharedStyles.page} ${styles.page}`}>
-      <Link to="/projects" search={returnFilters ?? {}} className={styles.back}>
+      <Link
+        to="/projects"
+        search={returnFilters ?? {}}
+        className={styles.back}
+        data-link-motion
+      >
         {text.back}
       </Link>
 
@@ -78,7 +83,9 @@ function ProjectDetailsPage() {
             <div className={`${sharedStyles.buttonGroup} ${styles.actions}`}>
               {project.liveUrl && <a href={project.liveUrl}>{text.live}</a>}
               {project.repositoryUrl && (
-                <a href={project.repositoryUrl}>{text.source}</a>
+                <a data-social-icon="github" href={project.repositoryUrl}>
+                  {text.source}
+                </a>
               )}
             </div>
           )}
@@ -87,6 +94,8 @@ function ProjectDetailsPage() {
           <img
             className={styles.illustration}
             src={project.image.src}
+            width={project.image.width}
+            height={project.image.height}
             alt={project.image.alt[language]}
           />
         )}
@@ -152,6 +161,7 @@ function ProjectDetailsPage() {
                     </h3>
                     <p>{maker.role[language]}</p>
                     <Link
+                      data-link-motion
                       to="/team/$slug"
                       params={{ slug: maker.slug }}
                       aria-label={`${text.resume} · ${maker.name[language]}`}

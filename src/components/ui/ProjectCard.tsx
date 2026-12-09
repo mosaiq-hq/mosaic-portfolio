@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { useLanguage } from '../../context/language'
+import { pictureSources } from '../../lib/pictureSources'
 import { membersOf } from '../../lib/relations'
 import { localeFromLanguage } from '../../lib/localeFromLanguage'
 import type { Project, ProjectFilters } from '../../data/types'
@@ -39,8 +40,13 @@ export function ProjectCard({
         <img
           className={styles.illustration}
           src={image.src}
+          srcSet={pictureSources(image)}
+          sizes="auto, (max-width: 44rem) 90vw, 23rem"
+          width={image.width}
+          height={image.height}
           alt={image.alt[language]}
           loading="lazy"
+          fetchPriority="low"
         />
       )}
       <h3 className={styles.title}>{title}</h3>
@@ -59,6 +65,7 @@ export function ProjectCard({
         params={{ slug }}
         state={returnFilters && { projectFilters: returnFilters }}
         className={styles.projectLink}
+        data-link-motion
         aria-label={`${text.view} · ${title}`}
       >
         {text.view}

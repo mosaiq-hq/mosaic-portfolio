@@ -29,10 +29,50 @@
 
 .button,
 .buttonGroup > a {
+  --link-hover-color: var(--card-text, var(--accent-color));
+
   display: var(--button-display, inline-flex);
   align-items: center;
   min-block-size: 2.75rem;
   padding: var(--space-2) var(--space-4);
   border: 1px solid var(--button-border-color, currentColor);
   border-radius: 999px;
+}
+
+.illustratedBanner {
+  --card-padding: clamp(var(--space-6), 5vw, 4rem);
+
+  display: grid;
+  align-items: center;
+  gap: clamp(var(--space-4), 4vw, var(--space-8));
+}
+
+.bannerCopy {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+}
+
+.bannerArt {
+  display: block;
+  inline-size: min(100%, 12rem);
+  block-size: auto;
+  justify-self: center;
+}
+
+@media (min-width: 48rem) {
+  .illustratedBanner {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+
+  .bannerArt {
+    inline-size: min(100%, 22rem);
+    justify-self: end;
+  }
+}
+
+.decorativeIcon {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  flex: none;
 }

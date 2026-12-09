@@ -71,7 +71,7 @@ function ResumePage() {
 
   return (
     <div className={`${sharedStyles.page} ${styles.page}`}>
-      <Link to="/team" className={styles.back}>
+      <Link to="/team" className={styles.back} data-link-motion>
         {text.back}
       </Link>
 
@@ -83,6 +83,8 @@ function ResumePage() {
           <img
             className={styles.portrait}
             src={portrait.src}
+            width={portrait.width}
+            height={portrait.height}
             alt={portrait.alt[language]}
           />
         )}
@@ -115,21 +117,33 @@ function ResumePage() {
               <ul className={styles.links} role="list">
                 {contact.email && (
                   <li>
-                    <a href={`mailto:${contact.email}`}>
+                    <a
+                      data-link-motion
+                      data-social-icon="email"
+                      href={`mailto:${contact.email}`}
+                    >
                       <bdi>{contact.email}</bdi>
                     </a>
                   </li>
                 )}
                 {contact.githubUrl && (
                   <li>
-                    <a href={contact.githubUrl}>
+                    <a
+                      data-link-motion
+                      data-social-icon="github"
+                      href={contact.githubUrl}
+                    >
                       <bdi lang="en">GitHub</bdi>
                     </a>
                   </li>
                 )}
                 {contact.linkedinUrl && (
                   <li>
-                    <a href={contact.linkedinUrl}>
+                    <a
+                      data-link-motion
+                      data-social-icon="linkedin"
+                      href={contact.linkedinUrl}
+                    >
                       <bdi lang="en">LinkedIn</bdi>
                     </a>
                   </li>

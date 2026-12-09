@@ -1,3 +1,6 @@
+import shardMarketImageSmall from '../assets/projects/sharding-720.webp'
+import mosaicImageSmall from '../assets/projects/mosaic-720.webp'
+import idempotencyImageSmall from '../assets/projects/idempotency-720.webp'
 import civilizationCover from '../assets/projects/civilization.webp'
 import filmCheckImage from '../assets/projects/filmcheck.webp'
 import idempotencyImage from '../assets/projects/idempotency.webp'
@@ -60,6 +63,9 @@ export const projects: readonly Project[] = [
     memberSlugs: ['baran'],
     image: {
       src: idempotencyImage,
+      width: 1000,
+      height: 750,
+      small: { src: idempotencyImageSmall, width: 720 },
       alt: {
         en: 'Illustration for the Idempotency (Tazeh Khaneh) online store',
         fa: 'تصویرسازی فروشگاه آنلاین ایدمپوتنسی (تازه‌خانه)',
@@ -120,6 +126,9 @@ export const projects: readonly Project[] = [
     memberSlugs: ['alireza'],
     image: {
       src: shardMarketImage,
+      width: 1000,
+      height: 715,
+      small: { src: shardMarketImageSmall, width: 720 },
       alt: {
         en: 'Illustration for the Shard Market online store',
         fa: 'تصویرسازی فروشگاه آنلاین شارد مارکت',
@@ -181,6 +190,9 @@ export const projects: readonly Project[] = [
     memberSlugs: ['baran', 'alireza'],
     image: {
       src: mosaicImage,
+      width: 1000,
+      height: 667,
+      small: { src: mosaicImageSmall, width: 720 },
       alt: {
         en: 'MOSAIC team portfolio illustration',
         fa: 'تصویرسازی پورتفولیوی تیم موزاییک',
@@ -237,6 +249,8 @@ export const projects: readonly Project[] = [
     memberSlugs: ['alireza'],
     image: {
       src: filmCheckImage,
+      width: 1200,
+      height: 800,
       alt: {
         en: 'Illustration of a cinema clapperboard, film posters, and a release calendar.',
         fa: 'تصویرسازی کلاکت سینما، پوسترهای فیلم و تقویم انتشار.',
@@ -320,6 +334,8 @@ export const projects: readonly Project[] = [
     memberSlugs: ['baran'],
     image: {
       src: civilizationCover,
+      width: 1280,
+      height: 853,
       alt: {
         en: 'Illustration of a hex-tile landscape with a winding river, a castle, and a soldier in a helmet.',
         fa: 'تصویرسازی چشم‌اندازی با خانه‌های شش‌ضلعی، رودخانه‌ای پرپیچ‌وخم، قلعه و سربازی با کلاه‌خود.',
