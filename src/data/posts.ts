@@ -79,7 +79,6 @@ export const posts: readonly Post[] = [
         height: 1062,
       },
     },
-    // TODO(author): replace
     cover: {
       src: mosaicColorPalette,
       width: 960,
@@ -112,7 +111,6 @@ export const posts: readonly Post[] = [
         height: 494,
       },
     },
-    // TODO(author): replace
     cover: {
       src: designToCode,
       width: 960,
