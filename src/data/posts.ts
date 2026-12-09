@@ -36,7 +36,7 @@ export const posts: readonly Post[] = [
     color: 'pink',
     title: {
       en: 'How was a team of two more productive than teams of four?',
-      fa: 'چطور یک تیم دونفره از تیم‌های چهارنفره بهره‌ورتر بود؟',
+      fa: 'چطور یک تیم دونفره از تیم‌های چهارنفره بازدهی بیشتری داشت؟',
     },
     summary: {
       en: 'From the first commit to Mosaic’s visual identity in under 15 hours. A reflection on Brooks’ Law, coordination costs, and team productivity in the age of AI.',

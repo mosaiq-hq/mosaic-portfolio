@@ -72,10 +72,10 @@ The final result took shape through that back-and-forth between design and devel
 
 ## Two lit windows
 
-A video we happened to come across on social media eventually became part of Mosaic’s identity.
+What began with a video we happened to see on social media eventually became part of Mosaic’s identity.
 
-Now, whenever we open the site and the camera approaches those two windows, we think of the nights when each of us sat at our own desk, working on a project together.
+While building Mosaic, we spent hours at our own desks in different places, shaping an idea together. Those two lit windows looked a little like our own lives at the time.
 
-Those two windows may be the closest picture of what it felt like to build Mosaic.
+Maybe years from now, when we open Mosaic again and see the animation, we’ll remember the spirit we gave Mosaic as we built it and the part of ourselves we left there. The details of its design and implementation may have faded by then.
 
 ![Baran at a laptop and Alireza reading a newspaper in two pixel-art rooms](intro-characters "Baran and Alireza in the pixel art for Mosaic’s entrance animation.")

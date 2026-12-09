@@ -58,13 +58,13 @@ A special thank-you to **Saeed Akasteh** and the **Snapp Market team** for teach
 
 We’re grateful to our mentors, **Farbood Deylami**, **Ali Meshkinfam**, **Amin Azarpey**, **Amirabbas Sadri**, **Mehran Sadeghi**, **Mohammadjavad Shiri**, and **Esrafil Elahi**. Thank you for making time for us, giving us feedback that helped us find our way, and sharing your experience so generously.
 
-Thank you to our classmates, who were one of the most valuable parts of these two months. We got to learn from your perspectives and ways of thinking, and to be part of each other’s growth.
+Thank you to **our classmates**, who were one of the most valuable parts of these two months. We got to learn from your perspectives and ways of thinking, and to be part of each other’s growth.
 
 Finally, I want to thank my teammate, **Baran**.
 
-One of the luckiest things about this bootcamp was getting to know Baran and building Mosaic alongside her. Much of what I love about it today comes from the perspective, taste, and presence she brought to it.
+Working with Baran was one of the most rewarding experiences I had during the bootcamp. Much of what I love about Mosaic today comes from her perspective, taste, and creativity.
 
-On my own, I might have built something else. I doubt the experience of building it would mean as much to me today.
+I learned a lot from working with her, and I’m glad we built something together that I’m proud to write about today.
 
 ## Before the results
 
