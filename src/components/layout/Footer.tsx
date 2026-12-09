@@ -68,7 +68,7 @@ export function Footer() {
           <div>
             <h2>{text.connect}</h2>
             <MemberContacts />
-            {repositoryUrl && <a data-link-motion className={styles.repository} href={repositoryUrl}>{text.repository}</a>}
+            {repositoryUrl && <a data-link-motion data-social-icon="github" className={styles.repository} href={repositoryUrl}>{text.repository}</a>}
           </div>
         </div>
 

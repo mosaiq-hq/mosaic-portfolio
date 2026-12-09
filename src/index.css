@@ -72,6 +72,33 @@ a {
     --page-link-hover-color: var(--color-deep-blush);
   }
 
+  a[data-social-icon] {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+  }
+
+  a[data-social-icon]::before {
+    content: '';
+    flex: none;
+    inline-size: 1.0625rem;
+    block-size: 1.0625rem;
+    background-color: currentColor;
+    mask: var(--social-icon) center / contain no-repeat;
+  }
+
+  [data-social-icon='email'] {
+    --social-icon: url('./assets/icons/email.svg');
+  }
+
+  [data-social-icon='github'] {
+    --social-icon: url('./assets/icons/github.svg');
+  }
+
+  [data-social-icon='linkedin'] {
+    --social-icon: url('./assets/icons/linkedin.svg');
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     :where(a:any-link) {
       transition: color 220ms ease;

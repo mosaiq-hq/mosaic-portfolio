@@ -45,8 +45,8 @@ export function MemberCard({
         {!compact && <MemberAvailability available={member.available} />}
         {(contact?.githubUrl || contact?.linkedinUrl) && (
           <div className={styles.socialLinks}>
-            {contact.githubUrl && <a data-link-motion href={contact.githubUrl}><bdi lang="en">GitHub</bdi></a>}
-            {contact.linkedinUrl && <a data-link-motion href={contact.linkedinUrl}><bdi lang="en">LinkedIn</bdi></a>}
+            {contact.githubUrl && <a data-link-motion data-social-icon="github" href={contact.githubUrl}><bdi lang="en">GitHub</bdi></a>}
+            {contact.linkedinUrl && <a data-link-motion data-social-icon="linkedin" href={contact.linkedinUrl}><bdi lang="en">LinkedIn</bdi></a>}
           </div>
         )}
       </div>

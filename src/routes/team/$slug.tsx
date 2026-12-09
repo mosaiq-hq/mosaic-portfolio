@@ -101,9 +101,9 @@ function ResumePage() {
             <div className={styles.heroLinks}>
               <p>{text.contact}</p>
               <ul className={styles.links} role="list">
-                {contact.email && <li><a data-link-motion href={`mailto:${contact.email}`}><bdi>{contact.email}</bdi></a></li>}
-                {contact.githubUrl && <li><a data-link-motion href={contact.githubUrl}><bdi lang="en">GitHub</bdi></a></li>}
-                {contact.linkedinUrl && <li><a data-link-motion href={contact.linkedinUrl}><bdi lang="en">LinkedIn</bdi></a></li>}
+                {contact.email && <li><a data-link-motion data-social-icon="email" href={`mailto:${contact.email}`}><bdi>{contact.email}</bdi></a></li>}
+                {contact.githubUrl && <li><a data-link-motion data-social-icon="github" href={contact.githubUrl}><bdi lang="en">GitHub</bdi></a></li>}
+                {contact.linkedinUrl && <li><a data-link-motion data-social-icon="linkedin" href={contact.linkedinUrl}><bdi lang="en">LinkedIn</bdi></a></li>}
               </ul>
             </div>
           )}

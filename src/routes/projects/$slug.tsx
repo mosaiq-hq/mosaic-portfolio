@@ -68,7 +68,7 @@ function ProjectDetailsPage() {
           {(project.liveUrl || project.repositoryUrl) && (
             <div className={`${sharedStyles.buttonGroup} ${styles.actions}`}>
               {project.liveUrl && <a href={project.liveUrl}>{text.live}</a>}
-              {project.repositoryUrl && <a href={project.repositoryUrl}>{text.source}</a>}
+              {project.repositoryUrl && <a data-social-icon="github" href={project.repositoryUrl}>{text.source}</a>}
             </div>
           )}
         </div>
