@@ -181,8 +181,8 @@ export const posts: readonly Post[] = [
     slug: 'bootcamp-winner',
     color: 'darkGreen',
     title: {
-      en: 'We took first place at the Hamrah Aval and Snapp Market frontend bootcamp!',
-      fa: 'ما در بوت‌کمپ فرانت اند همراه اول و اسنپ مارکت اول شدیم!',
+      en: 'We won at the Hamrah Aval and Snapp Market frontend bootcamp!',
+      fa: 'ما در بوت‌کمپ فرانت اند همراه اول و اسنپ مارکت برنده شدیم!',
     },
     summary: {
       en: 'This article isn’t what you think it is.',

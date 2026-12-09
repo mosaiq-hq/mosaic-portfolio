@@ -208,20 +208,23 @@ function ResumePage() {
         )}
       </section>
 
-      <Card color="berry" className={`${styles.card} ${styles.full}`}>
-        <section>
-          <h2>{text.articles}</h2>
-          {posts.length ? (
-            <div className={styles.related}>
-              {posts.map((post) => (
-                <PostCard key={post.slug} post={post} showAuthor={false} />
-              ))}
-            </div>
-          ) : (
-            <p>{text.noArticles}</p>
-          )}
-        </section>
-      </Card>
+      <section className={`${styles.full} ${styles.articles}`}>
+        <h2>{text.articles}</h2>
+        {posts.length ? (
+          <div className={styles.related}>
+            {posts.map((post) => (
+              <PostCard
+                key={post.slug}
+                post={post}
+                color={post.color}
+                compact
+              />
+            ))}
+          </div>
+        ) : (
+          <p>{text.noArticles}</p>
+        )}
+      </section>
 
       {(!!member.languages?.length || ielts) && (
         <Card color="marigold" className={styles.card}>

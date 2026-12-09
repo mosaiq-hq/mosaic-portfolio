@@ -10,19 +10,13 @@ import { TagList } from './TagList'
 interface PostCardProps {
   post: Post
   color?: CardColor
-  showAuthor?: boolean
   compact?: boolean
 }
 
-export function PostCard({
-  post,
-  color,
-  showAuthor = true,
-  compact = false,
-}: PostCardProps) {
+export function PostCard({ post, color, compact = false }: PostCardProps) {
   const { language } = useLanguage()
   const { slug, cover } = post
-  const author = showAuthor && getMember(post.authorSlug)
+  const author = getMember(post.authorSlug)
 
   return (
     <Card

@@ -1,5 +1,3 @@
-![Baran at a laptop and Alireza reading a newspaper in two pixel-art rooms](intro-characters "Baran and Alireza in the pixel art for Mosaic’s entrance animation.")
-
 Mosaic could have been a complete project without an entrance animation. The bootcamp brief didn’t call for one.
 
 We saw the final project as a chance to show what we’d learned and bring our own creativity and taste to the site.
@@ -34,10 +32,6 @@ In our version, two windows would stay lit. Each would show one of us in a room 
 
 That few-second video became the starting point for designing the experience of arriving at Mosaic.
 
-![A pixel-art courtyard and building with two lit windows](courtyard-mockup "The early wide mockup, with two lit windows at the center of the building.")
-
-![A close-up of two windows with Baran at a laptop and Alireza reading a newspaper](window-mockup "A close-up of the early mockup, with each character in their own room.")
-
 ## Why two windows?
 
 We wanted each addition to the project to serve a purpose.
@@ -62,6 +56,10 @@ The first attempts were rough. But getting the idea on screen quickly meant we c
 
 Some ideas lose their appeal when you finally see them. With this animation, even the rough version showed us what the first few seconds of the site could communicate.
 
+![A pixel-art courtyard and building with two lit windows](courtyard-mockup "The early wide mockup, with two lit windows at the center of the building.")
+
+![A close-up of two windows with Baran at a laptop and Alireza reading a newspaper](window-mockup "A close-up of the early mockup, with each character in their own room.")
+
 ![An illustrated street with coral and teal windows at the center](intro-poster "The daytime scene in the final design for Mosaic’s entrance animation.")
 
 ![The street at night with a coral building and two colored windows at the center](night-artwork "The nighttime scene in the final design for Mosaic’s entrance animation.")
@@ -81,3 +79,5 @@ For me, the most interesting part was watching the idea go from its first spark 
 Now, whenever I open the site and the camera moves toward those two windows, I think of the nights we spent at our separate desks, both working on the same project.
 
 Maybe those two windows come closest to capturing what it felt like to build Mosaic together.
+
+![Baran at a laptop and Alireza reading a newspaper in two pixel-art rooms](intro-characters "Baran and Alireza in the pixel art for Mosaic’s entrance animation.")

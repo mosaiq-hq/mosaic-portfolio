@@ -2,7 +2,7 @@ If you’ve only read the headline, you probably think the bootcamp results are 
 
 We chose that headline on purpose. Now that you’ve clicked, we should tell you that the presentations and judging haven’t even happened yet.
 
-“We took first place” is our way of describing what these two months meant to us: what we learned, the remarkable people we met, and above all, what we built together.
+“We won” is our way of describing what these two months meant to us: what we learned, the remarkable people we met, and above all, what we built together.
 
 **Mosaic.**
 
