@@ -1,24 +1,16 @@
-Mosaic could have been a complete project without an entrance animation. The bootcamp brief didn’t call for one.
+Mosaic could have been a complete project without an entrance animation. The bootcamp brief didn’t ask for one.
 
-We saw the final project as a chance to show what we’d learned and bring our own creativity and taste to the site.
+For us, the final project was a chance to show what we’d learned and express our creativity and taste.
 
 **How could we tell Mosaic’s story from the moment someone arrived?**
 
-That question sparked the idea for the entrance animation.
+That question gave us the idea for the entrance animation.
 
 ## The spark of an idea
 
-On the evening of November 29, I messaged Baran with an idea for the site’s entrance animation.
+On the evening of November 29, we talked about an idea for the site’s entrance animation, inspired by a short video on social media.
 
-I’d watched a video the night before, and its imagery had stayed with me. It got me thinking about how we could make arriving at the site part of Mosaic’s story.
-
-I pictured a building with rows of windows that would gradually go dark until only two stayed lit. The camera would zoom in on those two windows to reveal our pixel-art characters. The image would then fade piece by piece, revealing our real portraits.
-
-The idea fit both the name and the concept of our project. Two distinct characters came together to form a shared picture.
-
-## From a video to an idea
-
-It all began with a short video I’d seen on social media. It showed a building at night. Its windows went dark one by one until only one remained lit. The camera moved closer, revealing a woman framed by the window.
+It showed a building at night. The lights in its windows went out one by one until only a single window remained lit. The camera then moved closer, revealing a woman framed in the window.
 
 ![A building at night with scattered lit windows](inspiration-building "The first frame from the video that inspired us shows the lit windows at night.")
 
@@ -26,58 +18,64 @@ It all began with a short video I’d seen on social media. It showed a building
 
 ![A woman’s silhouette framed by the lit window](inspiration-close-up "In the third frame, the camera moves closer and reveals the woman in the window.")
 
-The simplicity and beauty of that visual story caught my attention. I began to think about how an idea like this could fit Mosaic’s identity.
+We were drawn to the simplicity and beauty of the story the video told. How could we connect it to Mosaic’s identity?
 
-In our version, two windows would stay lit. Each would show one of us in a room with its own colors, details, and personality.
+In our version, two windows would stay lit. Each of us would be behind a window, in a room with its own colors, details, and personality.
 
-That few-second video became the starting point for designing the experience of arriving at Mosaic.
+The camera would move closer to the two windows to reveal our pixel-art characters. Then the image would fade piece by piece into our real portraits.
 
 ## Why two windows?
 
-We wanted each addition to the project to serve a purpose.
+We wanted everything we added to the project to serve a purpose beyond decoration.
 
-This animation worked because it grew out of the project’s identity.
+A mosaic comes together when different pieces form a shared image, much like our experience building this project.
 
-A mosaic brings different pieces together to form a single picture. That’s how building this project felt to us.
+Two windows showed two different spaces and two characters, each bringing their own skills and perspective to a project we built together.
 
-Two windows show two distinct spaces and two people, each bringing their own skills and perspective to the same project.
+## Looks were only part of it
 
-Those two windows gave us a way to tell the story of how Mosaic came together.
+Even a good idea can lose its appeal if it’s too costly or resource-intensive to implement.
 
-## Keeping the intro lightweight
+We wanted the animation to look good and make sense technically.
 
-We cared as much about how the animation ran as how it looked. We made a smaller version of the video for mobile and added a skip button. Visitors with reduced motion enabled go straight to the homepage. The implementation uses the project’s existing dependencies.
+From the start, we aimed for a simple, lightweight implementation with no extra dependencies.
 
-Finding a way to make the idea work within those constraints was part of the creative work.
+We prepared a smaller video for mobile and added a button to skip the intro. If someone has reduced motion enabled in their device settings, the site opens directly to the homepage. We didn’t add any packages to build it.
 
-## From idea to prototype
+This mattered to us as much as the original idea. Creativity goes beyond finding a beautiful image. It also shows in how **cleanly, efficiently, and thoughtfully** you bring it to life.
 
-The first attempts were rough. But getting the idea on screen quickly meant we could watch it move and decide what to change.
+## From prototype to final design
 
-Some ideas lose their appeal when you finally see them. With this animation, even the rough version showed us what the first few seconds of the site could communicate.
+The first versions were rough, but we turned the idea into something we could see quickly. We built a prototype, watched it in motion, and decided how to develop it.
+
+Some ideas lose their appeal once you try them out. With others, that’s when you see their potential.
+
+Mosaic’s entrance animation fell into the second group.
 
 ![A pixel-art courtyard and building with two lit windows](courtyard-mockup "The early wide mockup, with two lit windows at the center of the building.")
 
 ![A close-up of two windows with Baran at a laptop and Alireza reading a newspaper](window-mockup "A close-up of the early mockup, with each character in their own room.")
 
+## How the design evolved
+
+The animation you see when you enter Mosaic today has evolved from what we first imagined.
+
+As we built the project, we kept coming back to the animation’s details, from aligning its colors and illustrations with Mosaic’s visual identity to adjusting how it looked on mobile.
+
+Some details changed, some improved, and some gave way to new ideas.
+
+The final result took shape through that back-and-forth between design and development.
+
 ![An illustrated street with coral and teal windows at the center](intro-poster "The daytime scene in the final design for Mosaic’s entrance animation.")
 
 ![The street at night with a coral building and two colored windows at the center](night-artwork "The nighttime scene in the final design for Mosaic’s entrance animation.")
 
-## From one person’s idea to a shared experience
-
-The animation you see on Mosaic today evolved from what I first imagined.
-
-Baran’s eye for design helped shape the idea. We worked together to make the animation feel at home in Mosaic’s visual identity, refine the details, and get it right on mobile. The final version took shape through that collaboration.
-
-That might be one of the best parts of working together. An idea starts with one person and becomes something more fully realized through another person’s perspective and skills.
-
 ## Two lit windows
 
-For me, the most interesting part was watching the idea go from its first spark to something we could build. A video I happened to see on social media eventually became part of the experience of arriving at Mosaic.
+A video we happened to come across on social media eventually became part of Mosaic’s identity.
 
-Now, whenever I open the site and the camera moves toward those two windows, I think of the nights we spent at our separate desks, both working on the same project.
+Now, whenever we open the site and the camera approaches those two windows, we think of the nights when each of us sat at our own desk, working on a project together.
 
-Maybe those two windows come closest to capturing what it felt like to build Mosaic together.
+Those two windows may be the closest picture of what it felt like to build Mosaic.
 
 ![Baran at a laptop and Alireza reading a newspaper in two pixel-art rooms](intro-characters "Baran and Alireza in the pixel art for Mosaic’s entrance animation.")

@@ -126,8 +126,8 @@ export const posts: readonly Post[] = [
       fa: 'چطور ایدهٔ انیمیشن ورودی موزاییک به ذهنمان رسید؟',
     },
     summary: {
-      en: 'How a video inspired two lit windows, a transition from pixel art to real portraits, and an entrance that shows Mosaic’s personality from the first moment.',
-      fa: 'چطور الهام از یک ویدئو به دو پنجرهٔ روشن، گذار از تصویر پیکسلی به عکس واقعی و ورودی‌ای رسید که از همان لحظهٔ اول شخصیت موزاییک را نشان می‌دهد.',
+      en: 'How a video inspired an entrance animation that captures Mosaic’s personality.',
+      fa: 'چطور الهام از یک ویدئو توانست شخصیت موزاییک را نشان دهد.',
     },
     body: { fa: mosaicIntroFa, en: mosaicIntroEn },
     bodyImages: {
