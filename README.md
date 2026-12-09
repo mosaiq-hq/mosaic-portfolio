@@ -1,6 +1,6 @@
 # MOSAIC Portfolio
 
-MOSAIC is the shared portfolio of Alireza Arabshahi and Baran Sheikhestani. Built as the capstone for a frontend bootcamp, it brings together their résumés, projects, and articles in English and Persian. The site supports left-to-right and right-to-left layouts, and remembers the selected language and light or dark theme.
+MOSAIC is a bilingual (`en` / `fa`, LTR / RTL) shared portfolio built by Alireza Arabshahi and Baran Sheikhestani as the capstone for a frontend bootcamp. It brings together résumés, projects, and articles while persisting language and light/dark theme preferences.
 
 **Live site** · [mosaiq.ir](https://mosaiq.ir)
 
@@ -10,40 +10,43 @@ MOSAIC is the shared portfolio of Alireza Arabshahi and Baran Sheikhestani. Buil
 
 | Route | What you can do |
 | --- | --- |
-| `/` | Watch or skip the theme-specific video intro on a direct home page visit. Meet the team, browse featured projects and articles, and find contact links. |
-| `/team` and `/team/:slug` | Check member availability and open a shareable résumé with related projects and articles. Download the member’s PDF or print the web résumé. |
-| `/projects` and `/projects/:slug` | Search Persian and English titles or tags and filter by member or tag. Share the filtered URL or open a project to see contributions, outcomes, and links. |
-| `/blog` and `/blog/:slug` | Browse published articles with covers, author links, publication dates, reading times, and related posts. |
-| Unknown route or slug | Find links back to the main sections from the 404 page. |
+| `/` | Watch or skip the theme-aware video intro on a direct home page visit, browse featured projects and articles, and view team and contact links. |
+| `/team` and `/team/:slug` | Filter available team members (`?available=true`), view shareable résumés with related projects and articles, download PDFs, or print résumés. |
+| `/projects` and `/projects/:slug` | Search English and Persian titles or tags, filter by member or tag with shareable URLs, and inspect project details, contributions, and outcomes. |
+| `/blog` and `/blog/:slug` | Read published bilingual articles with covers, author links, publication dates, reading times, and related posts. |
+| Unknown route or slug | Navigate back to main sections from the 404 page. |
 
-Press `Ctrl+K` or `⌘K` to open the bilingual command palette for search, navigation, and quick theme or language changes.
-
-Availability appears on team cards and résumés. Share [the available-members view](https://mosaiq.ir/team?available=true) or read the [change request](docs/change-request.md).
+- **Command palette:** Press `Ctrl+K` or `⌘K` to search, navigate, or switch theme and language.
+- **Availability & change request:** Availability badges appear on team cards and résumés. See [available members](https://mosaiq.ir/team?available=true) and the [change request](docs/change-request.md).
+- **Accessibility & motion:** Built with keyboard navigation, accessible contrast/focus support, and `prefers-reduced-motion` fallbacks.
 
 ## Run locally
 
-Use Node.js 22.x (22.13 or later) to match CI. Open the URL printed by Vite.
+Requires Node.js 22.x (`22.13+`) to match CI.
 
 ```bash
 npm ci
 npm run dev
+
 ```
+
+Open the local URL printed by Vite.
 
 ## Project structure
 
-The site uses React, strict TypeScript, Vite, TanStack Router, and CSS Modules.
+Built with React, strict TypeScript, Vite, TanStack Router, and CSS Modules.
 
-- `src/data/` stores bilingual content and shared types. To add a project, create a record in `src/data/projects.ts` and list the contributors’ slugs in `memberSlugs`.
-- `src/lib/` contains framework-independent logic, including filters, formatting, article loading and parsing, and content relationships.
-- `src/components/` holds reusable UI, `src/hooks/` holds UI hooks, and `src/context/` manages language and theme preferences. Shared styles live in `src/styles/`.
-- `src/routes/` defines the pages. The TanStack Router Vite plugin regenerates `src/routeTree.gen.ts` when routes change. Include the generated file with route changes.
-- `src/assets/` holds assets imported by the app. Downloadable résumé PDFs live in `public/resumes/`.
+* `src/data/` holds static bilingual data, TypeScript types, and Markdown article files (`src/data/articles/*.md`). To add a project, add an entry to `src/data/projects.ts` and list contributor slugs in `memberSlugs`.
+* `src/lib/` holds pure, framework-independent logic for filtering, formatting, article loading/parsing, and content relations.
+* `src/components/`, `src/hooks/`, and `src/context/` hold UI components, UI hooks, and persisted language/theme state; shared styles and tokens live in `src/styles/`.
+* `src/routes/` defines route modules. The TanStack Router Vite plugin updates `src/routeTree.gen.ts` when routes change—commit the updated generated file with route changes.
+* `src/assets/` holds app-imported media, and `public/resumes/` stores downloadable résumé PDFs.
 
 ### Add an article
 
-1. Create `<slug>.en.md` and `<slug>.fa.md` in `src/data/articles/`. Separate paragraphs with blank lines. Article text supports level-two headings (`##`), block quotes (`>`), and bold text (`**text**`).
-2. Add a record with the same slug in `src/data/posts.ts`. Set the cover with `cover` and register inline illustrations in `bodyImages`. To embed an illustration, put `![Alt text](image-key "Optional caption")` on its own block using a key from `bodyImages`. The detail route loads both translations on demand.
-3. Keep the status as `draft` while either translation is incomplete. Set `status: 'published'` to list the article and use `featuredOnHome` to make it eligible for the home page journal.
+1. Create `<slug>.en.md` and `<slug>.fa.md` in `src/data/articles/`. Separate paragraphs with blank lines; supported syntax includes `##` headings, `>` block quotes, `**bold**` text, and standalone inline illustrations (`![Alt text](image-key "Optional caption")`).
+2. Add a matching entry in `src/data/posts.ts` with `cover` and `bodyImages` keys. Translations are loaded on demand when opening `/blog/:slug`.
+3. Keep `status: 'draft'` while translations are unfinished; set `status: 'published'` to list the post and `featuredOnHome` when eligible for the home page.
 
 ## Checks and deployment
 
@@ -52,36 +55,36 @@ npm run format:check
 npm run lint
 npm test
 npm run build
+
 ```
 
-Use `npm run format` to apply Prettier. The README and AI usage log are excluded from automatic formatting.
+Run `npm run format` to format with Prettier (`README.md` and `AI-USAGE.md` are excluded from automatic formatting).
 
-GitHub Actions installs dependencies from the lockfile, runs these checks, and builds the Docker image. After the checks pass, same-repository PRs targeting `main` receive a Vercel preview, and pushes to `main` deploy to production. Deployment links appear in the [workflow run summaries](https://github.com/mosaiq-hq/mosaic-portfolio/actions). The Docker image serves Vite’s static output through Nginx.
+GitHub Actions installs from `package-lock.json`, runs these checks, and builds the Docker image (which serves Vite’s build output via Nginx). Passing same-repo PRs to `main` get Vercel preview deployments, and pushes to `main` deploy to production via the [workflow run summaries](https://github.com/mosaiq-hq/mosaic-portfolio/actions).
 
-Tests cover content contracts, filters, route loaders, preferences, and rendered page states. Keep unit tests beside their source files, route and page tests at the root of `src/`, and shared fixtures in `src/test/`. Add or update a test with behavior changes. For browser review, open and reload a direct résumé link, try PDF download and print preview, share a filtered Projects URL and check back navigation, and follow a blog author link to their résumé. Check the 404 page, mobile navigation, keyboard controls, and language and theme persistence after reload.
+### Testing and QA
+
+* **Automated tests:** Unit tests live beside source files, shared fixtures in `src/test/`, and route/page tests at the root of `src/`, covering data contracts, filters, loaders, preferences, and rendered states. Add or update tests when changing behavior.
+* **Browser QA checklist:** Direct-load and reload `/team/:slug`, test PDF download and print layout, share a filtered `/projects` URL and test browser back/forward navigation, follow author links from blog posts to résumés, verify the 404 page and mobile menu, and confirm language/theme persistence across reloads.
 
 ## Team contributions
 
 | Contributor | Work | Pull requests |
 | --- | --- | --- |
-| Alireza Arabshahi | React and TypeScript scaffold, Docker, and automated deployment | [#5](https://github.com/mosaiq-hq/mosaic-portfolio/pull/5), [#10](https://github.com/mosaiq-hq/mosaic-portfolio/pull/10) |
-| Baran Sheikhestani | UI foundations, visual identity, themes, localization, and page layouts | [#11](https://github.com/mosaiq-hq/mosaic-portfolio/pull/11), [#12](https://github.com/mosaiq-hq/mosaic-portfolio/pull/12) |
-| Alireza Arabshahi | Bilingual data models, route loaders, URL-backed project filters, and repository structure | [#13](https://github.com/mosaiq-hq/mosaic-portfolio/pull/13), [#15](https://github.com/mosaiq-hq/mosaic-portfolio/pull/15), [#24](https://github.com/mosaiq-hq/mosaic-portfolio/pull/24) |
-| Alireza Arabshahi | Original pixel-art intro and full-width home page panorama | [#25](https://github.com/mosaiq-hq/mosaic-portfolio/pull/25), [#29](https://github.com/mosaiq-hq/mosaic-portfolio/pull/29) |
-| Baran Sheikhestani and Alireza Arabshahi | Apartment intro and home page transition. Baran worked on the initial version and portrait alignment. Alireza implemented the final animation and compressed its artwork. | [#31](https://github.com/mosaiq-hq/mosaic-portfolio/pull/31) |
-| Alireza Arabshahi | Bilingual blog, Markdown article sources, FilmCheck, delivery tests, branding, and mobile intro adjustments | [#30](https://github.com/mosaiq-hq/mosaic-portfolio/pull/30), [#34](https://github.com/mosaiq-hq/mosaic-portfolio/pull/34), [#39](https://github.com/mosaiq-hq/mosaic-portfolio/pull/39) |
-| Baran Sheikhestani | Command palette, team availability filter and tests, and QA fixes | [#35](https://github.com/mosaiq-hq/mosaic-portfolio/pull/35), [#40](https://github.com/mosaiq-hq/mosaic-portfolio/pull/40), [#41](https://github.com/mosaiq-hq/mosaic-portfolio/pull/41) |
-| Alireza Arabshahi | Availability badges on team cards and résumés, plus the filter UI | [#42](https://github.com/mosaiq-hq/mosaic-portfolio/pull/42) |
+| Alireza Arabshahi | React/TypeScript scaffold, Docker, CI/CD, data/filter architecture, intro/hero refinements, and articles | [#5](https://github.com/mosaiq-hq/mosaic-portfolio/pull/5), [#10](https://github.com/mosaiq-hq/mosaic-portfolio/pull/10), [#13](https://github.com/mosaiq-hq/mosaic-portfolio/pull/13), [#15](https://github.com/mosaiq-hq/mosaic-portfolio/pull/15), [#24](https://github.com/mosaiq-hq/mosaic-portfolio/pull/24), [#25](https://github.com/mosaiq-hq/mosaic-portfolio/pull/25), [#29](https://github.com/mosaiq-hq/mosaic-portfolio/pull/29), [#30](https://github.com/mosaiq-hq/mosaic-portfolio/pull/30), [#34](https://github.com/mosaiq-hq/mosaic-portfolio/pull/34), [#39](https://github.com/mosaiq-hq/mosaic-portfolio/pull/39) |
+| Baran Sheikhestani | Design tokens, themes, RTL/LTR layout, command palette, availability filter, print/PDF résumés, and visual polish | [#11](https://github.com/mosaiq-hq/mosaic-portfolio/pull/11), [#12](https://github.com/mosaiq-hq/mosaic-portfolio/pull/12), [#23](https://github.com/mosaiq-hq/mosaic-portfolio/pull/23), [#35](https://github.com/mosaiq-hq/mosaic-portfolio/pull/35), [#40](https://github.com/mosaiq-hq/mosaic-portfolio/pull/40), [#41](https://github.com/mosaiq-hq/mosaic-portfolio/pull/41) |
+| Alireza Arabshahi & Baran Sheikhestani | Apartment intro concept, artwork alignment, and transition implementation | [#31](https://github.com/mosaiq-hq/mosaic-portfolio/pull/31) |
 
-Alireza wrote the articles about the bootcamp, working as a two-person team, and the intro animation. Baran wrote the color palette and design-to-code articles. Each byline links to the author’s résumé. Baran also contributed project filter validation and README updates in [PR #23](https://github.com/mosaiq-hq/mosaic-portfolio/pull/23), which was closed without merging.
+* **Articles:** Alireza authored the bootcamp, two-person team, and intro animation articles; Baran authored the color palette and design-to-code articles. Bylines link to each author’s résumé.
+* **Closed PR note:** [PR #23](https://github.com/mosaiq-hq/mosaic-portfolio/pull/23) was closed after its filter validation and README updates were merged via [PR #24](https://github.com/mosaiq-hq/mosaic-portfolio/pull/24).
 
 ### Recent pull requests
 
-| PR | Contributor | Status | Changes |
+| PR | Contributor | Status | Summary |
 | --- | --- | --- | --- |
-| [#44](https://github.com/mosaiq-hq/mosaic-portfolio/pull/44) | Alireza Arabshahi | Merged | Theme-specific intro videos and posters, featured home page articles, improved Persian search, and formatting checks in CI. |
-| [#45](https://github.com/mosaiq-hq/mosaic-portfolio/pull/45) | Baran Sheikhestani | Merged | Bilingual résumé print controls and print-specific layouts, alongside PDF downloads. |
-| [#49](https://github.com/mosaiq-hq/mosaic-portfolio/pull/49) | Baran Sheikhestani | Merged | Responsive illustrations and layouts, motion and hover details, optimized initial asset loading, layout stability, and localized metadata. |
-| [#50](https://github.com/mosaiq-hq/mosaic-portfolio/pull/50) | Alireza Arabshahi | Open | Expanded bilingual articles and illustrations, updated About artwork, responsive navigation and footer refinements, and a localized project search placeholder. |
+| [#44](https://github.com/mosaiq-hq/mosaic-portfolio/pull/44) | Alireza Arabshahi | Merged | Theme-specific intro videos and posters, featured home articles, Persian search normalization, and CI format checks. |
+| [#45](https://github.com/mosaiq-hq/mosaic-portfolio/pull/45) | Baran Sheikhestani | Merged | Printable résumé styles and controls alongside PDF downloads. |
+| [#49](https://github.com/mosaiq-hq/mosaic-portfolio/pull/49) | Baran Sheikhestani | Merged | Responsive artwork and layouts, motion polish, asset loading/layout stability, and localized metadata. |
+| [#50](https://github.com/mosaiq-hq/mosaic-portfolio/pull/50) | Alireza Arabshahi | Merged | Bilingual article and illustration updates, About artwork, responsive nav/footer, project search hint, intro curtain simplification, and docs updates. |
 
-See [AI-USAGE.md](AI-USAGE.md) for AI-assisted changes and how the team checked them.
+See [AI-USAGE.md](AI-USAGE.md) for AI-assisted changes and verification notes.
