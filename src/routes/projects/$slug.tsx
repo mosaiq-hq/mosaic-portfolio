@@ -76,6 +76,8 @@ function ProjectDetailsPage() {
           <img
             className={styles.illustration}
             src={project.image.src}
+            width={project.image.width}
+            height={project.image.height}
             alt={project.image.alt[language]}
           />
         )}

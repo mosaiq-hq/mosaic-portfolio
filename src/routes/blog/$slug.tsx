@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound } from '@tanstack/react-router'
 import { Card } from '../../components/ui/Card'
 import { TagList } from '../../components/ui/TagList'
 import { useLanguage } from '../../context/language'
+import { loadArticleText } from '../../lib/articleText'
 import { formatDate } from '../../lib/formatDate'
 import { readingMinutes } from '../../lib/readingTime'
 import { getMember, publishedPosts } from '../../lib/relations'
@@ -21,24 +22,29 @@ const copy = {
 }
 
 export const Route = createFileRoute('/blog/$slug')({
-  loader: ({ params: { slug } }) => {
+  loader: async ({ params: { slug } }) => {
     const post = publishedPosts.find((entry) => entry.slug === slug)
     if (!post) throw notFound()
 
     const author = getMember(post.authorSlug)
     if (!author) throw new Error(`Unknown author: ${post.authorSlug}`)
 
-    return { post, author, otherPosts: publishedPosts.filter((entry) => entry.slug !== slug) }
+    return {
+      post,
+      author,
+      article: await loadArticleText(slug),
+      otherPosts: publishedPosts.filter((entry) => entry.slug !== slug),
+    }
   },
   component: PostDetailsPage,
 })
 
 function PostDetailsPage() {
-  const { post, author, otherPosts } = Route.useLoaderData()
+  const { post, author, article, otherPosts } = Route.useLoaderData()
   const { language } = useLanguage()
   usePageTitle(post.title[language])
   const text = copy[language]
-  const body = post.body[language]
+  const body = article[language]
   const paragraphs = body.split(/\n\s*\n/).filter((paragraph) => paragraph.trim())
   const minutes = readingMinutes(body).toLocaleString(language)
 
@@ -58,13 +64,13 @@ function PostDetailsPage() {
             </p>
             <TagList items={post.tags} label={text.tags} compact />
           </div>
-          {post.cover && <img className={styles.cover} src={post.cover.src} alt={post.cover.alt[language]} />}
+          {post.cover && <img className={styles.cover} src={post.cover.src} width={post.cover.width} height={post.cover.height} alt={post.cover.alt[language]} />}
         </Card>
 
         <div className={styles.readingColumn}>
           <div className={styles.author}>
             {author.portrait && (
-              <img src={author.portrait.src} alt={author.portrait.alt[language]} />
+              <img src={author.portrait.src} width={author.portrait.width} height={author.portrait.height} alt={author.portrait.alt[language]} />
             )}
             <div>
               <p className={styles.authorName}><bdi>{author.name[language]}</bdi></p>

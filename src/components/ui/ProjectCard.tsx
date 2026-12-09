@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { useLanguage } from '../../context/language'
+import { pictureSources } from '../../lib/pictureSources'
 import { membersOf } from '../../lib/relations'
 import type { Project, ProjectFilters } from '../../data/types'
 import { Card } from './Card'
@@ -31,7 +32,19 @@ export function ProjectCard({
 
   return (
     <Card color={color} className={styles.card}>
-      {image && <img className={styles.illustration} src={image.src} alt={image.alt[language]} />}
+      {image && (
+        <img
+          className={styles.illustration}
+          src={image.src}
+          srcSet={pictureSources(image)}
+          sizes="auto, (max-width: 44rem) 90vw, 23rem"
+          width={image.width}
+          height={image.height}
+          alt={image.alt[language]}
+          loading="lazy"
+          fetchPriority="low"
+        />
+      )}
       <h3 className={styles.title}>{title}</h3>
       <p>{project.summary[language]}</p>
       {!compact && <TagList items={tools} compact />}

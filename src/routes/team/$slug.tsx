@@ -73,7 +73,7 @@ function ResumePage() {
       <Link to="/team" className={styles.back} data-link-motion>{text.back}</Link>
 
       <Card color={member.color} className={`${styles.full} ${styles.card} ${styles.hero}`}>
-        {portrait && <img className={styles.portrait} src={portrait.src} alt={portrait.alt[language]} />}
+        {portrait && <img className={styles.portrait} src={portrait.src} width={portrait.width} height={portrait.height} alt={portrait.alt[language]} />}
         <div className={styles.profile}>
           <h1>{name[language]}</h1>
           <p className={styles.role}>{role[language]}</p>

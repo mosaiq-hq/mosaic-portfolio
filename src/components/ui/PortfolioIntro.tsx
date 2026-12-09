@@ -25,6 +25,10 @@ export function PortfolioIntro() {
   const dialog = useRef<HTMLDialogElement>(null)
 
   useLayoutEffect(() => {
+    if (ready || !playing) document.getElementById('intro-first-scene')?.remove()
+  }, [playing, ready])
+
+  useLayoutEffect(() => {
     const scene = dialog.current
     if (!playing || !scene) return
     const motion = window.matchMedia(reducedMotion)

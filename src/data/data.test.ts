@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest'
+import { loadArticleText } from '../lib/articleText'
 import { sampleMember, samplePost } from './fixtures'
 import { members } from './members'
 import { posts } from './posts'
@@ -37,7 +38,8 @@ test('provides at least four published articles with every member represented an
 
 test.each(posts.filter((post) => post.status === 'published'))(
   'provides nonempty article text in both languages for $slug',
-  ({ body }) => {
+  async ({ slug }) => {
+    const body = await loadArticleText(slug)
     for (const text of [body.fa, body.en]) {
       expect(text.trim()).not.toBe('')
     }

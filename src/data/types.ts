@@ -17,6 +17,9 @@ export type CardColor =
 
 export type Picture = {
   src: string
+  width: number
+  height: number
+  small?: { src: string; width: number }
   alt: Localized
 }
 
@@ -69,7 +72,6 @@ export type Post = {
   slug: string
   title: Localized
   summary: Localized
-  body: Localized
   cover?: Picture
   authorSlug: string
   /** Publication date in YYYY-MM-DD format. */

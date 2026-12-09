@@ -68,6 +68,10 @@
   visibility: hidden;
 }
 
+:global(body:has(#intro-first-scene)) .scene[data-ready='false'] {
+  background: transparent;
+}
+
 .blackout,
 .room {
   position: absolute;

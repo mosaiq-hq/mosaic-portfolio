@@ -9,6 +9,7 @@ import { posts } from './data/posts'
 import { mosaicProjectSlug, projects } from './data/projects'
 import type { Language, ProjectFilters } from './data/types'
 import { formatDate } from './lib/formatDate'
+import * as articleText from './lib/articleText'
 import { readingMinutes } from './lib/readingTime'
 import { getMember, getProject, membersOf, postsBy, projectsOf, publishedPosts } from './lib/relations'
 import { routeTree } from './routeTree.gen'
@@ -213,7 +214,8 @@ test('shows article tags, localized reading time, and only other published posts
 
   const details = await renderRoute(`/blog/${first.slug}`)
   const related = details.match(/<section aria-labelledby="other-posts"[\s\S]*?<\/section>/)?.[0]
-  expect(details).toContain(`حدود ${readingMinutes(first.body.fa).toLocaleString('fa')} دقیقه`)
+  const article = await articleText.loadArticleText(first.slug)
+  expect(details).toContain(`حدود ${readingMinutes(article.fa).toLocaleString('fa')} دقیقه`)
   expect(details).toContain(`href="/team/${first.authorSlug}"`)
   expect(related).toContain(`href="/blog/${second.slug}"`)
   expect(related).not.toContain(`href="/blog/${first.slug}"`)
@@ -222,10 +224,10 @@ test('shows article tags, localized reading time, and only other published posts
 
 test('renders three article paragraphs and escapes script text', async () => {
   const body = 'first\n\nsecond\n\n<script>alert(1)</script>'
+  const article = vi.spyOn(articleText, 'loadArticleText').mockResolvedValue({ fa: body, en: body })
   publishedPosts.push({
     ...publishedPosts[0],
     slug: 'paragraph-test',
-    body: { fa: body, en: body },
   })
 
   try {
@@ -239,6 +241,7 @@ test('renders three article paragraphs and escapes script text', async () => {
     expect(markup).not.toContain('<script')
   } finally {
     publishedPosts.pop()
+    article.mockRestore()
   }
 })
 

@@ -1,18 +1,9 @@
+import bootcampWinnerSmall from '../assets/posts/bootcamp-winner-440.webp'
 import bootcampWinner from '../assets/posts/bootcamp-winner.webp'
 import twoPersonTeam from '../assets/posts/two-person-team.webp'
 import mosaicColorPalette from '../assets/posts/mosaic-color-palette.webp'
 import firstCommitToFinal from '../assets/posts/first-commit-to-final.webp'
 import designToCode from '../assets/posts/design-to-code.webp'
-import twoPersonTeamFa from './articles/two-person-team.fa.md?raw'
-import twoPersonTeamEn from './articles/two-person-team.en.md?raw'
-import mosaicColorPaletteFa from './articles/mosaic-color-palette.fa.md?raw'
-import mosaicColorPaletteEn from './articles/mosaic-color-palette.en.md?raw'
-import designToCodeFa from './articles/design-to-code.fa.md?raw'
-import designToCodeEn from './articles/design-to-code.en.md?raw'
-import firstCommitToFinalFa from './articles/first-commit-to-final.fa.md?raw'
-import firstCommitToFinalEn from './articles/first-commit-to-final.en.md?raw'
-import bootcampWinnerFa from './articles/bootcamp-winner.fa.md?raw'
-import bootcampWinnerEn from './articles/bootcamp-winner.en.md?raw'
 import type { Post } from './types'
 
 const pendingSummary = {
@@ -30,9 +21,10 @@ export const posts: readonly Post[] = [
     },
     summary: pendingSummary,
     // TODO(author): replace
-    body: { fa: twoPersonTeamFa, en: twoPersonTeamEn },
     cover: {
       src: twoPersonTeam,
+      width: 1440,
+      height: 1080,
       alt: { en: 'A seesaw balances two large blocks against four small ones.', fa: 'یک الاکلنگ دو قطعهٔ بزرگ را در برابر چهار قطعهٔ کوچک نشان می‌دهد.' },
     },
     authorSlug: 'alireza',
@@ -51,9 +43,10 @@ export const posts: readonly Post[] = [
       fa: 'از انتخاب نام موزاییک تا ساخت یک سیستم رنگی منسجم؛ تجربه ما از طراحی هویت بصری سایتی رنگارنگ، شاد و متفاوت.',
     },
     // TODO(author): replace
-    body: { fa: mosaicColorPaletteFa, en: mosaicColorPaletteEn },
     cover: {
       src: mosaicColorPalette,
+      width: 1440,
+      height: 1080,
       alt: { en: 'Four mosaic tiles in burgundy, salmon, green, and gold.', fa: 'چهار قطعهٔ موزاییک به رنگ‌های زرشکی، گلبهی، سبز و طلایی.' },
     },
     authorSlug: 'baran',
@@ -72,9 +65,10 @@ export const posts: readonly Post[] = [
       fa: 'تجربه تبدیل ایده‌های طراحی به کد، چالش‌های ساخت یک وب‌سایت دوزبانه و واکنش‌گرا و تأثیر همکاری تیمی بر کیفیت نتیجه نهایی.',
     },
     // TODO(author): replace
-    body: { fa: designToCodeFa, en: designToCodeEn },
     cover: {
       src: designToCode,
+      width: 1440,
+      height: 1080,
       alt: { en: 'Nested orange, gold, and cream arches.', fa: 'قوس‌های تودرتوی نارنجی، طلایی و کرم.' },
     },
     authorSlug: 'baran',
@@ -90,9 +84,10 @@ export const posts: readonly Post[] = [
     },
     summary: pendingSummary,
     // TODO(author): replace
-    body: { fa: firstCommitToFinalFa, en: firstCommitToFinalEn },
     cover: {
       src: firstCommitToFinal,
+      width: 1440,
+      height: 1080,
       alt: { en: 'A green asterisk on a yellow background.', fa: 'ستاره‌ای سبز روی زمینهٔ زرد.' },
     },
     authorSlug: 'alireza',
@@ -111,9 +106,11 @@ export const posts: readonly Post[] = [
       en: 'This article isn’t what you think it is.',
       fa: 'این مقاله آن چیزی نیست که فکر می‌کنید.',
     },
-    body: { fa: bootcampWinnerFa, en: bootcampWinnerEn },
     cover: {
       src: bootcampWinner,
+      width: 800,
+      height: 1000,
+      small: { src: bootcampWinnerSmall, width: 440 },
       alt: { en: 'Two teammates at a laptop under a gold medal.', fa: 'دو هم‌تیمی پشت لپ‌تاپ زیر یک مدال طلا.' },
     },
     authorSlug: 'alireza',

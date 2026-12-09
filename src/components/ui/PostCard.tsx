@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { useLanguage } from '../../context/language'
+import { pictureSources } from '../../lib/pictureSources'
 import { formatDate } from '../../lib/formatDate'
 import { getMember } from '../../lib/relations'
 import type { CardColor, Post } from '../../data/types'
@@ -27,7 +28,19 @@ export function PostCard({ post, color, showAuthor = true }: PostCardProps) {
 
   return (
     <Card color={color} className={styles.card}>
-      {cover && <img className={styles.cover} src={cover.src} alt={cover.alt[language]} />}
+      {cover && (
+        <img
+          className={styles.cover}
+          src={cover.src}
+          srcSet={pictureSources(cover)}
+          sizes={cover.height > cover.width ? '(max-width: 48rem) 45vw, 14rem' : 'auto, 50vw'}
+          width={cover.width}
+          height={cover.height}
+          alt={cover.alt[language]}
+          loading="lazy"
+          fetchPriority="low"
+        />
+      )}
       <div className={styles.body}>
         <h3 className={styles.title}>{title}</h3>
         <p className={styles.metadata}>

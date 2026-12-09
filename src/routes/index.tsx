@@ -1,12 +1,16 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
+import { useLayoutEffect, useRef } from 'react'
 import contactLeaves from '../assets/decorations/contact-leaves.webp'
+import contactLeavesSmall from '../assets/decorations/contact-leaves-144.webp?no-inline'
 import contactSunburst from '../assets/decorations/contact-sunburst.webp'
 import aboutBottom from '../assets/decorations/about-mosaic-bottom.webp'
 import aboutBottomSmall from '../assets/decorations/about-mosaic-bottom-400.webp'
 import aboutTop from '../assets/decorations/about-mosaic-top.webp'
 import aboutTopSmall from '../assets/decorations/about-mosaic-top-400.webp'
 import darkHeroImage from '../assets/illustrations/hero-panorama-dark.webp'
+import darkMobileHeroImage from '../assets/illustrations/hero-panorama-dark-mobile.webp'
 import heroImage from '../assets/illustrations/hero-panorama.webp'
+import mobileHeroImage from '../assets/illustrations/hero-panorama-mobile.webp'
 import { PostCard } from '../components/ui/PostCard'
 import { Card } from '../components/ui/Card'
 import { MemberCard } from '../components/ui/MemberCard'
@@ -72,11 +76,24 @@ function HomePage() {
   const { theme } = useTheme()
   const text = copy[language]
   const homeMembers = language === 'fa' ? [...members].reverse() : members
+  const heroFrame = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    const hero = heroFrame.current
+    if (!hero || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    const syncHeroHeight = () => {
+      hero.parentElement?.style.setProperty('--hero-height', `${hero.offsetHeight}px`)
+    }
+    syncHeroHeight()
+    const observer = new ResizeObserver(syncHeroHeight)
+    observer.observe(hero)
+    return () => observer.disconnect()
+  }, [])
   usePageTitle(text.pageTitle, text.introduction)
 
   return (
     <div className={styles.homeLayout}>
-      <div className={styles.heroFrame}>
+      <div ref={heroFrame} className={styles.heroFrame}>
         <section className={styles.hero} aria-labelledby="home-hero">
           <div className={`${sharedStyles.page} ${styles.heroContent}`}>
             <h1 id="home-hero">
@@ -89,13 +106,19 @@ function HomePage() {
               <Link to="/team" className={styles.secondaryLink}>{text.meetTeam}</Link>
             </div>
           </div>
-          <img
-            className={styles.heroImage}
-            src={theme === 'dark' ? darkHeroImage : heroImage}
-            alt=""
-            width="2172"
-            height="652"
-          />
+          <picture>
+            <source
+              media="(max-width: 896px)"
+              srcSet={theme === 'dark' ? darkMobileHeroImage : mobileHeroImage}
+            />
+            <img
+              className={styles.heroImage}
+              src={theme === 'dark' ? darkHeroImage : heroImage}
+              alt=""
+              width="2172"
+              height="652"
+            />
+          </picture>
         </section>
       </div>
 
@@ -171,7 +194,16 @@ function HomePage() {
               <img className={styles.sunburst} src={contactSunburst} width="128" height="128" alt="" loading="lazy" />
             </div>
             <MemberContacts />
-            <img className={styles.leaves} src={contactLeaves} width="240" height="192" alt="" loading="lazy" />
+            <img
+              className={styles.leaves}
+              src={contactLeaves}
+              srcSet={`${contactLeavesSmall} 144w, ${contactLeaves} 240w`}
+              sizes="(max-width: 686px) 48px, (max-width: 1028px) 7vw, 72px"
+              width="240"
+              height="192"
+              alt=""
+              loading="lazy"
+            />
           </Card>
         </div>
       </div>

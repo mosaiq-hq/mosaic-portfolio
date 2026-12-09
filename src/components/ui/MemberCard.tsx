@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { useLanguage } from '../../context/language'
+import { pictureSources } from '../../lib/pictureSources'
 import type { Member } from '../../data/types'
 import { Card } from './Card'
 import { MemberAvailability } from './MemberAvailability'
@@ -33,7 +34,18 @@ export function MemberCard({
 
   return (
     <Card color={color} className={className ? `${styles.card} ${className}` : styles.card}>
-      {portrait && <img data-member-portrait={slug} className={styles.portrait} src={portrait.src} alt={portrait.alt[language]} />}
+      {portrait && (
+        <img
+          data-member-portrait={slug}
+          className={styles.portrait}
+          src={portrait.src}
+          srcSet={pictureSources(portrait)}
+          sizes={compact ? '(max-width: 56rem) 45vw, 22rem' : '(max-width: 48rem) 100vw, min(50vw, 34rem)'}
+          width={portrait.width}
+          height={portrait.height}
+          alt={portrait.alt[language]}
+        />
+      )}
       <NameHeading className={styles.name}><bdi>{name}</bdi></NameHeading>
       {role && <p className={styles.role}>{role}</p>}
       {!compact && <p>{member.bio[language]}</p>}
