@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { useLayoutEffect, useRef } from 'react'
 import contactLeaves from '../assets/decorations/contact-leaves.webp'
 import contactLeavesSmall from '../assets/decorations/contact-leaves-144.webp?no-inline'
 import contactSunburst from '../assets/decorations/contact-sunburst.webp'
@@ -79,32 +78,11 @@ function HomePage() {
   const text = copy[language]
   // RTL mirrors the grid. Reverse the members to match the intro’s fixed left-to-right portraits.
   const homeMembers = language === 'fa' ? [...members].reverse() : members
-  const heroFrame = useRef<HTMLDivElement>(null)
-  useLayoutEffect(() => {
-    const hero = heroFrame.current
-    if (
-      !hero ||
-      window.matchMedia('(width <= 896px), (prefers-reduced-motion: reduce)')
-        .matches
-    )
-      return
-
-    const syncHeroHeight = () => {
-      hero.parentElement?.style.setProperty(
-        '--hero-height',
-        `${hero.offsetHeight}px`,
-      )
-    }
-    syncHeroHeight()
-    const observer = new ResizeObserver(syncHeroHeight)
-    observer.observe(hero)
-    return () => observer.disconnect()
-  }, [])
   usePageTitle(text.pageTitle, text.introduction)
 
   return (
     <div className={styles.homeLayout}>
-      <div ref={heroFrame} className={styles.heroFrame}>
+      <div className={styles.heroFrame}>
         <section className={styles.hero} aria-labelledby="home-hero">
           <div className={`${sharedStyles.page} ${styles.heroContent}`}>
             <h1 id="home-hero">

@@ -153,6 +153,12 @@ Each entry lists the contributor where recorded, the AI tool, the change, and ho
 
 - Codex | Cross-checked the README against the current folder layout, article parser, search filters, and Node requirements | Checked: source, lockfile, CI configuration, format, lint, 119 tests, and production build
 
+### Intro and hero simplification
+
+- Codex | Removed the measured hero transition, kept the scrollbar gutter stable, and consolidated the video timeouts | Checked: desktop and mobile playback, skip, reduced motion, stalled video, desktop layout stability, format, lint, 119 tests, and build
+
+- Codex | Restored the desktop hero curtain with CSS Grid and the existing intro state | Checked: natural playback, skip, narrow layout, reduced motion, format, lint, 119 tests, and build
+
 ### Logging rules
 
 - Log each change made with AI assistance.
