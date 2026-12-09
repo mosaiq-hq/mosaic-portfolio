@@ -1,4 +1,8 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
+import contactLeaves from '../assets/decorations/contact-leaves.webp'
+import contactSunburst from '../assets/decorations/contact-sunburst.webp'
+import aboutBottom from '../assets/decorations/about-mosaic-bottom.webp'
+import aboutTop from '../assets/decorations/about-mosaic-top.webp'
 import darkHeroImage from '../assets/illustrations/hero-panorama-dark.webp'
 import heroImage from '../assets/illustrations/hero-panorama.webp'
 import { PostCard } from '../components/ui/PostCard'
@@ -106,9 +110,13 @@ function HomePage() {
               />
             ))}
             <Card color="midnight" className={`${styles.feature} ${styles.about}`}>
-              <h3>{text.about}</h3>
-              <p>{text.aboutText}</p>
-              <Link data-link-motion to="/team">{text.meetTeam}</Link>
+              <img src={aboutTop} width="600" height="251" alt="" loading="lazy" />
+              <div className={styles.aboutCopy}>
+                <h3>{text.about}</h3>
+                <p>{text.aboutText}</p>
+                <Link data-link-motion to="/team">{text.meetTeam}</Link>
+              </div>
+              <img src={aboutBottom} width="600" height="250" alt="" loading="lazy" />
             </Card>
           </div>
         </section>
@@ -137,9 +145,15 @@ function HomePage() {
             )}
           </Card>
           <Card color="midnight" className={`${styles.feature} ${styles.contact}`}>
-            <h2>{text.contact}</h2>
-            <p>{text.contactText}</p>
+            <div className={styles.contactIntro}>
+              <div>
+                <h2>{text.contact}</h2>
+                <p>{text.contactText}</p>
+              </div>
+              <img className={styles.sunburst} src={contactSunburst} width="128" height="128" alt="" loading="lazy" />
+            </div>
             <MemberContacts />
+            <img className={styles.leaves} src={contactLeaves} width="240" height="192" alt="" loading="lazy" />
           </Card>
         </div>
       </div>

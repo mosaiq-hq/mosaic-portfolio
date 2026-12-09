@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useRef } from 'react'
+import mosaicBlocks from '../../assets/decorations/projects-mosaic-blocks.webp'
 import { Card } from '../../components/ui/Card'
 import { ProjectCard } from '../../components/ui/ProjectCard'
 import { useLanguage } from '../../context/language'
@@ -69,10 +70,19 @@ function ProjectsPage() {
 
   return (
     <div className={`${sharedStyles.page} ${styles.page}`}>
-      <Card color="darkGreen" className={styles.hero}>
-        <p className={sharedStyles.eyebrow}>{text.eyebrow}</p>
-        <h1>{text.heading}</h1>
-        <p>{text.description}</p>
+      <Card color="darkGreen" className={`${sharedStyles.illustratedBanner} ${styles.hero}`}>
+        <div className={sharedStyles.bannerCopy}>
+          <p className={sharedStyles.eyebrow}>{text.eyebrow}</p>
+          <h1>{text.heading}</h1>
+          <p>{text.description}</p>
+        </div>
+        <img
+          className={`${sharedStyles.bannerArt} ${styles.art}`}
+          src={mosaicBlocks}
+          width="640"
+          height="438"
+          alt=""
+        />
       </Card>
 
       <Card className={styles.filters}>
