@@ -57,7 +57,7 @@ export function Footer() {
             <ul role="list">
               {navigation.map(({ to, label }) => (
                 <li key={to}>
-                  <Link to={to} activeOptions={{ exact: true, includeSearch: false }}>
+                  <Link data-link-motion to={to} activeOptions={{ exact: true, includeSearch: false }}>
                     {label[language]}
                   </Link>
                 </li>
@@ -68,7 +68,7 @@ export function Footer() {
           <div>
             <h2>{text.connect}</h2>
             <MemberContacts />
-            {repositoryUrl && <a className={styles.repository} href={repositoryUrl}>{text.repository}</a>}
+            {repositoryUrl && <a data-link-motion className={styles.repository} href={repositoryUrl}>{text.repository}</a>}
           </div>
         </div>
 

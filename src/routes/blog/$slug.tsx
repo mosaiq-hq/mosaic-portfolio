@@ -44,7 +44,7 @@ function PostDetailsPage() {
 
   return (
     <div className={`${sharedStyles.page} ${styles.page}`}>
-      <Link to="/blog" className={styles.back}><span className={styles.arrow} aria-hidden="true">←</span>{text.back}</Link>
+      <Link to="/blog" className={styles.back} data-link-motion><span className={styles.arrow} aria-hidden="true">←</span>{text.back}</Link>
 
       <article className={styles.article}>
         <Card color={post.featured ? 'darkGreen' : 'midnight'} className={styles.hero}>
@@ -70,7 +70,7 @@ function PostDetailsPage() {
               <p className={styles.authorName}><bdi>{author.name[language]}</bdi></p>
               <p>{author.role[language]}</p>
             </div>
-            <Link to="/team/$slug" params={{ slug: author.slug }} aria-label={`${text.resume} · ${author.name[language]}`}>
+            <Link data-link-motion to="/team/$slug" params={{ slug: author.slug }} aria-label={`${text.resume} · ${author.name[language]}`}>
               {text.resume}
             </Link>
           </div>
@@ -103,7 +103,7 @@ function PostDetailsPage() {
             <ul className={styles.related} role="list">
               {otherPosts.map((entry) => (
                 <li key={entry.slug}>
-                  <Link to="/blog/$slug" params={{ slug: entry.slug }}>
+                  <Link data-link-motion to="/blog/$slug" params={{ slug: entry.slug }}>
                     {entry.title[language]}
                     <span className={styles.arrow} aria-hidden="true">→</span>
                   </Link>

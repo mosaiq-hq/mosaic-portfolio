@@ -45,6 +45,7 @@ export function ProjectCard({
         params={{ slug }}
         state={returnFilters && { projectFilters: returnFilters }}
         className={styles.projectLink}
+        data-link-motion
         aria-label={`${text.view} · ${title}`}
       >
         {text.view}

@@ -60,7 +60,48 @@ textarea {
 }
 
 a {
-  color: var(--accent-color);
+  color: var(--link-color, var(--accent-color));
+}
+
+@media screen {
+  :root {
+    --page-link-hover-color: var(--color-burgundy);
+  }
+
+  :root[data-theme='dark'] {
+    --page-link-hover-color: var(--color-deep-blush);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :where(a:any-link) {
+      transition: color 220ms ease;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    a:any-link:hover {
+      --link-color: var(--link-hover-color, var(--page-link-hover-color));
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+    :where(a:any-link[data-link-motion]) {
+      display: inline-block;
+      transition-property: color, transform;
+    }
+
+    :where(a:any-link[data-link-motion]:hover) {
+      transform: translateY(-3px);
+    }
+
+    /* Keep hover stable at the link's original lower edge. */
+    :where(a:any-link[data-link-motion]:hover)::after {
+      content: '';
+      position: absolute;
+      inset: 100% 0 auto;
+      block-size: 3px;
+    }
+  }
 }
 
 button:enabled {

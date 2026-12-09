@@ -40,6 +40,7 @@ export function PostCard({ post, color, showAuthor = true }: PostCardProps) {
           to="/blog/$slug"
           params={{ slug }}
           className={styles.readLink}
+          data-link-motion
           aria-label={`${text.read} · ${title}`}
         >
           {text.read}

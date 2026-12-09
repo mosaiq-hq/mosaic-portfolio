@@ -22,13 +22,13 @@ export function MemberContacts() {
           <strong><bdi>{name[language]}</bdi></strong>
           <ul className={styles.links} role="list">
             {contact?.email && (
-              <li><a href={`mailto:${contact.email}`} aria-label={`${text.email} · ${name[language]}`}>{text.email}</a></li>
+              <li><a data-link-motion href={`mailto:${contact.email}`} aria-label={`${text.email} · ${name[language]}`}>{text.email}</a></li>
             )}
             {contact?.githubUrl && (
-              <li><a href={contact.githubUrl} aria-label={`GitHub · ${name[language]}`}><bdi lang="en">GitHub</bdi></a></li>
+              <li><a data-link-motion href={contact.githubUrl} aria-label={`GitHub · ${name[language]}`}><bdi lang="en">GitHub</bdi></a></li>
             )}
             {contact?.linkedinUrl && (
-              <li><a href={contact.linkedinUrl} aria-label={`LinkedIn · ${name[language]}`}><bdi lang="en">LinkedIn</bdi></a></li>
+              <li><a data-link-motion href={contact.linkedinUrl} aria-label={`LinkedIn · ${name[language]}`}><bdi lang="en">LinkedIn</bdi></a></li>
             )}
           </ul>
         </li>

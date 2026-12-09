@@ -1,4 +1,5 @@
 .card {
+  composes: interactive from './Card.module.css';
   --card-padding: clamp(var(--space-4), 3vw, var(--space-8));
 
   display: flex;

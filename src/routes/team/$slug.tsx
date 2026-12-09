@@ -70,7 +70,7 @@ function ResumePage() {
 
   return (
     <div className={`${sharedStyles.page} ${styles.page}`}>
-      <Link to="/team" className={styles.back}>{text.back}</Link>
+      <Link to="/team" className={styles.back} data-link-motion>{text.back}</Link>
 
       <Card color={member.color} className={`${styles.full} ${styles.card} ${styles.hero}`}>
         {portrait && <img className={styles.portrait} src={portrait.src} alt={portrait.alt[language]} />}
@@ -101,9 +101,9 @@ function ResumePage() {
             <div className={styles.heroLinks}>
               <p>{text.contact}</p>
               <ul className={styles.links} role="list">
-                {contact.email && <li><a href={`mailto:${contact.email}`}><bdi>{contact.email}</bdi></a></li>}
-                {contact.githubUrl && <li><a href={contact.githubUrl}><bdi lang="en">GitHub</bdi></a></li>}
-                {contact.linkedinUrl && <li><a href={contact.linkedinUrl}><bdi lang="en">LinkedIn</bdi></a></li>}
+                {contact.email && <li><a data-link-motion href={`mailto:${contact.email}`}><bdi>{contact.email}</bdi></a></li>}
+                {contact.githubUrl && <li><a data-link-motion href={contact.githubUrl}><bdi lang="en">GitHub</bdi></a></li>}
+                {contact.linkedinUrl && <li><a data-link-motion href={contact.linkedinUrl}><bdi lang="en">LinkedIn</bdi></a></li>}
               </ul>
             </div>
           )}

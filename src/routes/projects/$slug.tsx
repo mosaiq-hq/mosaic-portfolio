@@ -58,7 +58,7 @@ function ProjectDetailsPage() {
 
   return (
     <div className={`${sharedStyles.page} ${styles.page}`}>
-      <Link to="/projects" search={returnFilters ?? {}} className={styles.back}>{text.back}</Link>
+      <Link to="/projects" search={returnFilters ?? {}} className={styles.back} data-link-motion>{text.back}</Link>
 
       <Card color={project.color} className={`${styles.full} ${styles.hero}`}>
         <div className={styles.intro}>
@@ -135,7 +135,7 @@ function ProjectDetailsPage() {
                   <div>
                     <h3><bdi>{maker.name[language]}</bdi></h3>
                     <p>{maker.role[language]}</p>
-                    <Link to="/team/$slug" params={{ slug: maker.slug }} aria-label={`${text.resume} · ${maker.name[language]}`}>
+                    <Link data-link-motion to="/team/$slug" params={{ slug: maker.slug }} aria-label={`${text.resume} · ${maker.name[language]}`}>
                       {text.resume}
                     </Link>
                   </div>

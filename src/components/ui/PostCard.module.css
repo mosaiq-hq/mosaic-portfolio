@@ -1,4 +1,5 @@
 .card {
+  composes: interactive from './Card.module.css';
   display: grid;
   gap: var(--space-3);
 }
@@ -74,5 +75,37 @@
     block-size: 100%;
     aspect-ratio: auto;
     contain: size;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .arrow {
+    transition: translate 240ms ease;
+  }
+
+  .readLink:hover .arrow {
+    translate: 4px;
+  }
+
+  .readLink:hover .arrow:dir(rtl) {
+    translate: -4px;
+  }
+}
+
+@container featured-post (min-width: 29rem) {
+  .card:has(.cover) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    grid-template-rows: auto;
+    align-items: center;
+  }
+
+  .cover {
+    justify-self: center;
+    max-inline-size: 12rem;
+    aspect-ratio: auto;
+  }
+
+  .title {
+    font-size: var(--font-size-lg);
   }
 }

@@ -3,6 +3,7 @@
   --card-text: var(--text-primary);
   --card-accent: var(--border-color);
   --focus-ring-color: var(--card-text);
+  --link-hover-color: var(--page-link-hover-color);
 
   min-inline-size: 0;
   padding: var(--card-padding, var(--space-6));
@@ -15,11 +16,18 @@
 }
 
 .card a {
-  color: inherit;
+  color: var(--link-color, var(--card-text));
+}
+
+@media screen and (forced-colors: none) {
+  .card:where([data-color]:not([data-color='neutral'])) {
+    border-color: transparent;
+  }
 }
 
 .card[data-color='midnight'] {
   --card-bg: var(--color-midnight-blue);
+  --link-hover-color: var(--color-soft-pink);
   --card-text: var(--color-buttermilk);
   --card-accent: var(--color-buttermilk);
 }
@@ -47,6 +55,7 @@
 }
 
 .card:is([data-color='darkGreen'], [data-color='berry'], [data-color='forestGreen'], [data-color='magenta']) {
+  --link-hover-color: var(--color-soft-pink);
   --card-text: var(--color-buttermilk);
   --card-accent: var(--card-text);
 }
@@ -73,4 +82,53 @@
   --card-bg: var(--color-soft-pink);
   --card-text: var(--color-burgundy);
   --card-accent: var(--card-text);
+}
+
+.card[data-color='magenta'] {
+  --link-hover-color: var(--color-soft-marigold);
+}
+
+.card:is([data-color='orange'], [data-color='marigold']) {
+  --link-hover-color: var(--color-dark-green);
+}
+
+.card[data-color='cream'] {
+  --link-hover-color: var(--color-burgundy);
+}
+
+.card:is([data-color='champagne'], [data-color='pink']) {
+  --link-hover-color: var(--color-midnight-blue);
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .interactive {
+    transition:
+      transform 300ms cubic-bezier(0.25, 0.65, 0.35, 1),
+      box-shadow 300ms cubic-bezier(0.25, 0.65, 0.35, 1);
+  }
+
+  .interactive:has(:focus-visible) {
+    box-shadow: var(--shadow), var(--shadow);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .interactive {
+      --card-lift: 9px;
+    }
+
+    .interactive:hover {
+      transform: translateY(calc(-1 * var(--card-lift)));
+      box-shadow:
+        var(--shadow),
+        0 10px 22px rgb(0 0 0 / 26%);
+    }
+
+    /* Keep hover stable along the original bottom edge as the card lifts. */
+    .interactive:hover::after {
+      content: '';
+      position: absolute;
+      inset: 100% 0 auto;
+      block-size: calc(var(--card-lift) + 1px);
+    }
+  }
 }

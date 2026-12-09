@@ -26,6 +26,8 @@
 
 .button,
 .buttonGroup > a {
+  --link-hover-color: var(--card-text, var(--accent-color));
+
   display: var(--button-display, inline-flex);
   align-items: center;
   min-block-size: 2.75rem;

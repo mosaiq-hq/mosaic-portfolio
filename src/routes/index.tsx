@@ -108,7 +108,7 @@ function HomePage() {
             <Card color="midnight" className={`${styles.feature} ${styles.about}`}>
               <h3>{text.about}</h3>
               <p>{text.aboutText}</p>
-              <Link to="/team">{text.meetTeam}</Link>
+              <Link data-link-motion to="/team">{text.meetTeam}</Link>
             </Card>
           </div>
         </section>
@@ -116,7 +116,7 @@ function HomePage() {
         <section aria-labelledby="home-projects">
           <div className={styles.sectionHeader}>
             <h2 id="home-projects" className={styles.sectionTitle}>{text.projects}</h2>
-            <Link to="/projects" search={{}}>{text.allProjects}</Link>
+            <Link data-link-motion to="/projects" search={{}}>{text.allProjects}</Link>
           </div>
           <div className={`${styles.grid} ${styles.projectGrid}`}>
             {selectedProjects.map((project) => (
@@ -129,7 +129,7 @@ function HomePage() {
           <Card color="darkGreen" className={styles.feature}>
             <h2>{text.journal}</h2>
             <p>{text.journalText}</p>
-            <Link to="/blog">{text.visitJournal}</Link>
+            <Link data-link-motion to="/blog">{text.visitJournal}</Link>
             {journalPost && (
               <div className={styles.articlePreview}>
                 <PostCard post={journalPost} />
