@@ -17,16 +17,6 @@ import mosaicThen from '../assets/posts/two-person-team/mosaic-then.webp'
 import mosaicNow from '../assets/posts/two-person-team/mosaic-now.webp'
 import communicationChannels from '../assets/posts/two-person-team/communication-channels.svg'
 import gitHistory from '../assets/posts/two-person-team/git-history.webp'
-import twoPersonTeamFa from './articles/two-person-team.fa.md?raw'
-import twoPersonTeamEn from './articles/two-person-team.en.md?raw'
-import mosaicColorPaletteFa from './articles/mosaic-color-palette.fa.md?raw'
-import mosaicColorPaletteEn from './articles/mosaic-color-palette.en.md?raw'
-import designToCodeFa from './articles/design-to-code.fa.md?raw'
-import designToCodeEn from './articles/design-to-code.en.md?raw'
-import mosaicIntroFa from './articles/mosaic-intro.fa.md?raw'
-import mosaicIntroEn from './articles/mosaic-intro.en.md?raw'
-import bootcampWinnerFa from './articles/bootcamp-winner.fa.md?raw'
-import bootcampWinnerEn from './articles/bootcamp-winner.en.md?raw'
 import type { Post } from './types'
 
 export const posts: readonly Post[] = [
@@ -42,7 +32,6 @@ export const posts: readonly Post[] = [
       en: 'From the first commit to Mosaic’s visual identity in under 15 hours. A reflection on Brooks’ Law, coordination costs, and team productivity in the age of AI.',
       fa: 'از اولین کامیت تا شکل‌گیری هویت موزاییک در کمتر از ۱۵ ساعت؛ تأملی بر قانون بروکس، هزینهٔ هماهنگی و معنای بهره‌وری تیمی در عصر هوش مصنوعی.',
     },
-    body: { fa: twoPersonTeamFa, en: twoPersonTeamEn },
     bodyImages: {
       'first-commit': { src: firstCommit, width: 1138, height: 362 },
       'ui-foundation': { src: uiFoundation, width: 884, height: 284 },
@@ -57,6 +46,8 @@ export const posts: readonly Post[] = [
     },
     cover: {
       src: twoPersonTeam,
+      width: 960,
+      height: 640,
       alt: {
         en: 'A seesaw balances two large blocks against four small ones.',
         fa: 'یک الاکلنگ دو قطعهٔ بزرگ را در برابر چهار قطعهٔ کوچک نشان می‌دهد.',
@@ -80,9 +71,10 @@ export const posts: readonly Post[] = [
       fa: 'از انتخاب نام موزاییک تا ساخت یک سیستم رنگی منسجم؛ تجربه ما از طراحی هویت بصری سایتی رنگارنگ، شاد و متفاوت.',
     },
     // TODO(author): replace
-    body: { fa: mosaicColorPaletteFa, en: mosaicColorPaletteEn },
     cover: {
       src: mosaicColorPalette,
+      width: 960,
+      height: 720,
       alt: {
         en: 'Four mosaic tiles in burgundy, salmon, green, and gold.',
         fa: 'چهار قطعهٔ موزاییک به رنگ‌های زرشکی، گلبهی، سبز و طلایی.',
@@ -105,9 +97,10 @@ export const posts: readonly Post[] = [
       fa: 'تجربه تبدیل ایده‌های طراحی به کد، چالش‌های ساخت یک وب‌سایت دوزبانه و واکنش‌گرا و تأثیر همکاری تیمی بر کیفیت نتیجه نهایی.',
     },
     // TODO(author): replace
-    body: { fa: designToCodeFa, en: designToCodeEn },
     cover: {
       src: designToCode,
+      width: 960,
+      height: 720,
       alt: {
         en: 'Nested orange, gold, and cream arches.',
         fa: 'قوس‌های تودرتوی نارنجی، طلایی و کرم.',
@@ -129,7 +122,6 @@ export const posts: readonly Post[] = [
       en: 'How a video inspired two lit windows, a transition from pixel art to real portraits, and an entrance that shows Mosaic’s personality from the first moment.',
       fa: 'چطور الهام از یک ویدئو به دو پنجرهٔ روشن، گذار از تصویر پیکسلی به عکس واقعی و ورودی‌ای رسید که از همان لحظهٔ اول شخصیت موزاییک را نشان می‌دهد.',
     },
-    body: { fa: mosaicIntroFa, en: mosaicIntroEn },
     bodyImages: {
       'intro-characters': {
         src: mosaicIntroCharacters,
@@ -165,6 +157,8 @@ export const posts: readonly Post[] = [
     },
     cover: {
       src: mosaicIntroCover,
+      width: 960,
+      height: 720,
       alt: {
         en: 'A coral apartment building at night with two lit windows, one showing a person at a laptop and the other a newspaper reader.',
         fa: 'ساختمان مرجانی در شب با دو پنجرهٔ روشن؛ یک نفر پشت لپ‌تاپ و دیگری در حال خواندن روزنامه.',
@@ -188,9 +182,10 @@ export const posts: readonly Post[] = [
       en: 'This article isn’t what you think it is.',
       fa: 'این مقاله آن چیزی نیست که فکر می‌کنید.',
     },
-    body: { fa: bootcampWinnerFa, en: bootcampWinnerEn },
     cover: {
       src: bootcampWinner,
+      width: 800,
+      height: 1000,
       alt: {
         en: 'Two teammates at a laptop under a gold medal.',
         fa: 'دو هم‌تیمی پشت لپ‌تاپ زیر یک مدال طلا.',

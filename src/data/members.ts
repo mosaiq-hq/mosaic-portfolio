@@ -1,5 +1,5 @@
-import alirezaSmallPortrait from '../assets/portraits/alireza-400.webp'
-import baranSmallPortrait from '../assets/portraits/baran-400.webp'
+import baranPortraitSmall from '../assets/portraits/baran-400.webp'
+import alirezaPortraitSmall from '../assets/portraits/alireza-400.webp'
 import alirezaPortrait from '../assets/portraits/alireza.webp'
 import baranPortrait from '../assets/portraits/baran.webp'
 import type { Member } from './types'
@@ -116,7 +116,9 @@ export const members: readonly Member[] = [
     },
     portrait: {
       src: baranPortrait,
-      smallSrc: baranSmallPortrait,
+      width: 1000,
+      height: 1000,
+      small: { src: baranPortraitSmall, width: 400 },
       alt: {
         en: 'Pencil portrait of Baran Sheikhestani',
         fa: 'پرتره مدادی باران شیخ ستانی',
@@ -215,7 +217,9 @@ export const members: readonly Member[] = [
     },
     portrait: {
       src: alirezaPortrait,
-      smallSrc: alirezaSmallPortrait,
+      width: 1000,
+      height: 1000,
+      small: { src: alirezaPortraitSmall, width: 400 },
       alt: {
         en: 'Pencil portrait of Alireza Arabshahi',
         fa: 'پرتره مدادی علیرضا عربشاهی',

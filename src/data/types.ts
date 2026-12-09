@@ -17,6 +17,9 @@ export type CardColor =
 
 export type Picture = {
   src: string
+  width: number
+  height: number
+  small?: { src: string; width: number }
   alt: Localized
 }
 
@@ -46,7 +49,7 @@ export type Member = {
     githubUrl?: string
     linkedinUrl?: string
   }
-  portrait?: Picture & { smallSrc?: string }
+  portrait?: Picture
   resumePdfUrl?: string
 }
 
@@ -87,7 +90,6 @@ export type Post = {
   slug: string
   title: Localized
   summary: Localized
-  body: Localized
   bodyImages?: Readonly<Record<string, ArticleImage>>
   cover?: Picture
   authorSlug: string

@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest'
+import { loadArticleText } from '../lib/articleText'
 import { sampleMember, samplePost } from '../test/fixtures'
 import { members } from './members'
 import { posts } from './posts'
@@ -44,7 +45,8 @@ test('provides at least three published articles with every member represented a
 
 test.each(posts.filter((post) => post.status === 'published'))(
   'provides article text in both languages without placeholder copy for $slug',
-  ({ body }) => {
+  async ({ slug }) => {
+    const body = await loadArticleText(slug)
     expect(body.fa.trim()).not.toBe('')
     expect(body.en.trim()).not.toBe('')
     expect(body.fa).not.toContain('متن کامل مقاله به‌زودی اضافه می‌شود')

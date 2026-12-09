@@ -1,8 +1,16 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import darkMobileHeroImage from '../assets/illustrations/hero-panorama-dark-mobile.webp'
-import mobileHeroImage from '../assets/illustrations/hero-panorama-mobile.webp'
+import { useLayoutEffect, useRef } from 'react'
+import contactLeaves from '../assets/decorations/contact-leaves.webp'
+import contactLeavesSmall from '../assets/decorations/contact-leaves-144.webp?no-inline'
+import contactSunburst from '../assets/decorations/contact-sunburst.webp'
+import aboutBottom from '../assets/decorations/about-mosaic-bottom.webp'
+import aboutBottomSmall from '../assets/decorations/about-mosaic-bottom-400.webp'
+import aboutTop from '../assets/decorations/about-mosaic-top.webp'
+import aboutTopSmall from '../assets/decorations/about-mosaic-top-400.webp'
 import darkHeroImage from '../assets/illustrations/hero-panorama-dark.webp'
+import darkMobileHeroImage from '../assets/illustrations/hero-panorama-dark-mobile.webp'
 import heroImage from '../assets/illustrations/hero-panorama.webp'
+import mobileHeroImage from '../assets/illustrations/hero-panorama-mobile.webp'
 import { PostCard } from '../components/ui/PostCard'
 import { Card } from '../components/ui/Card'
 import { MemberCard } from '../components/ui/MemberCard'
@@ -73,11 +81,32 @@ function HomePage() {
   const text = copy[language]
   // RTL mirrors the grid. Reverse the members to match the intro’s fixed left-to-right portraits.
   const homeMembers = language === 'fa' ? [...members].reverse() : members
-  usePageTitle(text.pageTitle)
+  const heroFrame = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    const hero = heroFrame.current
+    if (
+      !hero ||
+      window.matchMedia('(width <= 896px), (prefers-reduced-motion: reduce)')
+        .matches
+    )
+      return
+
+    const syncHeroHeight = () => {
+      hero.parentElement?.style.setProperty(
+        '--hero-height',
+        `${hero.offsetHeight}px`,
+      )
+    }
+    syncHeroHeight()
+    const observer = new ResizeObserver(syncHeroHeight)
+    observer.observe(hero)
+    return () => observer.disconnect()
+  }, [])
+  usePageTitle(text.pageTitle, text.introduction)
 
   return (
     <div className={styles.homeLayout}>
-      <div className={styles.heroFrame}>
+      <div ref={heroFrame} className={styles.heroFrame}>
         <section className={styles.hero} aria-labelledby="home-hero">
           <div className={`${sharedStyles.page} ${styles.heroContent}`}>
             <h1 id="home-hero">
@@ -127,9 +156,31 @@ function HomePage() {
               color="midnight"
               className={`${styles.feature} ${styles.about}`}
             >
-              <h3>{text.about}</h3>
-              <p>{text.aboutText}</p>
-              <Link to="/team">{text.meetTeam}</Link>
+              <img
+                src={aboutTop}
+                srcSet={`${aboutTopSmall} 400w, ${aboutTop} 600w`}
+                sizes="(min-width: 40rem) 15rem, 12rem"
+                width="600"
+                height="251"
+                alt=""
+                loading="lazy"
+              />
+              <div className={styles.aboutCopy}>
+                <h3>{text.about}</h3>
+                <p>{text.aboutText}</p>
+                <Link data-link-motion to="/team">
+                  {text.meetTeam}
+                </Link>
+              </div>
+              <img
+                src={aboutBottom}
+                srcSet={`${aboutBottomSmall} 400w, ${aboutBottom} 600w`}
+                sizes="(min-width: 40rem) 15rem, 12rem"
+                width="600"
+                height="250"
+                alt=""
+                loading="lazy"
+              />
             </Card>
           </div>
         </section>
@@ -139,7 +190,7 @@ function HomePage() {
             <h2 id="home-projects" className={styles.sectionTitle}>
               {text.projects}
             </h2>
-            <Link to="/projects" search={{}}>
+            <Link data-link-motion to="/projects" search={{}}>
               {text.allProjects}
             </Link>
           </div>
@@ -154,7 +205,9 @@ function HomePage() {
           <Card color="darkGreen" className={styles.feature}>
             <h2>{text.journal}</h2>
             <p>{text.journalText}</p>
-            <Link to="/blog">{text.visitJournal}</Link>
+            <Link data-link-motion to="/blog">
+              {text.visitJournal}
+            </Link>
             {journalPosts.length > 0 && (
               <div className={styles.articlePreviews}>
                 {journalPosts.map((post) => (
@@ -167,9 +220,31 @@ function HomePage() {
             color="midnight"
             className={`${styles.feature} ${styles.contact}`}
           >
-            <h2>{text.contact}</h2>
-            <p>{text.contactText}</p>
+            <div className={styles.contactIntro}>
+              <div>
+                <h2>{text.contact}</h2>
+                <p>{text.contactText}</p>
+              </div>
+              <img
+                className={styles.sunburst}
+                src={contactSunburst}
+                width="128"
+                height="128"
+                alt=""
+                loading="lazy"
+              />
+            </div>
             <MemberContacts />
+            <img
+              className={styles.leaves}
+              src={contactLeaves}
+              srcSet={`${contactLeavesSmall} 144w, ${contactLeaves} 240w`}
+              sizes="(max-width: 686px) 48px, (max-width: 1028px) 7vw, 72px"
+              width="240"
+              height="192"
+              alt=""
+              loading="lazy"
+            />
           </Card>
         </div>
       </div>

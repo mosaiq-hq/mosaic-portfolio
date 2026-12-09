@@ -3,6 +3,7 @@ import { Card } from '../../components/ui/Card'
 import { PostBody } from '../../components/ui/PostBody'
 import { TagList } from '../../components/ui/TagList'
 import { useLanguage } from '../../context/language'
+import { loadArticleText } from '../../lib/articleText'
 import { formatDate } from '../../lib/formatDate'
 import { localeFromLanguage } from '../../lib/localeFromLanguage'
 import { readingMinutes } from '../../lib/readingTime'
@@ -29,7 +30,7 @@ const copy = {
 }
 
 export const Route = createFileRoute('/blog/$slug')({
-  loader: ({ params: { slug } }) => {
+  loader: async ({ params: { slug } }) => {
     const post = publishedPosts.find((entry) => entry.slug === slug)
     if (!post) throw notFound()
 
@@ -39,6 +40,7 @@ export const Route = createFileRoute('/blog/$slug')({
     return {
       post,
       author,
+      article: await loadArticleText(slug),
       otherPosts: publishedPosts.filter((entry) => entry.slug !== slug),
     }
   },
@@ -46,18 +48,18 @@ export const Route = createFileRoute('/blog/$slug')({
 })
 
 function PostDetailsPage() {
-  const { post, author, otherPosts } = Route.useLoaderData()
+  const { post, author, article, otherPosts } = Route.useLoaderData()
   const { language } = useLanguage()
-  usePageTitle(post.title[language])
+  usePageTitle(post.title[language], post.summary[language])
   const text = copy[language]
-  const body = post.body[language]
+  const body = article[language]
   const minutes = readingMinutes(body, post.bodyImages).toLocaleString(
     localeFromLanguage(language),
   )
 
   return (
     <div className={`${sharedStyles.page} ${styles.page}`}>
-      <Link to="/blog" className={styles.back}>
+      <Link to="/blog" className={styles.back} data-link-motion>
         <span className={styles.arrow} aria-hidden="true">
           ←
         </span>
@@ -82,6 +84,8 @@ function PostDetailsPage() {
             <img
               className={styles.cover}
               src={post.cover.src}
+              width={post.cover.width}
+              height={post.cover.height}
               alt={post.cover.alt[language]}
             />
           )}
@@ -92,6 +96,8 @@ function PostDetailsPage() {
             {author.portrait && (
               <img
                 src={author.portrait.src}
+                width={author.portrait.width}
+                height={author.portrait.height}
                 alt={author.portrait.alt[language]}
                 loading="lazy"
               />
@@ -103,6 +109,7 @@ function PostDetailsPage() {
               <p>{author.role[language]}</p>
             </div>
             <Link
+              data-link-motion
               to="/team/$slug"
               params={{ slug: author.slug }}
               aria-label={`${text.resume} · ${author.name[language]}`}
@@ -125,7 +132,11 @@ function PostDetailsPage() {
             <ul className={styles.related} role="list">
               {otherPosts.map((entry) => (
                 <li key={entry.slug}>
-                  <Link to="/blog/$slug" params={{ slug: entry.slug }}>
+                  <Link
+                    data-link-motion
+                    to="/blog/$slug"
+                    params={{ slug: entry.slug }}
+                  >
                     {entry.title[language]}
                     <span className={styles.arrow} aria-hidden="true">
                       →

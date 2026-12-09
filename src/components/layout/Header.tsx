@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { useId, useRef, useState } from 'react'
-import logo from '../../assets/brand/mosaic-logo.svg'
+import logoMarkup from '../../assets/brand/mosaic-logo.svg?raw'
 import { useLanguage } from '../../context/language'
 import { useTheme } from '../../context/theme'
 import { themeLabels } from '../../lib/commandPalette'
@@ -58,7 +58,11 @@ export function Header() {
           className={styles.brand}
           onClick={() => setMenuOpen(false)}
         >
-          <img src={logo} alt="" width="36" height="36" />
+          <span
+            className={styles.mark}
+            aria-hidden="true"
+            dangerouslySetInnerHTML={{ __html: logoMarkup }}
+          />
           <bdi lang={language}>{text.brand}</bdi>
         </Link>
 
@@ -98,6 +102,7 @@ export function Header() {
                 <Link
                   to={to}
                   className={styles.navLink}
+                  data-link-motion
                   activeOptions={{ exact: to === '/', includeSearch: false }}
                   onClick={closeMenu}
                 >

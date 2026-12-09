@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { useLanguage } from '../../context/language'
+import { pictureSources } from '../../lib/pictureSources'
 import type { Member } from '../../data/types'
 import { Card } from './Card'
 import { MemberAvailability } from './MemberAvailability'
@@ -47,12 +48,10 @@ export function MemberCard({
           data-member-portrait={slug}
           className={styles.portrait}
           src={portrait.src}
-          srcSet={
-            portrait.smallSrc
-              ? `${portrait.smallSrc} 400w, ${portrait.src} 1000w`
-              : undefined
-          }
-          sizes={portrait.smallSrc ? portraitSizes : undefined}
+          srcSet={pictureSources(portrait)}
+          sizes={portrait.small ? portraitSizes : undefined}
+          width={portrait.width}
+          height={portrait.height}
           alt={portrait.alt[language]}
           loading={compact ? 'eager' : 'lazy'}
         />
@@ -76,12 +75,20 @@ export function MemberCard({
         {(contact?.githubUrl || contact?.linkedinUrl) && (
           <div className={styles.socialLinks}>
             {contact.githubUrl && (
-              <a href={contact.githubUrl}>
+              <a
+                data-link-motion
+                data-social-icon="github"
+                href={contact.githubUrl}
+              >
                 <bdi lang="en">GitHub</bdi>
               </a>
             )}
             {contact.linkedinUrl && (
-              <a href={contact.linkedinUrl}>
+              <a
+                data-link-motion
+                data-social-icon="linkedin"
+                href={contact.linkedinUrl}
+              >
                 <bdi lang="en">LinkedIn</bdi>
               </a>
             )}

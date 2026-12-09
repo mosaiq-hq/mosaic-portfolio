@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
+import journalArt from '../../assets/decorations/blog-journal-asset.webp'
 import { PostCard } from '../../components/ui/PostCard'
 import { Card } from '../../components/ui/Card'
 import { useLanguage } from '../../context/language'
@@ -33,14 +34,26 @@ export const Route = createFileRoute('/blog/')({
 function BlogPage() {
   const { language } = useLanguage()
   const text = copy[language]
-  usePageTitle(text.pageTitle)
+  usePageTitle(text.pageTitle, text.description)
 
   return (
     <div className={`${sharedStyles.page} ${styles.page}`}>
-      <Card color="midnight" className={styles.hero}>
-        <p className={sharedStyles.eyebrow}>{text.eyebrow}</p>
-        <h1>{text.heading}</h1>
-        <p>{text.description}</p>
+      <Card
+        color="midnight"
+        className={`${sharedStyles.illustratedBanner} ${styles.hero}`}
+      >
+        <div className={sharedStyles.bannerCopy}>
+          <p className={sharedStyles.eyebrow}>{text.eyebrow}</p>
+          <h1>{text.heading}</h1>
+          <p>{text.description}</p>
+        </div>
+        <img
+          className={sharedStyles.bannerArt}
+          src={journalArt}
+          width="640"
+          height="602"
+          alt=""
+        />
       </Card>
 
       <section aria-labelledby="published-articles">

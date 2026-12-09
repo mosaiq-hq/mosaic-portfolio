@@ -143,12 +143,11 @@
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
   background: var(--surface-bg);
-  color: var(--text-primary);
+  color: var(--link-color, var(--text-primary));
   text-decoration: none;
 }
 
 .related a:hover {
-  color: var(--accent-color);
   text-decoration: underline;
 }
 

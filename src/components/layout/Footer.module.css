@@ -67,8 +67,14 @@
   font-weight: var(--font-weight-semibold);
 }
 
+.columns nav a,
 .repository {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.repository {
   margin-block-start: var(--space-3);
 }
 
@@ -77,6 +83,18 @@
   margin-block-start: var(--space-6);
   padding-block-start: var(--space-3);
   border-block-start: 1px solid var(--border-color);
+}
+
+.wave {
+  overflow: hidden;
+}
+
+.wave img {
+  /* Remove transparent canvas above and below the visible wave. */
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  margin-block: calc(-157 / 1600 * 100%) calc(-174 / 1600 * 100%);
 }
 
 @media (max-width: 42rem) {

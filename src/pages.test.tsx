@@ -13,6 +13,7 @@ import { posts } from './data/posts'
 import { mosaicProjectSlug, projects } from './data/projects'
 import type { Language, ProjectFilters } from './data/types'
 import { formatDate } from './lib/formatDate'
+import * as articleText from './lib/articleText'
 import { validateProjectFilters } from './lib/projectFilters'
 import { readingMinutes } from './lib/readingTime'
 import {
@@ -315,12 +316,39 @@ test('shows article tags in the blog listing', async () => {
   expect(markup).toContain(`<bdi lang="en">${publishedPosts[0].tags[0]}</bdi>`)
 })
 
+test('renders three article paragraphs and escapes script text', async () => {
+  const body = 'first\n\nsecond\n\n<script>alert(1)</script>'
+  const article = vi
+    .spyOn(articleText, 'loadArticleText')
+    .mockResolvedValue({ fa: body, en: body })
+  publishedPosts.push({
+    ...publishedPosts[0],
+    slug: 'paragraph-test',
+  })
+
+  try {
+    const markup = await renderRoute('/blog/paragraph-test')
+    const prose = markup.match(
+      /<div class="[^"]*prose[^"]*">([\s\S]*?)<\/div>/,
+    )?.[1]
+    expect(prose?.match(/<p>[\s\S]*?<\/p>/g)).toEqual([
+      '<p>first</p>',
+      '<p>second</p>',
+      '<p>&lt;script&gt;alert(1)&lt;/script&gt;</p>',
+    ])
+    expect(markup).not.toContain('<script')
+  } finally {
+    publishedPosts.pop()
+    article.mockRestore()
+  }
+})
+
 test('shows localized reading time and the author profile in article details', async () => {
   const [post] = publishedPosts
   const markup = await renderRoute(`/blog/${post.slug}`)
 
   expect(markup).toContain(
-    `حدود ${readingMinutes(post.body.fa, post.bodyImages).toLocaleString('fa')} دقیقه`,
+    `حدود ${readingMinutes((await articleText.loadArticleText(post.slug)).fa, post.bodyImages).toLocaleString('fa')} دقیقه`,
   )
   expect(markup).toContain(`href="/team/${post.authorSlug}"`)
 })
