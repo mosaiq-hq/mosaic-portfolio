@@ -53,7 +53,7 @@ function TeamPage() {
   const navigate = Route.useNavigate()
   const visibleMembers = filterMembers(members, available === true)
   const text = copy[language]
-  usePageTitle(text.pageTitle)
+  usePageTitle(text.pageTitle, text.description)
 
   function setAvailability(checked: boolean) {
     void navigate({

@@ -59,7 +59,7 @@ function ProjectsPage() {
   const returnFilters = validateProjectFilters(filters)
   const searchInput = useRef<HTMLInputElement>(null)
   const text = copy[language]
-  usePageTitle(text.pageTitle)
+  usePageTitle(text.pageTitle, text.description)
   const count = results.length
   const resultCount = new Intl.NumberFormat(language === 'fa' ? 'fa-IR' : 'en').format(count)
 

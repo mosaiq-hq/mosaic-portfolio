@@ -70,7 +70,7 @@ function HomePage() {
   const { theme } = useTheme()
   const text = copy[language]
   const homeMembers = language === 'fa' ? [...members].reverse() : members
-  usePageTitle(text.pageTitle)
+  usePageTitle(text.pageTitle, text.introduction)
 
   return (
     <div className={styles.homeLayout}>

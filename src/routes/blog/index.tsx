@@ -35,7 +35,7 @@ export const Route = createFileRoute('/blog/')({
 function BlogPage() {
   const { language } = useLanguage()
   const text = copy[language]
-  usePageTitle(text.pageTitle)
+  usePageTitle(text.pageTitle, text.description)
 
   return (
     <div className={`${sharedStyles.page} ${styles.page}`}>
