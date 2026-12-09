@@ -320,7 +320,7 @@ test('shows localized reading time and the author profile in article details', a
   const markup = await renderRoute(`/blog/${post.slug}`)
 
   expect(markup).toContain(
-    `حدود ${readingMinutes(post.body.fa).toLocaleString('fa')} دقیقه`,
+    `حدود ${readingMinutes(post.body.fa, post.bodyImages).toLocaleString('fa')} دقیقه`,
   )
   expect(markup).toContain(`href="/team/${post.authorSlug}"`)
 })

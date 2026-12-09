@@ -51,7 +51,7 @@ function PostDetailsPage() {
   usePageTitle(post.title[language])
   const text = copy[language]
   const body = post.body[language]
-  const minutes = readingMinutes(body).toLocaleString(
+  const minutes = readingMinutes(body, post.bodyImages).toLocaleString(
     localeFromLanguage(language),
   )
 
