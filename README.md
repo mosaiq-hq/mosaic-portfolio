@@ -69,22 +69,30 @@ GitHub Actions installs from `package-lock.json`, runs these checks, and builds 
 
 ## Team contributions
 
-| Contributor | Work | Pull requests |
+| PR | Contributor | Changes |
 | --- | --- | --- |
-| Alireza Arabshahi | React/TypeScript scaffold, Docker, CI/CD, data/filter architecture, intro/hero refinements, and articles | [#5](https://github.com/mosaiq-hq/mosaic-portfolio/pull/5), [#10](https://github.com/mosaiq-hq/mosaic-portfolio/pull/10), [#13](https://github.com/mosaiq-hq/mosaic-portfolio/pull/13), [#15](https://github.com/mosaiq-hq/mosaic-portfolio/pull/15), [#24](https://github.com/mosaiq-hq/mosaic-portfolio/pull/24), [#25](https://github.com/mosaiq-hq/mosaic-portfolio/pull/25), [#29](https://github.com/mosaiq-hq/mosaic-portfolio/pull/29), [#30](https://github.com/mosaiq-hq/mosaic-portfolio/pull/30), [#34](https://github.com/mosaiq-hq/mosaic-portfolio/pull/34), [#39](https://github.com/mosaiq-hq/mosaic-portfolio/pull/39) |
-| Baran Sheikhestani | Design tokens, themes, RTL/LTR layout, command palette, availability filter, print/PDF résumés, and visual polish | [#11](https://github.com/mosaiq-hq/mosaic-portfolio/pull/11), [#12](https://github.com/mosaiq-hq/mosaic-portfolio/pull/12), [#23](https://github.com/mosaiq-hq/mosaic-portfolio/pull/23), [#35](https://github.com/mosaiq-hq/mosaic-portfolio/pull/35), [#40](https://github.com/mosaiq-hq/mosaic-portfolio/pull/40), [#41](https://github.com/mosaiq-hq/mosaic-portfolio/pull/41) |
-| Alireza Arabshahi & Baran Sheikhestani | Apartment intro concept, artwork alignment, and transition implementation | [#31](https://github.com/mosaiq-hq/mosaic-portfolio/pull/31) |
+| [#5](https://github.com/mosaiq-hq/mosaic-portfolio/pull/5) | Alireza Arabshahi | Initial React and TypeScript project scaffold. |
+| [#10](https://github.com/mosaiq-hq/mosaic-portfolio/pull/10) | Alireza Arabshahi | Docker, Nginx, GitHub Actions, and automated deployment setup. |
+| [#11](https://github.com/mosaiq-hq/mosaic-portfolio/pull/11) | Baran Sheikhestani | Shared design tokens, light/dark themes, and base layout foundations. |
+| [#12](https://github.com/mosaiq-hq/mosaic-portfolio/pull/12) | Baran Sheikhestani | Localization, RTL/LTR support, and core page layouts. |
+| [#13](https://github.com/mosaiq-hq/mosaic-portfolio/pull/13) | Alireza Arabshahi | Bilingual data models and initial slug-based routes. |
+| [#15](https://github.com/mosaiq-hq/mosaic-portfolio/pull/15) | Alireza Arabshahi | Route loaders, URL-backed project filters, and repository structure refinements. |
+| [#24](https://github.com/mosaiq-hq/mosaic-portfolio/pull/24) | Alireza Arabshahi | Project filter validation, regression coverage, and README updates. |
+| [#25](https://github.com/mosaiq-hq/mosaic-portfolio/pull/25) | Alireza Arabshahi | Initial pixel-art intro implementation. |
+| [#29](https://github.com/mosaiq-hq/mosaic-portfolio/pull/29) | Alireza Arabshahi | Full-width home page hero panorama across themes. |
+| [#30](https://github.com/mosaiq-hq/mosaic-portfolio/pull/30) | Alireza Arabshahi | Bilingual blog foundations and initial post content. |
+| [#31](https://github.com/mosaiq-hq/mosaic-portfolio/pull/31) | Baran Sheikhestani & Alireza Arabshahi | Apartment intro concept, artwork alignment, and transition implementation. |
+| [#34](https://github.com/mosaiq-hq/mosaic-portfolio/pull/34) | Alireza Arabshahi | Markdown article sources, FilmCheck showcase, and delivery tests. |
+| [#35](https://github.com/mosaiq-hq/mosaic-portfolio/pull/35) | Baran Sheikhestani | Command palette search, shortcuts, navigation, and theme/language controls. |
+| [#39](https://github.com/mosaiq-hq/mosaic-portfolio/pull/39) | Alireza Arabshahi | Branding polish and mobile intro adjustments. |
+| [#40](https://github.com/mosaiq-hq/mosaic-portfolio/pull/40) | Baran Sheikhestani | Team availability data, URL filter, and related tests. |
+| [#41](https://github.com/mosaiq-hq/mosaic-portfolio/pull/41) | Baran Sheikhestani | Intro QA fixes and compatibility refinements. |
+| [#42](https://github.com/mosaiq-hq/mosaic-portfolio/pull/42) | Alireza Arabshahi | Availability badges on team cards and résumés plus filter UI. |
+| [#44](https://github.com/mosaiq-hq/mosaic-portfolio/pull/44) | Alireza Arabshahi | Theme-specific intro videos and posters, featured home articles, Persian search normalization, and CI format checks. |
+| [#45](https://github.com/mosaiq-hq/mosaic-portfolio/pull/45) | Baran Sheikhestani | Printable résumé styles and controls alongside PDF downloads. |
+| [#49](https://github.com/mosaiq-hq/mosaic-portfolio/pull/49) | Baran Sheikhestani | Responsive artwork and layouts, motion polish, asset loading/layout stability, and localized metadata. |
+| [#50](https://github.com/mosaiq-hq/mosaic-portfolio/pull/50) | Alireza Arabshahi | Bilingual article and illustration updates, About artwork, responsive nav/footer, project search hint, intro curtain simplification, and docs updates. |
 
 * **Articles:** Alireza authored the bootcamp, two-person team, and intro animation articles; Baran authored the color palette and design-to-code articles. Bylines link to each author’s résumé.
-* **Closed PR note:** [PR #23](https://github.com/mosaiq-hq/mosaic-portfolio/pull/23) was closed after its filter validation and README updates were merged via [PR #24](https://github.com/mosaiq-hq/mosaic-portfolio/pull/24).
-
-### Recent pull requests
-
-| PR | Contributor | Status | Summary |
-| --- | --- | --- | --- |
-| [#44](https://github.com/mosaiq-hq/mosaic-portfolio/pull/44) | Alireza Arabshahi | Merged | Theme-specific intro videos and posters, featured home articles, Persian search normalization, and CI format checks. |
-| [#45](https://github.com/mosaiq-hq/mosaic-portfolio/pull/45) | Baran Sheikhestani | Merged | Printable résumé styles and controls alongside PDF downloads. |
-| [#49](https://github.com/mosaiq-hq/mosaic-portfolio/pull/49) | Baran Sheikhestani | Merged | Responsive artwork and layouts, motion polish, asset loading/layout stability, and localized metadata. |
-| [#50](https://github.com/mosaiq-hq/mosaic-portfolio/pull/50) | Alireza Arabshahi | Merged | Bilingual article and illustration updates, About artwork, responsive nav/footer, project search hint, intro curtain simplification, and docs updates. |
 
 See [AI-USAGE.md](AI-USAGE.md) for AI-assisted changes and verification notes.
