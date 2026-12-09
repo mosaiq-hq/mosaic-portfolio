@@ -117,12 +117,12 @@ a {
       transition-property: color, transform;
     }
 
-    :where(a:any-link[data-link-motion]:hover) {
+    :where(a:any-link[data-link-motion]:not([data-color] *):hover) {
       transform: translateY(-3px);
     }
 
     /* Keep hover stable at the link's original lower edge. */
-    :where(a:any-link[data-link-motion]:hover)::after {
+    :where(a:any-link[data-link-motion]:not([data-color] *):hover)::after {
       content: '';
       position: absolute;
       inset: 100% 0 auto;

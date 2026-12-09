@@ -137,6 +137,7 @@
 }
 
 .home .visualCard,
+.about,
 .projectGrid {
   --card-padding: var(--space-4);
 }
@@ -186,21 +187,34 @@
   font-size: clamp(var(--font-size-lg), 4vw, var(--font-size-xl));
 }
 
-.about {
-  align-content: space-between;
-}
-
 .aboutCopy {
   display: grid;
   justify-items: start;
   gap: var(--space-3);
 }
 
-.about > img {
+.aboutArt {
+  inline-size: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+}
+
+.aboutArt img {
   display: block;
-  inline-size: min(100%, 15rem);
+  inline-size: 100%;
   block-size: auto;
-  justify-self: center;
+  transform: scale(1.38);
+}
+
+@media (width > 56rem) {
+  .about {
+    grid-template-rows: 1fr auto 1fr;
+  }
+
+  .aboutArt {
+    inline-size: min(100%, 7rem);
+    place-self: center;
+  }
 }
 
 .closingGrid {
@@ -284,41 +298,9 @@
 
   .about {
     grid-column: 1 / -1;
-  }
-}
-
-@media (40rem <= width <= 56rem) {
-  .about {
-    grid-template:
-      'top copy' auto
-      'bottom copy' auto / minmax(0, 2fr) minmax(0, 3fr);
-    align-content: center;
-    column-gap: var(--space-6);
-  }
-
-  .aboutCopy {
-    grid-area: copy;
-    align-self: center;
-  }
-
-  .about > img:first-child {
-    grid-area: top;
-    align-self: end;
-  }
-
-  .about > img:last-child {
-    grid-area: bottom;
-    align-self: start;
-  }
-}
-
-@media (width < 40rem) {
-  .about {
-    gap: var(--space-2);
-  }
-
-  .about > img {
-    inline-size: min(100%, 12rem);
+    grid-template-columns: min(32%, 15rem) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-4);
   }
 }
 

@@ -2,27 +2,14 @@ import { Link } from '@tanstack/react-router'
 import logo from '../../assets/brand/mosaic-logo.svg'
 import wave from '../../assets/decorations/footer-bottom-wave.webp'
 import waveSmall from '../../assets/decorations/footer-bottom-wave-960.webp'
-import homeIcon from '../../assets/decorations/footer-icon-home.webp?no-inline'
-import teamIcon from '../../assets/decorations/footer-icon-team.webp?no-inline'
-import projectsIcon from '../../assets/decorations/footer-icon-projects.webp?no-inline'
-import blogIcon from '../../assets/decorations/footer-icon-blog.webp?no-inline'
-import repositoryIcon from '../../assets/decorations/footer-icon-repository.webp?no-inline'
 import { useLanguage } from '../../context/language'
 import { mosaicProjectSlug } from '../../data/projects'
 import { getProject } from '../../lib/relations'
 import { MemberContacts } from '../ui/MemberContacts'
-import sharedStyles from '../../styles/shared.module.css'
 import styles from './Footer.module.css'
 import { navigation } from './navigation'
 
 const repositoryUrl = getProject(mosaicProjectSlug)?.repositoryUrl
-
-const navigationIcons = {
-  '/': homeIcon,
-  '/team': teamIcon,
-  '/projects': projectsIcon,
-  '/blog': blogIcon,
-}
 
 const copy = {
   en: {
@@ -47,7 +34,7 @@ const copy = {
   },
 }
 
-export function Footer() {
+export function Footer({ showWave }: { showWave: boolean }) {
   const { language } = useLanguage()
   const text = copy[language]
   const year = new Intl.NumberFormat(language, { useGrouping: false }).format(
@@ -77,14 +64,6 @@ export function Footer() {
                     to={to}
                     activeOptions={{ exact: true, includeSearch: false }}
                   >
-                    <img
-                      className={sharedStyles.decorativeIcon}
-                      src={navigationIcons[to]}
-                      width="64"
-                      height="64"
-                      alt=""
-                      loading="lazy"
-                    />
                     {label[language]}
                   </Link>
                 </li>
@@ -94,21 +73,14 @@ export function Footer() {
 
           <div>
             <h2>{text.connect}</h2>
-            <MemberContacts colorful />
+            <MemberContacts />
             {repositoryUrl && (
               <a
                 data-link-motion
+                data-social-icon="github"
                 className={styles.repository}
                 href={repositoryUrl}
               >
-                <img
-                  className={sharedStyles.decorativeIcon}
-                  src={repositoryIcon}
-                  width="64"
-                  height="64"
-                  alt=""
-                  loading="lazy"
-                />
                 {text.repository}
               </a>
             )}
@@ -122,17 +94,19 @@ export function Footer() {
           <small>{text.attribution}</small>
         </div>
       </div>
-      <div className={styles.wave}>
-        <img
-          src={wave}
-          srcSet={`${waveSmall} 960w, ${wave} 1600w`}
-          sizes="100vw"
-          width="1600"
-          height="533"
-          alt=""
-          loading="lazy"
-        />
-      </div>
+      {showWave && (
+        <div className={styles.wave}>
+          <img
+            src={wave}
+            srcSet={`${waveSmall} 960w, ${wave} 1600w`}
+            sizes="100vw"
+            width="1600"
+            height="533"
+            alt=""
+            loading="lazy"
+          />
+        </div>
+      )}
     </footer>
   )
 }

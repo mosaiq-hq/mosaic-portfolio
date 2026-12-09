@@ -3,10 +3,8 @@ import { useLayoutEffect, useRef } from 'react'
 import contactLeaves from '../assets/decorations/contact-leaves.webp'
 import contactLeavesSmall from '../assets/decorations/contact-leaves-144.webp?no-inline'
 import contactSunburst from '../assets/decorations/contact-sunburst.webp'
-import aboutBottom from '../assets/decorations/about-mosaic-bottom.webp'
-import aboutBottomSmall from '../assets/decorations/about-mosaic-bottom-400.webp'
-import aboutTop from '../assets/decorations/about-mosaic-top.webp'
-import aboutTopSmall from '../assets/decorations/about-mosaic-top-400.webp'
+import aboutMosaic from '../assets/decorations/about-mosaic.webp'
+import aboutMosaicSmall from '../assets/decorations/about-mosaic-352.webp'
 import darkHeroImage from '../assets/illustrations/hero-panorama-dark.webp'
 import darkMobileHeroImage from '../assets/illustrations/hero-panorama-dark-mobile.webp'
 import heroImage from '../assets/illustrations/hero-panorama.webp'
@@ -156,15 +154,17 @@ function HomePage() {
               color="midnight"
               className={`${styles.feature} ${styles.about}`}
             >
-              <img
-                src={aboutTop}
-                srcSet={`${aboutTopSmall} 400w, ${aboutTop} 600w`}
-                sizes="(min-width: 40rem) 15rem, 12rem"
-                width="600"
-                height="251"
-                alt=""
-                loading="lazy"
-              />
+              <div className={styles.aboutArt}>
+                <img
+                  src={aboutMosaic}
+                  srcSet={`${aboutMosaicSmall} 352w, ${aboutMosaic} 672w`}
+                  sizes="(width > 56rem) 7rem, min(30vw, 15rem)"
+                  width="672"
+                  height="672"
+                  alt=""
+                  loading="lazy"
+                />
+              </div>
               <div className={styles.aboutCopy}>
                 <h3>{text.about}</h3>
                 <p>{text.aboutText}</p>
@@ -172,15 +172,6 @@ function HomePage() {
                   {text.meetTeam}
                 </Link>
               </div>
-              <img
-                src={aboutBottom}
-                srcSet={`${aboutBottomSmall} 400w, ${aboutBottom} 600w`}
-                sizes="(min-width: 40rem) 15rem, 12rem"
-                width="600"
-                height="250"
-                alt=""
-                loading="lazy"
-              />
             </Card>
           </div>
         </section>

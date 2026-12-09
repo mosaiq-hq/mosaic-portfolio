@@ -4,7 +4,7 @@
 
 @media (width < 48rem) {
   .hero .art {
-    inline-size: min(80%, 16rem);
+    inline-size: min(100%, 8rem);
   }
 }
 

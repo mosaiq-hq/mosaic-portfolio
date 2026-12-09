@@ -21,7 +21,7 @@ function RootLayout() {
       <main>
         <Outlet />
       </main>
-      <Footer />
+      <Footer showWave={pathname === '/'} />
       {playIntro && <PortfolioIntro />}
     </>
   )
