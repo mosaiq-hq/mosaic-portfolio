@@ -4,25 +4,24 @@ import { Card } from '../../components/ui/Card'
 import { useLanguage } from '../../context/language'
 import { publishedPosts } from '../../lib/relations'
 import { usePageTitle } from '../../hooks/usePageTitle'
-import type { CardColor } from '../../data/types'
 import sharedStyles from '../../styles/shared.module.css'
 import styles from './BlogPage.module.css'
-
-const colors: readonly CardColor[] = ['darkGreen', 'berry', 'pink', 'marigold', 'champagne', 'orange']
 
 const copy = {
   en: {
     pageTitle: 'Blog',
     eyebrow: 'THE MOSAIC JOURNAL',
     heading: 'Ideas, Lessons & Stories.',
-    description: 'Thoughts, technical decisions, and lessons from our development journey.',
+    description:
+      'Thoughts, technical decisions, and lessons from our development journey.',
     published: 'Published articles',
   },
   fa: {
     pageTitle: 'وبلاگ',
     eyebrow: 'مجله موزاییک',
     heading: 'ایده‌ها، آموخته‌ها و داستان‌ها',
-    description: 'مجموعه‌ای از ایده‌ها، تصمیم‌های فنی و آموخته‌های ما در مسیر توسعه نرم‌افزار.',
+    description:
+      'مجموعه‌ای از ایده‌ها، تصمیم‌های فنی و آموخته‌های ما در مسیر توسعه نرم‌افزار.',
     published: 'مقاله‌های منتشرشده',
   },
 }
@@ -45,11 +44,13 @@ function BlogPage() {
       </Card>
 
       <section aria-labelledby="published-articles">
-        <h2 id="published-articles" className={styles.publishedTitle}>{text.published}</h2>
+        <h2 id="published-articles" className={styles.publishedTitle}>
+          {text.published}
+        </h2>
         <ul className={styles.grid} role="list">
-          {publishedPosts.map((post, index) => (
+          {publishedPosts.map((post) => (
             <li key={post.slug}>
-              <PostCard post={post} color={colors[index % colors.length]} />
+              <PostCard post={post} color={post.color} />
             </li>
           ))}
         </ul>

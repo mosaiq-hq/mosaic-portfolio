@@ -6,6 +6,7 @@ test('sorts featured posts first and then newest first without changing the inpu
   const text = { fa: 'نوشته', en: 'Article' }
   const article = {
     status: 'published',
+    color: 'midnight',
     title: text,
     summary: text,
     body: text,
@@ -19,6 +20,10 @@ test('sorts featured posts first and then newest first without changing the inpu
     { ...article, slug: 'featured', publishedAt: '2026-01-01', featured: true },
   ]
 
-  expect(sortPosts(list).map((post) => post.slug)).toEqual(['featured', 'newer', 'older'])
+  expect(sortPosts(list).map((post) => post.slug)).toEqual([
+    'featured',
+    'newer',
+    'older',
+  ])
   expect(list.map((post) => post.slug)).toEqual(['older', 'newer', 'featured'])
 })

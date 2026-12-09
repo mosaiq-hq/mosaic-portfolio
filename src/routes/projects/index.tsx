@@ -3,19 +3,24 @@ import { useRef } from 'react'
 import { Card } from '../../components/ui/Card'
 import { ProjectCard } from '../../components/ui/ProjectCard'
 import { useLanguage } from '../../context/language'
-import { projectMembers, projectTags, validateProjectFilters } from '../../lib/projectFilters'
+import {
+  projectMembers,
+  projectTags,
+  validateProjectFilters,
+} from '../../lib/projectFilters'
+import { localeFromLanguage } from '../../lib/localeFromLanguage'
 import { useProjectFilters } from '../../hooks/useProjectFilters'
 import { usePageTitle } from '../../hooks/usePageTitle'
 import sharedStyles from '../../styles/shared.module.css'
 import styles from './ProjectsPage.module.css'
-
 
 const copy = {
   en: {
     pageTitle: 'Projects',
     eyebrow: 'THE THINGS WE BUILD',
     heading: 'Our Projects.',
-    description: "From individual ideas to collaborative experiences. Explore what we've built along the way.",
+    description:
+      "From individual ideas to collaborative experiences. Explore what we've built along the way.",
     search: 'Search projects',
     member: 'Team member',
     allMembers: 'All members',
@@ -32,7 +37,8 @@ const copy = {
     pageTitle: 'پروژه‌ها',
     eyebrow: 'آنچه می‌سازیم',
     heading: 'پروژه‌های ما',
-    description: 'از ایده‌های فردی تا تجربه‌های مشترک؛ با پروژه‌هایی که در این مسیر ساخته‌ایم آشنا شوید.',
+    description:
+      'از ایده‌های فردی تا تجربه‌های مشترک؛ با پروژه‌هایی که در این مسیر ساخته‌ایم آشنا شوید.',
     search: 'جست‌وجوی پروژه‌ها',
     member: 'عضو تیم',
     allMembers: 'همهٔ اعضا',
@@ -55,12 +61,15 @@ export const Route = createFileRoute('/projects/')({
 function ProjectsPage() {
   const { language } = useLanguage()
   const { filters, results, onChange, onClear } = useProjectFilters()
-  const returnFilters = validateProjectFilters(filters)
+  const { q, member, tag } = filters
+  const returnFilters = { q, member, tag }
   const searchInput = useRef<HTMLInputElement>(null)
   const text = copy[language]
   usePageTitle(text.pageTitle)
   const count = results.length
-  const resultCount = new Intl.NumberFormat(language === 'fa' ? 'fa-IR' : 'en').format(count)
+  const resultCount = new Intl.NumberFormat(
+    localeFromLanguage(language),
+  ).format(count)
 
   function clearFromEmptyState() {
     searchInput.current?.focus()
@@ -76,28 +85,45 @@ function ProjectsPage() {
       </Card>
 
       <Card className={styles.filters}>
-        <form role="search" aria-label={text.search} onSubmit={(event) => event.preventDefault()}>
+        <form
+          role="search"
+          aria-label={text.search}
+          onSubmit={(event) => event.preventDefault()}
+        >
           <label>
             {text.search}
             <input
               ref={searchInput}
               type="search"
               value={filters.q ?? ''}
-              onChange={(event) => void onChange({ q: event.currentTarget.value })}
+              onChange={(event) =>
+                void onChange({ q: event.currentTarget.value })
+              }
             />
           </label>
           <label>
             {text.member}
             <select
               value={filters.member ?? ''}
-              onChange={(event) => void onChange({ member: event.currentTarget.value || undefined })}
+              onChange={(event) =>
+                void onChange({
+                  member: event.currentTarget.value || undefined,
+                })
+              }
             >
               <option value="">{text.allMembers}</option>
-              {filters.member && !projectMembers.some((member) => member.slug === filters.member) && (
-                <option value={filters.member} disabled>{text.unavailable}</option>
-              )}
+              {filters.member &&
+                !projectMembers.some(
+                  (member) => member.slug === filters.member,
+                ) && (
+                  <option value={filters.member} disabled>
+                    {text.unavailable}
+                  </option>
+                )}
               {projectMembers.map((member) => (
-                <option key={member.slug} value={member.slug}>{member.name[language]}</option>
+                <option key={member.slug} value={member.slug}>
+                  {member.name[language]}
+                </option>
               ))}
             </select>
           </label>
@@ -105,16 +131,28 @@ function ProjectsPage() {
             {text.tag}
             <select
               value={filters.tag ?? ''}
-              onChange={(event) => void onChange({ tag: event.currentTarget.value || undefined })}
+              onChange={(event) =>
+                void onChange({ tag: event.currentTarget.value || undefined })
+              }
             >
               <option value="">{text.allTags}</option>
               {filters.tag && !projectTags.includes(filters.tag) && (
-                <option value={filters.tag} disabled>{text.unavailable}</option>
+                <option value={filters.tag} disabled>
+                  {text.unavailable}
+                </option>
               )}
-              {projectTags.map((tag) => <option key={tag} value={tag} lang="en">{tag}</option>)}
+              {projectTags.map((tag) => (
+                <option key={tag} value={tag} lang="en">
+                  {tag}
+                </option>
+              ))}
             </select>
           </label>
-          <button type="button" className={`${sharedStyles.button} ${styles.clear}`} onClick={() => void onClear()}>
+          <button
+            type="button"
+            className={`${sharedStyles.button} ${styles.clear}`}
+            onClick={() => void onClear()}
+          >
             {text.clear}
           </button>
         </form>
@@ -128,7 +166,11 @@ function ProjectsPage() {
           <ul className={styles.grid} role="list">
             {results.map((project) => (
               <li key={project.slug}>
-                <ProjectCard project={project} returnFilters={returnFilters} showContributors />
+                <ProjectCard
+                  project={project}
+                  returnFilters={returnFilters}
+                  showContributors
+                />
               </li>
             ))}
           </ul>
@@ -136,7 +178,11 @@ function ProjectsPage() {
           <Card className={styles.empty}>
             <h2>{text.noResults}</h2>
             <p>{text.tryAgain}</p>
-            <button type="button" className={`${sharedStyles.button} ${styles.clear}`} onClick={clearFromEmptyState}>
+            <button
+              type="button"
+              className={`${sharedStyles.button} ${styles.clear}`}
+              onClick={clearFromEmptyState}
+            >
               {text.clear}
             </button>
           </Card>

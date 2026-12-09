@@ -20,7 +20,10 @@ const copy = {
 }
 
 export function MemberCard({
-  member, compact = false, headingLevel = 3, className,
+  member,
+  compact = false,
+  headingLevel = 3,
+  className,
 }: MemberCardProps) {
   const { language } = useLanguage()
   const text = copy[language]
@@ -30,23 +33,58 @@ export function MemberCard({
   const skills = compact ? [] : member.skills.slice(0, 8)
   const contact = compact ? undefined : member.contact
   const NameHeading = headingLevel === 2 ? 'h2' : 'h3'
+  const portraitSizes = compact
+    ? '(max-width: 56rem) 40vw, min(30vw, 22rem)'
+    : 'auto, (min-width: 48rem) 50vw, 100vw'
 
   return (
-    <Card color={color} className={className ? `${styles.card} ${className}` : styles.card}>
-      {portrait && <img data-member-portrait={slug} className={styles.portrait} src={portrait.src} alt={portrait.alt[language]} />}
-      <NameHeading className={styles.name}><bdi>{name}</bdi></NameHeading>
+    <Card
+      color={color}
+      className={className ? `${styles.card} ${className}` : styles.card}
+    >
+      {portrait && (
+        <img
+          data-member-portrait={slug}
+          className={styles.portrait}
+          src={portrait.src}
+          srcSet={
+            portrait.smallSrc
+              ? `${portrait.smallSrc} 400w, ${portrait.src} 1000w`
+              : undefined
+          }
+          sizes={portrait.smallSrc ? portraitSizes : undefined}
+          alt={portrait.alt[language]}
+          loading={compact ? 'eager' : 'lazy'}
+        />
+      )}
+      <NameHeading className={styles.name}>
+        <bdi>{name}</bdi>
+      </NameHeading>
       {role && <p className={styles.role}>{role}</p>}
       {!compact && <p>{member.bio[language]}</p>}
       <TagList items={skills} />
       <div className={styles.actions}>
-        <Link className={`${sharedStyles.button} ${styles.resume}`} to="/team/$slug" params={{ slug }} aria-label={`${text.resume} · ${name}`}>
+        <Link
+          className={`${sharedStyles.button} ${styles.resume}`}
+          to="/team/$slug"
+          params={{ slug }}
+          aria-label={`${text.resume} · ${name}`}
+        >
           {text.resume}
         </Link>
         {!compact && <MemberAvailability available={member.available} />}
         {(contact?.githubUrl || contact?.linkedinUrl) && (
           <div className={styles.socialLinks}>
-            {contact.githubUrl && <a href={contact.githubUrl}><bdi lang="en">GitHub</bdi></a>}
-            {contact.linkedinUrl && <a href={contact.linkedinUrl}><bdi lang="en">LinkedIn</bdi></a>}
+            {contact.githubUrl && (
+              <a href={contact.githubUrl}>
+                <bdi lang="en">GitHub</bdi>
+              </a>
+            )}
+            {contact.linkedinUrl && (
+              <a href={contact.linkedinUrl}>
+                <bdi lang="en">LinkedIn</bdi>
+              </a>
+            )}
           </div>
         )}
       </div>

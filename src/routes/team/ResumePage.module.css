@@ -18,7 +18,8 @@
 }
 
 .card h2,
-.projects h2 {
+.projects h2,
+.articles h2 {
   margin-block-start: 0;
   margin-block-end: var(--space-4);
   font-size: clamp(1.4rem, 2.6vw, var(--font-size-xl));
@@ -130,10 +131,14 @@
 
 .related {
   --card-padding: var(--space-4);
+  --compact-post-cover-size: 8rem;
 
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-  gap: var(--space-4);
+  gap: var(--space-3);
+}
+
+.articles .related > [data-color] {
+  align-items: center;
 }
 
 .languages {
@@ -219,7 +224,8 @@
   }
 
   .page :is(.back, .download, .print, .portrait),
-  .page :is(.projectGrid, .related) :is(img, a),
+  .page .projectGrid :is(img, a),
+  .page .related img,
   .resumeActions [aria-hidden='true'] {
     display: none;
   }
@@ -239,7 +245,8 @@
   }
 
   .card h2,
-  .projects h2 {
+  .projects h2,
+  .articles h2 {
     margin-block-end: 4pt;
     padding-block-end: 2pt;
     border-block-end: 1px solid #bbb;
@@ -280,6 +287,15 @@
   .projectGrid,
   .related {
     display: block;
+  }
+
+  .related {
+    --card-padding: 0;
+    --compact-post-gap: 2pt;
+  }
+
+  .related h3 a {
+    text-decoration: underline;
   }
 
   .related p {

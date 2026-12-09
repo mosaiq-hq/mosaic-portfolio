@@ -28,8 +28,17 @@ export type Member = {
   role: Localized
   bio: Localized
   skills: readonly string[]
-  education: readonly { title: Localized; institution: Localized; period: Localized }[]
-  experience: readonly { title: Localized; organization: Localized; period: Localized; responsibilities?: readonly Localized[] }[]
+  education: readonly {
+    title: Localized
+    institution: Localized
+    period: Localized
+  }[]
+  experience: readonly {
+    title: Localized
+    organization: Localized
+    period: Localized
+    responsibilities?: readonly Localized[]
+  }[]
   languages?: readonly { name: Localized; level: Localized }[]
   ielts?: { overallBand: number; date: string }
   contact?: {
@@ -37,7 +46,7 @@ export type Member = {
     githubUrl?: string
     linkedinUrl?: string
   }
-  portrait?: Picture
+  portrait?: Picture & { smallSrc?: string }
   resumePdfUrl?: string
 }
 
@@ -63,13 +72,23 @@ export type Project = {
 
 export type ProjectFilters = { q?: string; member?: string; tag?: string }
 
+export type ArticleImage = {
+  src: string
+  width: number
+  height: number
+  compact?: boolean
+}
+
 export type Post = {
+  color: CardColor
   status: 'draft' | 'published'
   featured?: boolean
+  featuredOnHome?: boolean
   slug: string
   title: Localized
   summary: Localized
   body: Localized
+  bodyImages?: Readonly<Record<string, ArticleImage>>
   cover?: Picture
   authorSlug: string
   /** Publication date in YYYY-MM-DD format. */
