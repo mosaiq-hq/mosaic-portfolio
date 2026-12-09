@@ -3,6 +3,7 @@ import { useId, useRef, useState } from 'react'
 import logoMarkup from '../../assets/brand/mosaic-logo.svg?raw'
 import { useLanguage } from '../../context/language'
 import { useTheme } from '../../context/theme'
+import { themeLabels } from '../../lib/commandPalette'
 import { CommandPalette } from './CommandPalette'
 import styles from './Header.module.css'
 import { navigation } from './navigation'
@@ -13,8 +14,6 @@ const copy = {
     navigation: 'Main navigation',
     openMenu: 'Open navigation',
     closeMenu: 'Close navigation',
-    light: 'Switch to light theme',
-    dark: 'Switch to dark theme',
     language: 'Language',
     en: 'English',
     fa: 'Persian',
@@ -24,8 +23,6 @@ const copy = {
     navigation: 'ناوبری اصلی',
     openMenu: 'باز کردن منو',
     closeMenu: 'بستن منو',
-    light: 'تغییر به تم روشن',
-    dark: 'تغییر به تم تیره',
     language: 'زبان',
     en: 'انگلیسی',
     fa: 'فارسی',
@@ -80,13 +77,25 @@ export function Header() {
             onClick={() => setMenuOpen((open) => !open)}
           >
             <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d={menuOpen ? 'm6 6 12 12M18 6 6 18' : 'M4 6h16M4 12h16M4 18h16'} />
+              <path
+                d={
+                  menuOpen ? 'm6 6 12 12M18 6 6 18' : 'M4 6h16M4 12h16M4 18h16'
+                }
+              />
             </svg>
           </button>
-          <CommandPalette buttonClassName={styles.iconButton} onNavigate={() => setMenuOpen(false)} />
+          <CommandPalette
+            buttonClassName={styles.iconButton}
+            onNavigate={() => setMenuOpen(false)}
+          />
         </div>
 
-        <nav id={navId} className={styles.nav} data-open={menuOpen} aria-label={text.navigation}>
+        <nav
+          id={navId}
+          className={styles.nav}
+          data-open={menuOpen}
+          aria-label={text.navigation}
+        >
           <ul className={styles.navList} role="list">
             {navigation.map(({ to, label }) => (
               <li key={to}>
@@ -105,7 +114,12 @@ export function Header() {
         </nav>
 
         <div className={styles.controls}>
-          <button type="button" className={styles.iconButton} aria-label={text[nextTheme]} onClick={toggleTheme}>
+          <button
+            type="button"
+            className={styles.iconButton}
+            aria-label={themeLabels[nextTheme][language]}
+            onClick={toggleTheme}
+          >
             <svg viewBox="0 0 24 24" aria-hidden="true">
               {nextTheme === 'dark' ? (
                 <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z" />
@@ -118,7 +132,11 @@ export function Header() {
             </svg>
           </button>
 
-          <div className={styles.languages} role="group" aria-label={text.language}>
+          <div
+            className={styles.languages}
+            role="group"
+            aria-label={text.language}
+          >
             {(['en', 'fa'] as const).map((option) => (
               <button
                 key={option}

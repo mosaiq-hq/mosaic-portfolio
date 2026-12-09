@@ -11,29 +11,31 @@ import { TagList } from './TagList'
 interface PostCardProps {
   post: Post
   color?: CardColor
-  showAuthor?: boolean
+  compact?: boolean
 }
 
-const copy = {
-  en: { read: 'Read article' },
-  fa: { read: 'خواندن مقاله' },
-}
-
-export function PostCard({ post, color, showAuthor = true }: PostCardProps) {
+export function PostCard({ post, color, compact = false }: PostCardProps) {
   const { language } = useLanguage()
-  const text = copy[language]
-  const title = post.title[language]
   const { slug, cover } = post
-  const author = showAuthor && getMember(post.authorSlug)
+  const author = getMember(post.authorSlug)
 
   return (
-    <Card color={color} className={styles.card}>
+    <Card
+      color={color}
+      className={compact ? `${styles.card} ${styles.compact}` : styles.card}
+    >
       {cover && (
         <img
           className={styles.cover}
           src={cover.src}
           srcSet={pictureSources(cover)}
-          sizes={cover.height > cover.width ? '(max-width: 48rem) 45vw, 14rem' : 'auto, 50vw'}
+          sizes={
+            compact
+              ? '5rem'
+              : cover.height > cover.width
+                ? '(max-width: 48rem) 45vw, 14rem'
+                : 'auto, 50vw'
+          }
           width={cover.width}
           height={cover.height}
           alt={cover.alt[language]}
@@ -42,23 +44,24 @@ export function PostCard({ post, color, showAuthor = true }: PostCardProps) {
         />
       )}
       <div className={styles.body}>
-        <h3 className={styles.title}>{title}</h3>
+        <h3 className={styles.title}>
+          <Link to="/blog/$slug" params={{ slug }} data-link-motion>
+            {post.title[language]}
+          </Link>
+        </h3>
         <p className={styles.metadata}>
-          {author && <><bdi>{author.name[language]}</bdi><span aria-hidden="true">·</span></>}
-          <time dateTime={post.publishedAt}><bdi>{formatDate(post.publishedAt, language)}</bdi></time>
+          {author && (
+            <>
+              <bdi>{author.name[language]}</bdi>
+              <span aria-hidden="true">·</span>
+            </>
+          )}
+          <time dateTime={post.publishedAt}>
+            <bdi>{formatDate(post.publishedAt, language)}</bdi>
+          </time>
         </p>
         <p className={styles.summary}>{post.summary[language]}</p>
-        <TagList items={post.tags} compact />
-        <Link
-          to="/blog/$slug"
-          params={{ slug }}
-          className={styles.readLink}
-          data-link-motion
-          aria-label={`${text.read} · ${title}`}
-        >
-          {text.read}
-          <span className={styles.arrow} aria-hidden="true">→</span>
-        </Link>
+        {!compact && <TagList items={post.tags} compact />}
       </div>
     </Card>
   )

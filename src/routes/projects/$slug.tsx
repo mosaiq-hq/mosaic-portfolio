@@ -1,4 +1,9 @@
-import { createFileRoute, Link, notFound, useLocation } from '@tanstack/react-router'
+import {
+  createFileRoute,
+  Link,
+  notFound,
+  useLocation,
+} from '@tanstack/react-router'
 import { Card } from '../../components/ui/Card'
 import { TagList } from '../../components/ui/TagList'
 import { useLanguage } from '../../context/language'
@@ -52,13 +57,22 @@ export const Route = createFileRoute('/projects/$slug')({
 function ProjectDetailsPage() {
   const { project, makers } = Route.useLoaderData()
   const { language } = useLanguage()
-  const returnFilters = useLocation({ select: (location) => location.state.projectFilters })
+  const returnFilters = useLocation({
+    select: (location) => location.state.projectFilters,
+  })
   usePageTitle(project.title[language])
   const text = copy[language]
 
   return (
     <div className={`${sharedStyles.page} ${styles.page}`}>
-      <Link to="/projects" search={returnFilters ?? {}} className={styles.back} data-link-motion>{text.back}</Link>
+      <Link
+        to="/projects"
+        search={returnFilters ?? {}}
+        className={styles.back}
+        data-link-motion
+      >
+        {text.back}
+      </Link>
 
       <Card color={project.color} className={`${styles.full} ${styles.hero}`}>
         <div className={styles.intro}>
@@ -68,7 +82,11 @@ function ProjectDetailsPage() {
           {(project.liveUrl || project.repositoryUrl) && (
             <div className={`${sharedStyles.buttonGroup} ${styles.actions}`}>
               {project.liveUrl && <a href={project.liveUrl}>{text.live}</a>}
-              {project.repositoryUrl && <a data-social-icon="github" href={project.repositoryUrl}>{text.source}</a>}
+              {project.repositoryUrl && (
+                <a data-social-icon="github" href={project.repositoryUrl}>
+                  {text.source}
+                </a>
+              )}
             </div>
           )}
         </div>
@@ -108,7 +126,9 @@ function ProjectDetailsPage() {
         <section>
           <h2>{text.achievements}</h2>
           <ul className={styles.achievements}>
-            {project.achievements.map((item) => <li key={item.en}>{item[language]}</li>)}
+            {project.achievements.map((item) => (
+              <li key={item.en}>{item[language]}</li>
+            ))}
           </ul>
         </section>
       </Card>
@@ -132,12 +152,20 @@ function ProjectDetailsPage() {
                       className={styles.portrait}
                       src={maker.portrait.src}
                       alt={maker.portrait.alt[language]}
+                      loading="lazy"
                     />
                   )}
                   <div>
-                    <h3><bdi>{maker.name[language]}</bdi></h3>
+                    <h3>
+                      <bdi>{maker.name[language]}</bdi>
+                    </h3>
                     <p>{maker.role[language]}</p>
-                    <Link data-link-motion to="/team/$slug" params={{ slug: maker.slug }} aria-label={`${text.resume} · ${maker.name[language]}`}>
+                    <Link
+                      data-link-motion
+                      to="/team/$slug"
+                      params={{ slug: maker.slug }}
+                      aria-label={`${text.resume} · ${maker.name[language]}`}
+                    >
                       {text.resume}
                     </Link>
                   </div>

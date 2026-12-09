@@ -1,0 +1,104 @@
+.scene {
+  --zoom-duration: 2.2s;
+  position: fixed;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  max-inline-size: none;
+  max-block-size: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: clip;
+  touch-action: none;
+  overscroll-behavior: contain;
+  background: var(--page-bg);
+}
+
+.scene[data-zoom='true'] {
+  animation: fade-out 400ms ease-out var(--zoom-duration) both;
+}
+
+.scene::backdrop {
+  background: transparent;
+}
+
+:global(html[data-intro='playing']) {
+  overflow: hidden;
+}
+
+.street {
+  position: absolute;
+  inset: 0;
+  direction: ltr;
+  pointer-events: none;
+  transform-origin: calc(50% + var(--x)) calc(50% + var(--y));
+}
+
+.scene[data-zoom='true'] .street {
+  animation: approach var(--zoom-duration) cubic-bezier(0.45, 0.02, 0.23, 1)
+    both;
+}
+
+.building {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: max(100vw, calc(100dvh * var(--ratio)));
+  aspect-ratio: var(--ratio);
+}
+
+.building video {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.room {
+  position: absolute;
+  image-rendering: pixelated;
+  background: left center / calc(942 / 426 * 100%) auto no-repeat;
+}
+
+.room:last-child {
+  background-position: right center;
+}
+
+.skip {
+  position: absolute;
+  inset-inline-end: max(var(--space-6), env(safe-area-inset-right));
+  inset-block-start: max(var(--space-4), env(safe-area-inset-top));
+  padding: var(--space-2) var(--space-4);
+  min-block-size: 44px;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: var(--surface-bg);
+  color: var(--text-primary);
+  font-size: var(--font-size-sm);
+}
+
+@keyframes approach {
+  from {
+    transform: none;
+  }
+  to {
+    transform: translate(calc(-1 * var(--x)), calc(-1 * var(--y)))
+      scale(var(--scale));
+  }
+}
+
+@keyframes fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@media print, (prefers-reduced-motion: reduce) {
+  .scene[open] {
+    display: none;
+  }
+}

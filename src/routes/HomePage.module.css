@@ -2,7 +2,7 @@
   scrollbar-gutter: stable;
 }
 
-@media (prefers-reduced-motion: no-preference) {
+@media (width > 896px) and (prefers-reduced-motion: no-preference) {
   .heroFrame {
     clip-path: inset(0);
     transition: clip-path 360ms cubic-bezier(0.22, 0.8, 0.25, 1);
@@ -211,10 +211,11 @@
   align-content: start;
 }
 
-.articlePreview {
-  --card-padding: var(--space-4);
+.articlePreviews {
+  --card-padding: var(--space-3);
 
-  container: featured-post / inline-size;
+  display: grid;
+  gap: var(--space-2);
   inline-size: 100%;
 }
 

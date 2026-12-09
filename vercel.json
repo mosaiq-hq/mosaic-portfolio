@@ -1,4 +1,6 @@
 {
   "git": { "deploymentEnabled": false },
-  "rewrites": [{ "source": "/((?!robots\\.txt$).*)", "destination": "/index.html" }]
+  "rewrites": [
+    { "source": "/((?!robots\\.txt$).*)", "destination": "/index.html" }
+  ]
 }

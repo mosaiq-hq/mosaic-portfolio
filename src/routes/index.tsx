@@ -39,7 +39,8 @@ const copy = {
     meetTeam: 'Meet the Team',
     team: 'Team and About',
     about: 'About MOSAIC',
-    aboutText: 'MOSAIC is our shared frontend portfolio, bringing together individual projects, collaborative work, and our experiences as developers.',
+    aboutText:
+      'MOSAIC is our shared frontend portfolio, bringing together individual projects, collaborative work, and our experiences as developers.',
     projects: 'Selected Projects',
     allProjects: 'View All Projects',
     journal: 'Our Journal',
@@ -57,7 +58,8 @@ const copy = {
     meetTeam: 'آشنایی با تیم',
     team: 'تیم و دربارهٔ ما',
     about: 'دربارهٔ موزاییک',
-    aboutText: 'موزاییک پورتفولیوی مشترک ماست؛ فضایی برای نمایش پروژه‌های فردی، کارهای تیمی و تجربه‌های ما در مسیر توسعه نرم‌افزار.',
+    aboutText:
+      'موزاییک پورتفولیوی مشترک ماست؛ فضایی برای نمایش پروژه‌های فردی، کارهای تیمی و تجربه‌های ما در مسیر توسعه نرم‌افزار.',
     projects: 'پروژه‌های منتخب',
     allProjects: 'دیدن همهٔ پروژه‌ها',
     journal: 'نوشته‌های ما',
@@ -69,20 +71,31 @@ const copy = {
 }
 
 const selectedProjects = projects.filter((project) => project.featured)
-const [journalPost] = publishedPosts
+const journalPosts = publishedPosts
+  .filter((post) => post.featuredOnHome)
+  .slice(0, 2)
 
 function HomePage() {
   const { language } = useLanguage()
   const { theme } = useTheme()
   const text = copy[language]
+  // RTL mirrors the grid. Reverse the members to match the intro’s fixed left-to-right portraits.
   const homeMembers = language === 'fa' ? [...members].reverse() : members
   const heroFrame = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
     const hero = heroFrame.current
-    if (!hero || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (
+      !hero ||
+      window.matchMedia('(width <= 896px), (prefers-reduced-motion: reduce)')
+        .matches
+    )
+      return
 
     const syncHeroHeight = () => {
-      hero.parentElement?.style.setProperty('--hero-height', `${hero.offsetHeight}px`)
+      hero.parentElement?.style.setProperty(
+        '--hero-height',
+        `${hero.offsetHeight}px`,
+      )
     }
     syncHeroHeight()
     const observer = new ResizeObserver(syncHeroHeight)
@@ -97,13 +110,16 @@ function HomePage() {
         <section className={styles.hero} aria-labelledby="home-hero">
           <div className={`${sharedStyles.page} ${styles.heroContent}`}>
             <h1 id="home-hero">
-              {text.title}{' '}
-              <span>{text.titleEnd}</span>
+              {text.title} <span>{text.titleEnd}</span>
             </h1>
             <p>{text.introduction}</p>
             <div className={`${sharedStyles.buttonGroup} ${styles.actions}`}>
-              <Link to="/projects" className={styles.primaryLink}>{text.exploreProjects}</Link>
-              <Link to="/team" className={styles.secondaryLink}>{text.meetTeam}</Link>
+              <Link to="/projects" className={styles.primaryLink}>
+                {text.exploreProjects}
+              </Link>
+              <Link to="/team" className={styles.secondaryLink}>
+                {text.meetTeam}
+              </Link>
             </div>
           </div>
           <picture>
@@ -124,7 +140,9 @@ function HomePage() {
 
       <div className={`${sharedStyles.page} ${styles.home}`}>
         <section aria-labelledby="home-team">
-          <h2 id="home-team" className={styles.sectionTitle}>{text.team}</h2>
+          <h2 id="home-team" className={styles.sectionTitle}>
+            {text.team}
+          </h2>
           <div className={`${styles.grid} ${styles.teamGrid}`}>
             {homeMembers.map((member) => (
               <MemberCard
@@ -134,7 +152,10 @@ function HomePage() {
                 compact
               />
             ))}
-            <Card color="midnight" className={`${styles.feature} ${styles.about}`}>
+            <Card
+              color="midnight"
+              className={`${styles.feature} ${styles.about}`}
+            >
               <img
                 src={aboutTop}
                 srcSet={`${aboutTopSmall} 400w, ${aboutTop} 600w`}
@@ -147,7 +168,9 @@ function HomePage() {
               <div className={styles.aboutCopy}>
                 <h3>{text.about}</h3>
                 <p>{text.aboutText}</p>
-                <Link data-link-motion to="/team">{text.meetTeam}</Link>
+                <Link data-link-motion to="/team">
+                  {text.meetTeam}
+                </Link>
               </div>
               <img
                 src={aboutBottom}
@@ -164,8 +187,12 @@ function HomePage() {
 
         <section aria-labelledby="home-projects">
           <div className={styles.sectionHeader}>
-            <h2 id="home-projects" className={styles.sectionTitle}>{text.projects}</h2>
-            <Link data-link-motion to="/projects" search={{}}>{text.allProjects}</Link>
+            <h2 id="home-projects" className={styles.sectionTitle}>
+              {text.projects}
+            </h2>
+            <Link data-link-motion to="/projects" search={{}}>
+              {text.allProjects}
+            </Link>
           </div>
           <div className={`${styles.grid} ${styles.projectGrid}`}>
             {selectedProjects.map((project) => (
@@ -178,20 +205,34 @@ function HomePage() {
           <Card color="darkGreen" className={styles.feature}>
             <h2>{text.journal}</h2>
             <p>{text.journalText}</p>
-            <Link data-link-motion to="/blog">{text.visitJournal}</Link>
-            {journalPost && (
-              <div className={styles.articlePreview}>
-                <PostCard post={journalPost} />
+            <Link data-link-motion to="/blog">
+              {text.visitJournal}
+            </Link>
+            {journalPosts.length > 0 && (
+              <div className={styles.articlePreviews}>
+                {journalPosts.map((post) => (
+                  <PostCard key={post.slug} post={post} compact />
+                ))}
               </div>
             )}
           </Card>
-          <Card color="midnight" className={`${styles.feature} ${styles.contact}`}>
+          <Card
+            color="midnight"
+            className={`${styles.feature} ${styles.contact}`}
+          >
             <div className={styles.contactIntro}>
               <div>
                 <h2>{text.contact}</h2>
                 <p>{text.contactText}</p>
               </div>
-              <img className={styles.sunburst} src={contactSunburst} width="128" height="128" alt="" loading="lazy" />
+              <img
+                className={styles.sunburst}
+                src={contactSunburst}
+                width="128"
+                height="128"
+                alt=""
+                loading="lazy"
+              />
             </div>
             <MemberContacts />
             <img

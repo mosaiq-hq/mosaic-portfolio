@@ -2,6 +2,7 @@ import { Link } from '@tanstack/react-router'
 import { useLanguage } from '../../context/language'
 import { pictureSources } from '../../lib/pictureSources'
 import { membersOf } from '../../lib/relations'
+import { localeFromLanguage } from '../../lib/localeFromLanguage'
 import type { Project, ProjectFilters } from '../../data/types'
 import { Card } from './Card'
 import { TagList } from './TagList'
@@ -20,7 +21,10 @@ const copy = {
 }
 
 export function ProjectCard({
-  project, compact = false, showContributors = false, returnFilters,
+  project,
+  compact = false,
+  showContributors = false,
+  returnFilters,
 }: ProjectCardProps) {
   const { language } = useLanguage()
   const text = copy[language]
@@ -50,7 +54,10 @@ export function ProjectCard({
       {!compact && <TagList items={tools} compact />}
       {contributorNames.length > 0 && (
         <p className={styles.contributors}>
-          {text.contributors}: {new Intl.ListFormat(language === 'fa' ? 'fa-IR' : 'en').format(contributorNames)}
+          {text.contributors}:{' '}
+          {new Intl.ListFormat(localeFromLanguage(language)).format(
+            contributorNames,
+          )}
         </p>
       )}
       <Link

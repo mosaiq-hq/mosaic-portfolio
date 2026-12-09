@@ -23,7 +23,7 @@ test.each([
       </ThemeContext.Provider>,
     )
     expect(markup.includes('<dialog')).toBe(play)
-    if (play) expect(markup).toContain('data-ready="false"')
+    if (play) expect(markup).toContain('data-zoom="false"')
     if (!play) expect(markup).toBe('')
   },
 )

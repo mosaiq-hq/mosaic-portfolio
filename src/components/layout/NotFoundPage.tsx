@@ -11,7 +11,8 @@ const copy = {
   en: {
     error: '404: Page not found.',
     heading: 'A missing piece.',
-    description: "Looks like this piece of the mosaic is missing. Let's get you back on track.",
+    description:
+      "Looks like this piece of the mosaic is missing. Let's get you back on track.",
     actions: 'Find your way back',
     home: 'Back to Home',
     projects: 'Explore Projects',
@@ -19,7 +20,8 @@ const copy = {
   fa: {
     error: '۴۰۴: صفحه پیدا نشد.',
     heading: 'یک قطعه گمشده.',
-    description: 'به نظر می‌رسد این قطعه از موزاییک گم شده است. بیا دوباره مسیرمان را پیدا کنیم.',
+    description:
+      'به نظر می‌رسد این قطعه از موزاییک گم شده است. بیا دوباره مسیرمان را پیدا کنیم.',
     actions: 'پیوندهای بازگشت',
     home: 'بازگشت به خانه',
     projects: 'مشاهده پروژه‌ها',
@@ -43,11 +45,21 @@ export function NotFoundPage() {
         height={dark ? 596 : 595}
         dir="ltr"
       />
-      <h1><span className={styles.visuallyHidden}>{text.error} </span>{text.heading}</h1>
+      <h1>
+        <span className={styles.visuallyHidden}>{text.error} </span>
+        {text.heading}
+      </h1>
       <p>{text.description}</p>
-      <nav aria-label={text.actions} className={`${sharedStyles.buttonGroup} ${styles.actions}`}>
-        <Link to="/" className={styles.primary}>{text.home}</Link>
-        <Link to="/projects" search={{}}>{text.projects}</Link>
+      <nav
+        aria-label={text.actions}
+        className={`${sharedStyles.buttonGroup} ${styles.actions}`}
+      >
+        <Link to="/" className={styles.primary}>
+          {text.home}
+        </Link>
+        <Link to="/projects" search={{}}>
+          {text.projects}
+        </Link>
       </nav>
     </div>
   )

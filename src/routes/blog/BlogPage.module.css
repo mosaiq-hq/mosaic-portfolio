@@ -43,6 +43,8 @@
   }
 
   .grid > :first-child {
+    --post-cover-min-height: 19rem;
+
     grid-column: span 2;
   }
 }
@@ -59,6 +61,8 @@
   }
 
   .grid > :nth-child(2) {
+    --post-cover-ratio: 1;
+
     grid-row: span 2;
   }
 

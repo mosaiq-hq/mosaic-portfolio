@@ -1,13 +1,16 @@
 import { expect, test } from 'vitest'
 import { loadArticleText } from '../lib/articleText'
-import { sampleMember, samplePost } from './fixtures'
+import { sampleMember, samplePost } from '../test/fixtures'
 import { members } from './members'
 import { posts } from './posts'
 import { projects } from './projects'
 
-test.each([...members, sampleMember])('provides boolean availability for $slug', ({ available }) => {
-  expect(typeof available).toBe('boolean')
-})
+test.each([...members, sampleMember])(
+  'provides boolean availability for $slug',
+  ({ available }) => {
+    expect(typeof available).toBe('boolean')
+  },
+)
 
 test('project contributors and post authors resolve to members', () => {
   expect(members.length).toBeGreaterThan(0)
@@ -24,25 +27,30 @@ test('project contributors and post authors resolve to members', () => {
 
 test('keeps the sample author and article out of public data', () => {
   expect(posts.some((post) => post.slug === samplePost.slug)).toBe(false)
-  expect(members.some((member) => member.slug === sampleMember.slug)).toBe(false)
+  expect(members.some((member) => member.slug === sampleMember.slug)).toBe(
+    false,
+  )
 })
 
-test('provides at least four published articles with every member represented and at most one featured', () => {
+test('provides at least three published articles with every member represented and at most one featured', () => {
   const published = posts.filter((post) => post.status === 'published')
   const authors = new Set(published.map((post) => post.authorSlug))
 
-  expect(published.length).toBeGreaterThanOrEqual(4)
+  expect(published.length).toBeGreaterThanOrEqual(3)
   expect(authors).toEqual(new Set(members.map((member) => member.slug)))
-  expect(published.filter((post) => post.featured).length).toBeLessThanOrEqual(1)
+  expect(published.filter((post) => post.featured).length).toBeLessThanOrEqual(
+    1,
+  )
 })
 
 test.each(posts.filter((post) => post.status === 'published'))(
-  'provides nonempty article text in both languages for $slug',
+  'provides article text in both languages without placeholder copy for $slug',
   async ({ slug }) => {
     const body = await loadArticleText(slug)
-    for (const text of [body.fa, body.en]) {
-      expect(text.trim()).not.toBe('')
-    }
+    expect(body.fa.trim()).not.toBe('')
+    expect(body.en.trim()).not.toBe('')
+    expect(body.fa).not.toContain('متن کامل مقاله به‌زودی اضافه می‌شود')
+    expect(body.en).not.toContain('The full article will be added soon')
   },
 )
 
@@ -105,6 +113,8 @@ test('provides a résumé PDF URL for every member', () => {
 test('uses valid YYYY-MM-DD publication dates for every post', () => {
   for (const { slug, publishedAt } of posts) {
     expect(publishedAt, slug).toMatch(/^\d{4}-\d{2}-\d{2}$/)
-    expect(new Date(publishedAt).toISOString().slice(0, 10), slug).toBe(publishedAt)
+    expect(new Date(publishedAt).toISOString().slice(0, 10), slug).toBe(
+      publishedAt,
+    )
   }
 })

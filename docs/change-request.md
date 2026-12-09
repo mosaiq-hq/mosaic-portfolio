@@ -33,8 +33,8 @@
 ```typescript
 export type Member = {
   // ...the fields you already have
-  available: boolean;
-};
+  available: boolean
+}
 ```
 
 اگر نوع داده‌تان شکل دیگری دارد، همان را گسترش دهید. مهم این است که **یک منبع داده** باشد و هر سه بخش از همان بخوانند.

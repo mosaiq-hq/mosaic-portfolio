@@ -8,7 +8,9 @@ export function usePageTitle(title: string, description?: string) {
   useEffect(() => {
     if (!description) return
 
-    const meta = document.querySelector<HTMLMetaElement>('meta[name="description"]')
+    const meta = document.querySelector<HTMLMetaElement>(
+      'meta[name="description"]',
+    )
     if (!meta) return
 
     const previousDescription = meta.content

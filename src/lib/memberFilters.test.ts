@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { sampleMember } from '../data/fixtures'
+import { sampleMember } from '../test/fixtures'
 import { filterMembers } from './memberFilters'
 
 const firstAvailable = { ...sampleMember, slug: 'first', available: true }

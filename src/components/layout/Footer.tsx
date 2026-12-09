@@ -60,7 +60,7 @@ export function Footer() {
         <div className={styles.columns}>
           <div className={styles.intro}>
             <div className={styles.brand}>
-              <img src={logo} alt="" width="48" height="48" />
+              <img src={logo} alt="" width="48" height="48" loading="lazy" />
               <bdi lang={language}>{text.brand}</bdi>
             </div>
             <h2>{text.invitation}</h2>
@@ -72,8 +72,19 @@ export function Footer() {
             <ul role="list">
               {navigation.map(({ to, label }) => (
                 <li key={to}>
-                  <Link data-link-motion to={to} activeOptions={{ exact: true, includeSearch: false }}>
-                    <img className={sharedStyles.decorativeIcon} src={navigationIcons[to]} width="64" height="64" alt="" loading="lazy" />
+                  <Link
+                    data-link-motion
+                    to={to}
+                    activeOptions={{ exact: true, includeSearch: false }}
+                  >
+                    <img
+                      className={sharedStyles.decorativeIcon}
+                      src={navigationIcons[to]}
+                      width="64"
+                      height="64"
+                      alt=""
+                      loading="lazy"
+                    />
                     {label[language]}
                   </Link>
                 </li>
@@ -85,7 +96,11 @@ export function Footer() {
             <h2>{text.connect}</h2>
             <MemberContacts colorful />
             {repositoryUrl && (
-              <a data-link-motion className={styles.repository} href={repositoryUrl}>
+              <a
+                data-link-motion
+                className={styles.repository}
+                href={repositoryUrl}
+              >
                 <img
                   className={sharedStyles.decorativeIcon}
                   src={repositoryIcon}
@@ -101,7 +116,9 @@ export function Footer() {
         </div>
 
         <div className={styles.credits}>
-          <small>© {year} <bdi lang={language}>{text.brand}</bdi></small>
+          <small>
+            © {year} <bdi lang={language}>{text.brand}</bdi>
+          </small>
           <small>{text.attribution}</small>
         </div>
       </div>
