@@ -49,6 +49,11 @@
   font-weight: var(--font-weight-regular);
 }
 
+.filters input::placeholder {
+  color: var(--text-secondary);
+  opacity: 1;
+}
+
 .clear {
   --button-display: block;
   justify-self: start;
