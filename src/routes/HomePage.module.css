@@ -1,25 +1,22 @@
-:global(html:not([data-intro='playing'])):has(.homeLayout) {
+:global(html):has(.homeLayout) {
   scrollbar-gutter: stable;
 }
 
 @media (width > 896px) and (prefers-reduced-motion: no-preference) {
   .heroFrame {
-    clip-path: inset(0);
-    transition: clip-path 360ms cubic-bezier(0.22, 0.8, 0.25, 1);
+    display: grid;
+    grid-template-rows: 1fr;
+    transition: grid-template-rows 360ms cubic-bezier(0.22, 0.8, 0.25, 1);
   }
 
-  .home {
-    transition: transform 360ms cubic-bezier(0.22, 0.8, 0.25, 1);
+  .heroFrame > .hero {
+    min-block-size: 0;
+    overflow: clip;
   }
 
   :global(html[data-intro='playing']) .heroFrame {
-    clip-path: inset(0 0 100%);
+    grid-template-rows: 0fr;
     visibility: hidden;
-    transition: none;
-  }
-
-  :global(html[data-intro='playing']) .home {
-    transform: translateY(calc(-1 * var(--hero-height, 0px)));
     transition: none;
   }
 }
@@ -137,6 +134,7 @@
 }
 
 .home .visualCard,
+.about,
 .projectGrid {
   --card-padding: var(--space-4);
 }
@@ -186,21 +184,34 @@
   font-size: clamp(var(--font-size-lg), 4vw, var(--font-size-xl));
 }
 
-.about {
-  align-content: space-between;
-}
-
 .aboutCopy {
   display: grid;
   justify-items: start;
   gap: var(--space-3);
 }
 
-.about > img {
+.aboutArt {
+  inline-size: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+}
+
+.aboutArt img {
   display: block;
-  inline-size: min(100%, 15rem);
+  inline-size: 100%;
   block-size: auto;
-  justify-self: center;
+  transform: scale(1.38);
+}
+
+@media (width > 56rem) {
+  .about {
+    grid-template-rows: 1fr auto 1fr;
+  }
+
+  .aboutArt {
+    inline-size: min(100%, 7rem);
+    place-self: center;
+  }
 }
 
 .closingGrid {
@@ -284,41 +295,9 @@
 
   .about {
     grid-column: 1 / -1;
-  }
-}
-
-@media (40rem <= width <= 56rem) {
-  .about {
-    grid-template:
-      'top copy' auto
-      'bottom copy' auto / minmax(0, 2fr) minmax(0, 3fr);
-    align-content: center;
-    column-gap: var(--space-6);
-  }
-
-  .aboutCopy {
-    grid-area: copy;
-    align-self: center;
-  }
-
-  .about > img:first-child {
-    grid-area: top;
-    align-self: end;
-  }
-
-  .about > img:last-child {
-    grid-area: bottom;
-    align-self: start;
-  }
-}
-
-@media (width < 40rem) {
-  .about {
-    gap: var(--space-2);
-  }
-
-  .about > img {
-    inline-size: min(100%, 12rem);
+    grid-template-columns: min(32%, 15rem) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-4);
   }
 }
 

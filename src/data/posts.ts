@@ -3,6 +3,7 @@ import mosaicIntroCharacters from '../assets/posts/mosaic-intro-characters.webp'
 import bootcampWinner from '../assets/posts/bootcamp-winner.webp'
 import twoPersonTeam from '../assets/posts/two-person-team.webp'
 import mosaicColorPalette from '../assets/posts/mosaic-color-palette.webp'
+import mosaicBrandPalette from '../assets/posts/mosaic-color-palette/mosaic-brand-palette.webp'
 import introCourtyardMockup from '../assets/posts/mosaic-intro/courtyard-mockup.webp'
 import introWindowMockup from '../assets/posts/mosaic-intro/window-mockup.webp'
 import introNightArtwork from '../assets/posts/mosaic-intro/night-artwork.webp'
@@ -11,6 +12,7 @@ import inspirationWindow from '../assets/posts/mosaic-intro/inspiration-window.w
 import inspirationCloseUp from '../assets/posts/mosaic-intro/inspiration-close-up.webp'
 import mosaicIntroPoster from '../assets/windows/apartment-light-poster.webp'
 import designToCode from '../assets/posts/design-to-code.webp'
+import responsiveHeaderBreakpoints from '../assets/posts/design-to-code/responsive-header-breakpoints.webp'
 import firstCommit from '../assets/posts/two-person-team/first-commit.webp'
 import uiFoundation from '../assets/posts/two-person-team/ui-foundation.webp'
 import mosaicThen from '../assets/posts/two-person-team/mosaic-then.webp'
@@ -26,7 +28,7 @@ export const posts: readonly Post[] = [
     color: 'pink',
     title: {
       en: 'How was a team of two more productive than teams of four?',
-      fa: 'چطور یک تیم دونفره از تیم‌های چهارنفره بهره‌ورتر بود؟',
+      fa: 'چطور یک تیم دونفره از تیم‌های چهارنفره بازدهی بیشتری داشت؟',
     },
     summary: {
       en: 'From the first commit to Mosaic’s visual identity in under 15 hours. A reflection on Brooks’ Law, coordination costs, and team productivity in the age of AI.',
@@ -70,7 +72,13 @@ export const posts: readonly Post[] = [
       en: 'From choosing the name MOSAIC to building a cohesive color system, our experience of designing a colorful, cheerful, and distinctive visual identity.',
       fa: 'از انتخاب نام موزاییک تا ساخت یک سیستم رنگی منسجم؛ تجربه ما از طراحی هویت بصری سایتی رنگارنگ، شاد و متفاوت.',
     },
-    // TODO(author): replace
+    bodyImages: {
+      'mosaic-color-pairs': {
+        src: mosaicBrandPalette,
+        width: 850,
+        height: 1062,
+      },
+    },
     cover: {
       src: mosaicColorPalette,
       width: 960,
@@ -96,7 +104,13 @@ export const posts: readonly Post[] = [
       en: 'Our experience of turning design ideas into code, the challenges of building a responsive, bilingual website, and the impact of teamwork on the final result.',
       fa: 'تجربه تبدیل ایده‌های طراحی به کد، چالش‌های ساخت یک وب‌سایت دوزبانه و واکنش‌گرا و تأثیر همکاری تیمی بر کیفیت نتیجه نهایی.',
     },
-    // TODO(author): replace
+    bodyImages: {
+      'responsive-header-breakpoints': {
+        src: responsiveHeaderBreakpoints,
+        width: 1240,
+        height: 494,
+      },
+    },
     cover: {
       src: designToCode,
       width: 960,
@@ -119,8 +133,8 @@ export const posts: readonly Post[] = [
       fa: 'چطور ایدهٔ انیمیشن ورودی موزاییک به ذهنمان رسید؟',
     },
     summary: {
-      en: 'How a video inspired two lit windows, a transition from pixel art to real portraits, and an entrance that shows Mosaic’s personality from the first moment.',
-      fa: 'چطور الهام از یک ویدئو به دو پنجرهٔ روشن، گذار از تصویر پیکسلی به عکس واقعی و ورودی‌ای رسید که از همان لحظهٔ اول شخصیت موزاییک را نشان می‌دهد.',
+      en: 'How a video inspired an entrance animation that captures Mosaic’s personality.',
+      fa: 'چطور الهام از یک ویدئو توانست شخصیت موزاییک را نشان دهد.',
     },
     bodyImages: {
       'intro-characters': {

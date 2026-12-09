@@ -165,7 +165,7 @@
   }
 }
 
-@media (min-width: 42.0625rem) {
+@media (width > 48rem) {
   .trigger[aria-keyshortcuts] {
     display: flex;
     align-items: center;
@@ -177,7 +177,9 @@
   .triggerHint {
     display: inline-block;
   }
+}
 
+@media (min-width: 42.0625rem) {
   .hints {
     display: flex;
     flex: none;

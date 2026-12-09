@@ -23,6 +23,7 @@ const copy = {
     description:
       "From individual ideas to collaborative experiences. Explore what we've built along the way.",
     search: 'Search projects',
+    searchPlaceholder: 'Search projects...',
     member: 'Team member',
     allMembers: 'All members',
     tag: 'Tag',
@@ -41,6 +42,7 @@ const copy = {
     description:
       'از ایده‌های فردی تا تجربه‌های مشترک؛ با پروژه‌هایی که در این مسیر ساخته‌ایم آشنا شوید.',
     search: 'جست‌وجوی پروژه‌ها',
+    searchPlaceholder: 'نام پروژه را جست‌وجو کنید...',
     member: 'عضو تیم',
     allMembers: 'همهٔ اعضا',
     tag: 'برچسب',
@@ -108,6 +110,7 @@ function ProjectsPage() {
             <input
               ref={searchInput}
               type="search"
+              placeholder={text.searchPlaceholder}
               value={filters.q ?? ''}
               onChange={(event) =>
                 void onChange({ q: event.currentTarget.value })

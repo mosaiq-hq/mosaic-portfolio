@@ -4,7 +4,7 @@
 
 @media (width < 48rem) {
   .hero .art {
-    inline-size: min(80%, 16rem);
+    inline-size: min(100%, 8rem);
   }
 }
 
@@ -47,6 +47,11 @@
   color: var(--text-primary);
   font-size: var(--font-size-base);
   font-weight: var(--font-weight-regular);
+}
+
+.filters input::placeholder {
+  color: var(--text-secondary);
+  opacity: 1;
 }
 
 .clear {

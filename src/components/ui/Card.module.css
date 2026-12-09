@@ -107,25 +107,16 @@
 
 @media screen and (prefers-reduced-motion: no-preference) {
   .interactive {
-    transition:
-      transform 300ms cubic-bezier(0.25, 0.65, 0.35, 1),
-      box-shadow 300ms cubic-bezier(0.25, 0.65, 0.35, 1);
-  }
-
-  .interactive:has(:focus-visible) {
-    box-shadow: var(--shadow), var(--shadow);
+    transition: transform 160ms cubic-bezier(0.25, 0.65, 0.35, 1);
   }
 
   @media (hover: hover) and (pointer: fine) {
     .interactive {
-      --card-lift: 9px;
+      --card-lift: 3px;
     }
 
     .interactive:hover {
       transform: translateY(calc(-1 * var(--card-lift)));
-      box-shadow:
-        var(--shadow),
-        0 10px 22px rgb(0 0 0 / 26%);
     }
 
     /* Keep hover stable along the original bottom edge as the card lifts. */

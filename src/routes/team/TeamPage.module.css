@@ -155,6 +155,12 @@
   block-size: auto;
 }
 
+@media (width < 48rem) {
+  .intro .makers {
+    inline-size: min(100%, 10rem);
+  }
+}
+
 @media (min-width: 48rem) {
   .intro .makers {
     /* Fit the 540px visible span into the column using the original 640px canvas. */
