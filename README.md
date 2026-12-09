@@ -1,50 +1,51 @@
 # MOSAIC Portfolio
 
-موزاییک پورتفولیوی مشترک علیرضا عربشاهی و باران شیخ ستانی است که به‌عنوان پروژهٔ پایانی بوت‌کمپ فرانت‌اند ساخته شد. سایت اعضای تیم، رزومه‌ها، پروژه‌ها و مقاله‌های فنی را به فارسی و انگلیسی، با چیدمان راست‌به‌چپ و چپ‌به‌راست و تم روشن و تیره نمایش می‌دهد.
+MOSAIC is the shared portfolio of Alireza Arabshahi and Baran Sheikhestani. Built as the capstone for a frontend bootcamp, it brings together their résumés, projects, and articles in English and Persian. The site supports left-to-right and right-to-left layouts, and remembers the selected language and light or dark theme.
 
-## امکانات سایت
+**Live site** · [mosaiq.ir](https://mosaiq.ir)
 
-| مسیر | امکانات |
+[![MOSAIC home page in English and light mode](docs/demo.jpg)](https://mosaiq.ir)
+
+## Explore the site
+
+| Route | What you can do |
 | --- | --- |
-| `/` | معرفی تیم، تصویر پانورامای هماهنگ با تم، پروژه‌های منتخب، دو مقالهٔ منتخب و راه تماس. مقدمهٔ ویدیویی متناسب با تم هنگام بازکردن مستقیم صفحهٔ اصلی نمایش داده می‌شود و می‌توان آن را رد کرد. |
-| `/team` و `/team/:slug` | فهرست اعضا با فیلتر آمادگی همکاری و رزومهٔ قابل‌اشتراک هر عضو با نسخهٔ PDF، پروژه‌ها و مقاله‌های او. |
-| `/projects` و `/projects/:slug` | جست‌وجوی عنوان فارسی و انگلیسی و فیلتر بر اساس عضو و برچسب. فیلترها در URL ذخیره می‌شوند. صفحهٔ جزئیات سهم اعضا، دستاوردها و لینک‌های پروژه را نمایش می‌دهد. |
-| `/blog` و `/blog/:slug` | فهرست نوشته‌های منتشرشده و صفحهٔ مقاله با کاور، نویسنده، تاریخ انتشار، زمان مطالعه و لینک نوشته‌های دیگر. |
-| مسیر یا شناسهٔ نامعتبر | صفحهٔ «پیدا نشد» با امکان بازگشت به بخش‌های سایت. |
+| `/` | Watch or skip the theme-specific video intro on a direct home page visit. Meet the team, browse featured projects and articles, and find contact links. |
+| `/team` and `/team/:slug` | Check member availability and open a shareable résumé with related projects and articles. Download the member’s PDF or print the web résumé. |
+| `/projects` and `/projects/:slug` | Search Persian and English titles or tags and filter by member or tag. Share the filtered URL or open a project to see contributions, outcomes, and links. |
+| `/blog` and `/blog/:slug` | Browse published articles with covers, author links, publication dates, reading times, and related posts. |
+| Unknown route or slug | Find links back to the main sections from the 404 page. |
 
-پالت فرمان دوزبانه با `Ctrl+K` یا `⌘K` باز می‌شود و برای جست‌وجو، ناوبری و تغییر تم و زبان در دسترس است. ترجیح تم و زبان بعد از بارگذاری مجدد حفظ می‌شود.
+Press `Ctrl+K` or `⌘K` to open the bilingual command palette for search, navigation, and quick theme or language changes.
 
-### درخواست تغییر «آماده همکاری»
+Availability appears on team cards and résumés. Share [the available-members view](https://mosaiq.ir/team?available=true) or read the [change request](docs/change-request.md).
 
-وضعیت همکاری روی کارت اعضای تیم و کنار دکمهٔ دانلود رزومه نمایش داده می‌شود. در صفحهٔ تیم، فیلتر «فقط اعضای آماده همکاری» با آدرس `/team?available=true` قابل اشتراک است. جزئیات در [سند درخواست تغییر](docs/change-request.md) و [Issue #37](https://github.com/mosaiq-hq/mosaic-portfolio/issues/37) آمده‌اند.
+## Run locally
 
-- [PR #40، مدل داده، تست‌ها و فیلتر تیم](https://github.com/mosaiq-hq/mosaic-portfolio/pull/40)
-- [PR #42، نشان وضعیت روی کارت و رزومه و رابط فیلتر](https://github.com/mosaiq-hq/mosaic-portfolio/pull/42)
-
-## اجرای محلی
-
-با Node.js نسخهٔ 22.x از ریشهٔ مخزن اجرا کنید و آدرسی را که Vite چاپ می‌کند باز کنید.
+Use Node.js 22.x (22.13 or later) to match CI. Open the URL printed by Vite.
 
 ```bash
 npm ci
 npm run dev
 ```
 
-## ساختار و ویرایش محتوا
+## Project structure
 
-سایت با React، TypeScript در حالت strict، Vite، TanStack Router و CSS Modules ساخته شده است.
+The site uses React, strict TypeScript, Vite, TanStack Router, and CSS Modules.
 
-- `src/data/` داده و نوع‌های اعضا، پروژه‌ها و مقاله‌ها را نگه می‌دارد. برای افزودن پروژه، یک رکورد در `src/data/projects.ts` بسازید و شناسهٔ اعضای مرتبط را در `memberSlugs` قرار دهید.
-- `src/lib/` محل توابع مستقل از React، مثل فیلتر پروژه‌ها، قالب‌بندی تاریخ و رابطهٔ بین رکوردهاست. رابط‌های مشترک در `src/components/` و هوک‌ها در `src/hooks/` هستند.
-- `src/routes/` مسیرها را تعریف می‌کند. پس از تغییر یک مسیر، Vite فایل `src/routeTree.gen.ts` را دوباره می‌سازد. فایل تولیدشده را همراه تغییر مسیر ثبت کنید.
+- `src/data/` stores bilingual content and shared types. To add a project, create a record in `src/data/projects.ts` and list the contributors’ slugs in `memberSlugs`.
+- `src/lib/` contains framework-independent logic, including filters, formatting, article loading and parsing, and content relationships.
+- `src/components/` holds reusable UI, `src/hooks/` holds UI hooks, and `src/context/` manages language and theme preferences. Shared styles live in `src/styles/`.
+- `src/routes/` defines the pages. The TanStack Router Vite plugin regenerates `src/routeTree.gen.ts` when routes change. Include the generated file with route changes.
+- `src/assets/` holds assets imported by the app. Downloadable résumé PDFs live in `public/resumes/`.
 
-### افزودن مقاله
+### Add an article
 
-در `src/data/articles/` دو فایل `<slug>.fa.md` و `<slug>.en.md` بسازید. متن ساده بنویسید و پاراگراف‌ها را با یک خط خالی جدا کنید. در متن مقاله از عنوان سطح دوم (`##`)، نقل‌قول (`>`) و متن پررنگ (`**متن**`) می‌توانید استفاده کنید. کاور را از طریق فیلد `cover` تعیین کنید.
+1. Create `<slug>.en.md` and `<slug>.fa.md` in `src/data/articles/`. Separate paragraphs with blank lines. Article text supports level-two headings (`##`), block quotes (`>`), and bold text (`**text**`).
+2. Add a record with the same slug in `src/data/posts.ts`. Set the cover with `cover` and register inline illustrations in `bodyImages`. To embed an illustration, put `![Alt text](image-key "Optional caption")` on its own block using a key from `bodyImages`. The detail route loads both translations on demand.
+3. Keep the status as `draft` while either translation is incomplete. Set `status: 'published'` to list the article and use `featuredOnHome` to make it eligible for the home page journal.
 
-رکورد مقاله را با همان `slug` در `src/data/posts.ts` بسازید. مسیر جزئیات متن هر دو زبان را هنگام باز شدن مقاله بارگیری می‌کند. تصاویر داخل متن در `bodyImages` تعریف می‌شوند. تا وقتی متن فارسی و انگلیسی کامل نشده‌اند، وضعیت را `draft` نگه دارید. با `status: 'published'` مقاله در سایت نمایش داده می‌شود. `featuredOnHome` مقاله را برای پیش‌نمایش صفحهٔ اصلی انتخاب می‌کند.
-
-## بررسی و انتشار
+## Checks and deployment
 
 ```bash
 npm run format:check
@@ -53,52 +54,34 @@ npm test
 npm run build
 ```
 
-برای اصلاح فرمت از `npm run format` استفاده کنید. `README.md` و `AI-USAGE.md` از قالب‌بندی خودکار مستثنا هستند.
+Use `npm run format` to apply Prettier. The README and AI usage log are excluded from automatic formatting.
 
-GitHub Actions برای هر PR وابستگی‌ها را از lockfile نصب می‌کند، همین بررسی‌ها را اجرا می‌کند و ساخت تصویر Docker را هم می‌سنجد. پس از موفقیت بررسی‌ها، PRهای شاخه‌های همین مخزن به مقصد `main` پیش‌نمایش Vercel می‌گیرند و push به `main` بیلد تولید را منتشر می‌کند. لینک هر انتشار در خلاصهٔ اجرای [GitHub Actions](https://github.com/mosaiq-hq/mosaic-portfolio/actions) ثبت می‌شود. Docker خروجی ثابت Vite را با Nginx سرو می‌کند.
+GitHub Actions installs dependencies from the lockfile, runs these checks, and builds the Docker image. After the checks pass, same-repository PRs targeting `main` receive a Vercel preview, and pushes to `main` deploy to production. Deployment links appear in the [workflow run summaries](https://github.com/mosaiq-hq/mosaic-portfolio/actions). The Docker image serves Vite’s static output through Nginx.
 
-### تست‌ها
+Tests cover content contracts, filters, route loaders, preferences, and rendered page states. Keep unit tests beside their source files, route and page tests at the root of `src/`, and shared fixtures in `src/test/`. Add or update a test with behavior changes. For browser review, open and reload a direct résumé link, try PDF download and print preview, share a filtered Projects URL and check back navigation, and follow a blog author link to their résumé. Check the 404 page, mobile navigation, keyboard controls, and language and theme persistence after reload.
 
-- **منطق و داده‌ها:** تست‌های کنار کد در `src/lib/` و `src/context/` مرتب‌سازی، فیلتر و ذخیرهٔ ترجیحات را می‌سنجند. `src/data/data.test.ts` قراردادهای محتوا مثل لینک‌ها، تاریخ و متن جایگزین تصویر را بررسی می‌کند.
-- **مسیرها و صفحات:** `src/routes.test.ts` و تست هوک فیلتر، URL و تاریخچهٔ فیلترها را پوشش می‌دهند. `src/pages.test.tsx` خروجی قابل مشاهدهٔ صفحه، مثل متن، مقصد لینک، حالت بدون نتیجه و ۴۰۴ را بررسی می‌کند.
+## Team contributions
 
-وقتی PR رفتاری را تغییر می‌دهد، تست مرتبط یا سناریوی بررسی همان رفتار را هم به‌روز کنید.
-
-#### چک‌لیست مرورگر پیش از تحویل
-
-یکی از هم‌تیمی‌ها این مسیرها را روی نسخهٔ زنده بررسی کند و نتیجه را در PR ثبت کند.
-
-1. لینک مستقیم هر رزومه را در تب تازه باز و Reload کنید. نام عضو را ببینید و PDF همان عضو را دانلود کنید.
-2. در پروژه‌ها تایپ کنید و عضو و برچسب انتخاب کنید. همان URL را در تب تازه باز کنید و نتیجه‌ها را مقایسه کنید. فیلترها را پاک کنید و با Back بررسی کنید که فیلتر و نتیجهٔ قبلی برمی‌گردد.
-3. از وبلاگ وارد یک مقاله شوید و لینک نویسنده را تا رزومه دنبال کنید. یک آدرس ناموجود را مستقیم باز کنید و صفحهٔ ۴۰۴ را ببینید.
-4. در نمای موبایل، منو و خوانایی رزومه را بررسی کنید. با Tab به لینک‌ها و دکمهٔ دانلود برسید و Escape را در منوی باز امتحان کنید. برای قابلیت‌های امتیازی، ماندگاری تم و زبان بعد از Reload، تغییر جهت متن و پیش‌نمایش چاپ رزومه را هم بررسی کنید.
-
-## سهم اعضای تیم
-
-### تغییرات ادغام‌شده در `main`
-
-| عضو | بخش‌های ساخته‌شده | PR |
+| Contributor | Work | Pull requests |
 | --- | --- | --- |
-| علیرضا عربشاهی | اسکلت React و TypeScript، Docker و انتشار خودکار | [#5](https://github.com/mosaiq-hq/mosaic-portfolio/pull/5)، [#10](https://github.com/mosaiq-hq/mosaic-portfolio/pull/10) |
-| باران شیخ ستانی | زیرساخت رابط، تم و زبان، هویت بصری و پیاده‌سازی رابط صفحهٔ اصلی و صفحات داخلی | [#11](https://github.com/mosaiq-hq/mosaic-portfolio/pull/11)، [#12](https://github.com/mosaiq-hq/mosaic-portfolio/pull/12) |
-| علیرضا عربشاهی | مدل دادهٔ دوزبانه، مسیرها، فیلتر پروژه‌ها در URL، بارگذاری جزئیات و بازآرایی ساختار و تست‌ها | [#13](https://github.com/mosaiq-hq/mosaic-portfolio/pull/13)، [#15](https://github.com/mosaiq-hq/mosaic-portfolio/pull/15)، [#24](https://github.com/mosaiq-hq/mosaic-portfolio/pull/24) |
-| علیرضا عربشاهی | مقدمهٔ پیکسلی اولیه و پانورامای تمام‌عرض صفحهٔ اصلی | [#25](https://github.com/mosaiq-hq/mosaic-portfolio/pull/25)، [#29](https://github.com/mosaiq-hq/mosaic-portfolio/pull/29) |
-| باران شیخ ستانی و علیرضا عربشاهی | بازطراحی مقدمهٔ آپارتمان و گذار به صفحهٔ اصلی. باران روی نسخهٔ اولیه و هم‌ترازی پرتره‌ها کار کرد و علیرضا نسخهٔ نهایی انیمیشن و فشرده‌سازی تصاویر را پیاده کرد. | [#31](https://github.com/mosaiq-hq/mosaic-portfolio/pull/31) |
-| علیرضا عربشاهی | وبلاگ دوزبانه، انتقال متن مقاله‌ها به فایل‌های محتوایی، افزودن FilmCheck و گسترش تست‌های تحویل | [#30](https://github.com/mosaiq-hq/mosaic-portfolio/pull/30)، [#34](https://github.com/mosaiq-hq/mosaic-portfolio/pull/34) |
-| باران شیخ ستانی | پالت فرمان دوزبانه، میان‌بر کیبورد و فرمان‌های ناوبری و تغییر تم و زبان | [#35](https://github.com/mosaiq-hq/mosaic-portfolio/pull/35) |
-| علیرضا عربشاهی | نام دوزبانهٔ برند در هدر و فوتر، تنظیمات اینترو در موبایل، مستندات تحویل و اصلاح وابستگی‌ها | [#39](https://github.com/mosaiq-hq/mosaic-portfolio/pull/39) |
-| باران شیخ ستانی | مدل داده، تست‌ها و فیلتر دوزبانهٔ «آماده همکاری» در `/team?available=true` | [#40](https://github.com/mosaiq-hq/mosaic-portfolio/pull/40) |
-| باران شیخ ستانی | پیگیری QA، اصلاح زوم مقدمه و لینک مخزن، و ادغام به‌روزرسانی مقالهٔ بوت‌کمپ و مستندات درخواست تغییر | [#41](https://github.com/mosaiq-hq/mosaic-portfolio/pull/41) |
-| علیرضا عربشاهی | نشان دوزبانهٔ وضعیت همکاری روی کارت تیم و کنار دانلود رزومه، و رابط فیلتر | [#42](https://github.com/mosaiq-hq/mosaic-portfolio/pull/42) |
+| Alireza Arabshahi | React and TypeScript scaffold, Docker, and automated deployment | [#5](https://github.com/mosaiq-hq/mosaic-portfolio/pull/5), [#10](https://github.com/mosaiq-hq/mosaic-portfolio/pull/10) |
+| Baran Sheikhestani | UI foundations, visual identity, themes, localization, and page layouts | [#11](https://github.com/mosaiq-hq/mosaic-portfolio/pull/11), [#12](https://github.com/mosaiq-hq/mosaic-portfolio/pull/12) |
+| Alireza Arabshahi | Bilingual data models, route loaders, URL-backed project filters, and repository structure | [#13](https://github.com/mosaiq-hq/mosaic-portfolio/pull/13), [#15](https://github.com/mosaiq-hq/mosaic-portfolio/pull/15), [#24](https://github.com/mosaiq-hq/mosaic-portfolio/pull/24) |
+| Alireza Arabshahi | Original pixel-art intro and full-width home page panorama | [#25](https://github.com/mosaiq-hq/mosaic-portfolio/pull/25), [#29](https://github.com/mosaiq-hq/mosaic-portfolio/pull/29) |
+| Baran Sheikhestani and Alireza Arabshahi | Apartment intro and home page transition. Baran worked on the initial version and portrait alignment. Alireza implemented the final animation and compressed its artwork. | [#31](https://github.com/mosaiq-hq/mosaic-portfolio/pull/31) |
+| Alireza Arabshahi | Bilingual blog, Markdown article sources, FilmCheck, delivery tests, branding, and mobile intro adjustments | [#30](https://github.com/mosaiq-hq/mosaic-portfolio/pull/30), [#34](https://github.com/mosaiq-hq/mosaic-portfolio/pull/34), [#39](https://github.com/mosaiq-hq/mosaic-portfolio/pull/39) |
+| Baran Sheikhestani | Command palette, team availability filter and tests, and QA fixes | [#35](https://github.com/mosaiq-hq/mosaic-portfolio/pull/35), [#40](https://github.com/mosaiq-hq/mosaic-portfolio/pull/40), [#41](https://github.com/mosaiq-hq/mosaic-portfolio/pull/41) |
+| Alireza Arabshahi | Availability badges on team cards and résumés, plus the filter UI | [#42](https://github.com/mosaiq-hq/mosaic-portfolio/pull/42) |
 
-### تغییرات اخیر
+Alireza wrote the articles about the bootcamp, working as a two-person team, and the intro animation. Baran wrote the color palette and design-to-code articles. Each byline links to the author’s résumé. Baran also contributed project filter validation and README updates in [PR #23](https://github.com/mosaiq-hq/mosaic-portfolio/pull/23), which was closed without merging.
 
-| عضو | بخش‌های ساخته‌شده | وضعیت و PR |
-| --- | --- | --- |
-| علیرضا عربشاهی | مقدمهٔ ویدیویی با پوسترهای هر تم، پیش‌نمایش مقاله‌های صفحهٔ اصلی، ساده‌سازی پالت فرمان و پردازش متن مقاله، بهبود جست‌وجوی فارسی و فیلترها، جداسازی داده‌های نمونهٔ تست، پیش‌نویس کردن مقاله‌های ناتمام و بررسی فرمت در CI | ادغام‌شده در `main` [#44](https://github.com/mosaiq-hq/mosaic-portfolio/pull/44)، مرتبط با [Issue #43](https://github.com/mosaiq-hq/mosaic-portfolio/issues/43) |
+### Recent pull requests
 
-علیرضا عربشاهی نویسندهٔ مقاله‌های تجربهٔ بوت‌کمپ، بهره‌وری تیم دونفره و ایدهٔ انیمیشن ورودی موزاییک است و باران شیخ ستانی نویسندهٔ مقاله‌های پالت رنگ و «از طراحی تا کد». نام نویسنده در صفحهٔ هر مقاله به رزومهٔ او لینک می‌شود.
+| PR | Contributor | Status | Changes |
+| --- | --- | --- | --- |
+| [#44](https://github.com/mosaiq-hq/mosaic-portfolio/pull/44) | Alireza Arabshahi | Merged | Theme-specific intro videos and posters, featured home page articles, improved Persian search, and formatting checks in CI. |
+| [#45](https://github.com/mosaiq-hq/mosaic-portfolio/pull/45) | Baran Sheikhestani | Merged | Bilingual résumé print controls and print-specific layouts, alongside PDF downloads. |
+| [#49](https://github.com/mosaiq-hq/mosaic-portfolio/pull/49) | Baran Sheikhestani | Merged | Responsive illustrations and layouts, motion and hover details, optimized initial asset loading, layout stability, and localized metadata. |
+| [#50](https://github.com/mosaiq-hq/mosaic-portfolio/pull/50) | Alireza Arabshahi | Open | Expanded bilingual articles and illustrations, updated About artwork, responsive navigation and footer refinements, and a localized project search placeholder. |
 
-باران در [#23](https://github.com/mosaiq-hq/mosaic-portfolio/pull/23) هم برای اعتبارسنجی فیلترهای پروژه و به‌روزرسانی README مشارکت کرد. آن PR بدون ادغام بسته شد.
-
-ابزارهای هوش مصنوعی استفاده‌شده، تغییرات نگه‌داشته‌شده و روش بررسی آن‌ها در [AI-USAGE.md](AI-USAGE.md) ثبت شده‌اند.
+See [AI-USAGE.md](AI-USAGE.md) for AI-assisted changes and how the team checked them.
