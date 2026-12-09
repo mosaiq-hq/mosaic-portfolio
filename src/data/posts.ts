@@ -3,6 +3,7 @@ import mosaicIntroCharacters from '../assets/posts/mosaic-intro-characters.webp'
 import bootcampWinner from '../assets/posts/bootcamp-winner.webp'
 import twoPersonTeam from '../assets/posts/two-person-team.webp'
 import mosaicColorPalette from '../assets/posts/mosaic-color-palette.webp'
+import mosaicBrandPalette from '../assets/posts/mosaic-color-palette/mosaic-brand-palette.webp'
 import introCourtyardMockup from '../assets/posts/mosaic-intro/courtyard-mockup.webp'
 import introWindowMockup from '../assets/posts/mosaic-intro/window-mockup.webp'
 import introNightArtwork from '../assets/posts/mosaic-intro/night-artwork.webp'
@@ -11,6 +12,7 @@ import inspirationWindow from '../assets/posts/mosaic-intro/inspiration-window.w
 import inspirationCloseUp from '../assets/posts/mosaic-intro/inspiration-close-up.webp'
 import mosaicIntroPoster from '../assets/windows/apartment-light-poster.webp'
 import designToCode from '../assets/posts/design-to-code.webp'
+import responsiveHeaderBreakpoints from '../assets/posts/design-to-code/responsive-header-breakpoints.webp'
 import firstCommit from '../assets/posts/two-person-team/first-commit.webp'
 import uiFoundation from '../assets/posts/two-person-team/ui-foundation.webp'
 import mosaicThen from '../assets/posts/two-person-team/mosaic-then.webp'
@@ -70,6 +72,13 @@ export const posts: readonly Post[] = [
       en: 'From choosing the name MOSAIC to building a cohesive color system, our experience of designing a colorful, cheerful, and distinctive visual identity.',
       fa: 'از انتخاب نام موزاییک تا ساخت یک سیستم رنگی منسجم؛ تجربه ما از طراحی هویت بصری سایتی رنگارنگ، شاد و متفاوت.',
     },
+    bodyImages: {
+      'mosaic-color-pairs': {
+        src: mosaicBrandPalette,
+        width: 850,
+        height: 1062,
+      },
+    },
     // TODO(author): replace
     cover: {
       src: mosaicColorPalette,
@@ -95,6 +104,13 @@ export const posts: readonly Post[] = [
     summary: {
       en: 'Our experience of turning design ideas into code, the challenges of building a responsive, bilingual website, and the impact of teamwork on the final result.',
       fa: 'تجربه تبدیل ایده‌های طراحی به کد، چالش‌های ساخت یک وب‌سایت دوزبانه و واکنش‌گرا و تأثیر همکاری تیمی بر کیفیت نتیجه نهایی.',
+    },
+    bodyImages: {
+      'responsive-header-breakpoints': {
+        src: responsiveHeaderBreakpoints,
+        width: 1240,
+        height: 494,
+      },
     },
     // TODO(author): replace
     cover: {
