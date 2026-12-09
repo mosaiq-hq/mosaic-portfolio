@@ -64,7 +64,6 @@
 }
 
 .navList {
-  flex-wrap: wrap;
   gap: var(--space-1) var(--space-3);
 }
 
@@ -148,7 +147,7 @@
   display: none;
 }
 
-@media (max-width: 42rem) {
+@media (max-width: 48rem) {
   .inner {
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     grid-template-areas:
@@ -179,6 +178,10 @@
 
   .nav[data-open='false'] {
     display: none;
+  }
+
+  .navList {
+    flex-wrap: wrap;
   }
 }
 
