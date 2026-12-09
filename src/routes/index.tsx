@@ -2,7 +2,9 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import contactLeaves from '../assets/decorations/contact-leaves.webp'
 import contactSunburst from '../assets/decorations/contact-sunburst.webp'
 import aboutBottom from '../assets/decorations/about-mosaic-bottom.webp'
+import aboutBottomSmall from '../assets/decorations/about-mosaic-bottom-400.webp'
 import aboutTop from '../assets/decorations/about-mosaic-top.webp'
+import aboutTopSmall from '../assets/decorations/about-mosaic-top-400.webp'
 import darkHeroImage from '../assets/illustrations/hero-panorama-dark.webp'
 import heroImage from '../assets/illustrations/hero-panorama.webp'
 import { PostCard } from '../components/ui/PostCard'
@@ -110,13 +112,29 @@ function HomePage() {
               />
             ))}
             <Card color="midnight" className={`${styles.feature} ${styles.about}`}>
-              <img src={aboutTop} width="600" height="251" alt="" loading="lazy" />
+              <img
+                src={aboutTop}
+                srcSet={`${aboutTopSmall} 400w, ${aboutTop} 600w`}
+                sizes="(min-width: 40rem) 15rem, 12rem"
+                width="600"
+                height="251"
+                alt=""
+                loading="lazy"
+              />
               <div className={styles.aboutCopy}>
                 <h3>{text.about}</h3>
                 <p>{text.aboutText}</p>
                 <Link data-link-motion to="/team">{text.meetTeam}</Link>
               </div>
-              <img src={aboutBottom} width="600" height="250" alt="" loading="lazy" />
+              <img
+                src={aboutBottom}
+                srcSet={`${aboutBottomSmall} 400w, ${aboutBottom} 600w`}
+                sizes="(min-width: 40rem) 15rem, 12rem"
+                width="600"
+                height="250"
+                alt=""
+                loading="lazy"
+              />
             </Card>
           </div>
         </section>

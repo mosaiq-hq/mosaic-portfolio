@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import logo from '../../assets/brand/mosaic-logo.svg'
 import wave from '../../assets/decorations/footer-bottom-wave.webp'
+import waveSmall from '../../assets/decorations/footer-bottom-wave-960.webp'
 import homeIcon from '../../assets/decorations/footer-icon-home.webp?no-inline'
 import teamIcon from '../../assets/decorations/footer-icon-team.webp?no-inline'
 import projectsIcon from '../../assets/decorations/footer-icon-projects.webp?no-inline'
@@ -105,7 +106,15 @@ export function Footer() {
         </div>
       </div>
       <div className={styles.wave}>
-        <img src={wave} width="1600" height="533" alt="" loading="lazy" />
+        <img
+          src={wave}
+          srcSet={`${waveSmall} 960w, ${wave} 1600w`}
+          sizes="100vw"
+          width="1600"
+          height="533"
+          alt=""
+          loading="lazy"
+        />
       </div>
     </footer>
   )
