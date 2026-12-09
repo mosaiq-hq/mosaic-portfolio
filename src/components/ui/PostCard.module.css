@@ -16,7 +16,7 @@
 
 .cover {
   inline-size: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: var(--post-cover-ratio, 16 / 9);
   object-fit: contain;
   border-radius: var(--radius-md);
 }
@@ -63,6 +63,7 @@
   .cover {
     order: 1;
     block-size: 100%;
+    min-block-size: var(--post-cover-min-height, 0);
     aspect-ratio: auto;
     contain: size;
   }

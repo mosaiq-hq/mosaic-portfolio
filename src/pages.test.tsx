@@ -242,7 +242,7 @@ test('links every team member to their résumé from the team listing', async ()
   }
 })
 
-test('lists each published article with its author and date', async () => {
+test('lists published articles with metadata and the same color as their detail header', async () => {
   const markup = await renderRoute('/blog')
   const main = markup.match(/<main\b[\s\S]*?<\/main>/)?.[0]
   const cards = main?.match(/<li\b[^>]*><div\b[\s\S]*?<\/div><\/li>/g) ?? []
@@ -257,6 +257,10 @@ test('lists each published article with its author and date', async () => {
     )
 
     if (!author) throw new Error('Missing author for ' + post.slug)
+    const details = await renderRoute(`/blog/${post.slug}`)
+    const article = details.match(/<article\b[^>]*>\s*<div\b[^>]*>/)?.[0]
+    expect(card).toContain(`data-color="${post.color}"`)
+    expect(article).toContain(`data-color="${post.color}"`)
     expect(card).toContain(author.name.fa)
     expect(card).toContain(formatDate(post.publishedAt, 'fa'))
     expect(card).toContain(`dateTime="${post.publishedAt}"`)

@@ -12,3 +12,12 @@
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
 }
+
+.compact {
+  justify-items: center;
+  text-align: center;
+}
+
+.compact img {
+  max-inline-size: 13rem;
+}

@@ -6,6 +6,7 @@ test('sorts featured posts first and then newest first without changing the inpu
   const text = { fa: 'نوشته', en: 'Article' }
   const article = {
     status: 'published',
+    color: 'midnight',
     title: text,
     summary: text,
     body: text,

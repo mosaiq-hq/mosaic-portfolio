@@ -39,9 +39,15 @@ export function PostBody({
             const image = images?.[block.key]
             if (!image) return null
 
+            const { compact, ...imageProps } = image
             return (
-              <figure className={styles.figure} key={index}>
-                <img {...image} alt={block.alt} loading="lazy" />
+              <figure
+                className={
+                  compact ? `${styles.figure} ${styles.compact}` : styles.figure
+                }
+                key={index}
+              >
+                <img {...imageProps} alt={block.alt} loading="lazy" />
                 {block.caption && <figcaption>{block.caption}</figcaption>}
               </figure>
             )

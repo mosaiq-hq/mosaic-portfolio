@@ -72,9 +72,15 @@ export type Project = {
 
 export type ProjectFilters = { q?: string; member?: string; tag?: string }
 
-export type ArticleImage = { src: string; width: number; height: number }
+export type ArticleImage = {
+  src: string
+  width: number
+  height: number
+  compact?: boolean
+}
 
 export type Post = {
+  color: CardColor
   status: 'draft' | 'published'
   featured?: boolean
   featuredOnHome?: boolean

@@ -65,10 +65,7 @@ function PostDetailsPage() {
       </Link>
 
       <article className={styles.article}>
-        <Card
-          color={post.featured ? 'darkGreen' : 'midnight'}
-          className={styles.hero}
-        >
+        <Card color={post.color} className={styles.hero}>
           <div className={styles.intro}>
             <h1>{post.title[language]}</h1>
             <p className={styles.summary}>{post.summary[language]}</p>

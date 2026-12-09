@@ -33,6 +33,7 @@ export const sampleMember: Member = {
 
 export const samplePost: Post = {
   status: 'draft',
+  color: 'midnight',
   slug: 'why-a-shared-data-model',
   title: {
     en: 'Why share a data model?',

@@ -1,7 +1,15 @@
+import mosaicIntroCover from '../assets/posts/mosaic-intro/apartment-cover.webp'
+import mosaicIntroCharacters from '../assets/posts/mosaic-intro-characters.webp'
 import bootcampWinner from '../assets/posts/bootcamp-winner.webp'
 import twoPersonTeam from '../assets/posts/two-person-team.webp'
 import mosaicColorPalette from '../assets/posts/mosaic-color-palette.webp'
-import firstCommitToFinal from '../assets/posts/first-commit-to-final.webp'
+import introCourtyardMockup from '../assets/posts/mosaic-intro/courtyard-mockup.webp'
+import introWindowMockup from '../assets/posts/mosaic-intro/window-mockup.webp'
+import introNightArtwork from '../assets/posts/mosaic-intro/night-artwork.webp'
+import inspirationBuilding from '../assets/posts/mosaic-intro/inspiration-building.webp'
+import inspirationWindow from '../assets/posts/mosaic-intro/inspiration-window.webp'
+import inspirationCloseUp from '../assets/posts/mosaic-intro/inspiration-close-up.webp'
+import mosaicIntroPoster from '../assets/windows/apartment-light-poster.webp'
 import designToCode from '../assets/posts/design-to-code.webp'
 import firstCommit from '../assets/posts/two-person-team/first-commit.webp'
 import uiFoundation from '../assets/posts/two-person-team/ui-foundation.webp'
@@ -15,21 +23,17 @@ import mosaicColorPaletteFa from './articles/mosaic-color-palette.fa.md?raw'
 import mosaicColorPaletteEn from './articles/mosaic-color-palette.en.md?raw'
 import designToCodeFa from './articles/design-to-code.fa.md?raw'
 import designToCodeEn from './articles/design-to-code.en.md?raw'
-import firstCommitToFinalFa from './articles/first-commit-to-final.fa.md?raw'
-import firstCommitToFinalEn from './articles/first-commit-to-final.en.md?raw'
+import mosaicIntroFa from './articles/mosaic-intro.fa.md?raw'
+import mosaicIntroEn from './articles/mosaic-intro.en.md?raw'
 import bootcampWinnerFa from './articles/bootcamp-winner.fa.md?raw'
 import bootcampWinnerEn from './articles/bootcamp-winner.en.md?raw'
 import type { Post } from './types'
-
-const pendingSummary = {
-  en: 'Summary coming soon.',
-  fa: 'خلاصه به‌زودی اضافه می‌شود.',
-}
 
 export const posts: readonly Post[] = [
   {
     status: 'published',
     slug: 'two-person-team',
+    color: 'pink',
     title: {
       en: 'How was a team of two more productive than teams of four?',
       fa: 'چطور یک تیم دونفره از تیم‌های چهارنفره بهره‌ورتر بود؟',
@@ -66,6 +70,7 @@ export const posts: readonly Post[] = [
     status: 'published',
     featuredOnHome: true,
     slug: 'mosaic-color-palette',
+    color: 'marigold',
     title: {
       en: 'How did we build Mosaic’s color palette?',
       fa: 'چطور پالت رنگ موزاییک را ساختیم؟',
@@ -90,6 +95,7 @@ export const posts: readonly Post[] = [
   {
     status: 'published',
     slug: 'design-to-code',
+    color: 'champagne',
     title: {
       en: 'From design to code, what changed?',
       fa: 'از طراحی تا کد، چه چیزهایی عوض شد؟',
@@ -112,31 +118,68 @@ export const posts: readonly Post[] = [
     tags: ['design', 'development'],
   },
   {
-    status: 'draft',
-    slug: 'first-commit-to-final',
+    status: 'published',
+    slug: 'mosaic-intro',
+    color: 'berry',
     title: {
-      en: 'From the first commit to the final version',
-      fa: 'از اولین کامیت تا نسخهٔ نهایی',
+      en: 'How did we come up with Mosaic’s entrance animation?',
+      fa: 'چطور ایدهٔ انیمیشن ورودی موزاییک به ذهنمان رسید؟',
     },
-    summary: pendingSummary,
-    // TODO(author): replace
-    body: { fa: firstCommitToFinalFa, en: firstCommitToFinalEn },
+    summary: {
+      en: 'How a video inspired two lit windows, a transition from pixel art to real portraits, and an entrance that shows Mosaic’s personality from the first moment.',
+      fa: 'چطور الهام از یک ویدئو به دو پنجرهٔ روشن، گذار از تصویر پیکسلی به عکس واقعی و ورودی‌ای رسید که از همان لحظهٔ اول شخصیت موزاییک را نشان می‌دهد.',
+    },
+    body: { fa: mosaicIntroFa, en: mosaicIntroEn },
+    bodyImages: {
+      'intro-characters': {
+        src: mosaicIntroCharacters,
+        width: 1774,
+        height: 887,
+      },
+      'intro-poster': { src: mosaicIntroPoster, width: 840, height: 555 },
+      'inspiration-building': {
+        src: inspirationBuilding,
+        width: 333,
+        height: 602,
+        compact: true,
+      },
+      'inspiration-window': {
+        src: inspirationWindow,
+        width: 322,
+        height: 588,
+        compact: true,
+      },
+      'inspiration-close-up': {
+        src: inspirationCloseUp,
+        width: 306,
+        height: 594,
+        compact: true,
+      },
+      'courtyard-mockup': {
+        src: introCourtyardMockup,
+        width: 640,
+        height: 520,
+      },
+      'window-mockup': { src: introWindowMockup, width: 1280, height: 685 },
+      'night-artwork': { src: introNightArtwork, width: 1531, height: 1027 },
+    },
     cover: {
-      src: firstCommitToFinal,
+      src: mosaicIntroCover,
       alt: {
-        en: 'A green asterisk on a yellow background.',
-        fa: 'ستاره‌ای سبز روی زمینهٔ زرد.',
+        en: 'A coral apartment building at night with two lit windows, one showing a person at a laptop and the other a newspaper reader.',
+        fa: 'ساختمان مرجانی در شب با دو پنجرهٔ روشن؛ یک نفر پشت لپ‌تاپ و دیگری در حال خواندن روزنامه.',
       },
     },
     authorSlug: 'alireza',
-    publishedAt: '2026-11-26',
-    tags: ['development'],
+    publishedAt: '2026-12-09',
+    tags: ['design', 'development'],
   },
   {
     status: 'published',
     featured: true,
     featuredOnHome: true,
     slug: 'bootcamp-winner',
+    color: 'darkGreen',
     title: {
       en: 'We took first place at the Hamrah Aval and Snapp Market frontend bootcamp!',
       fa: 'ما در بوت‌کمپ فرانت اند همراه اول و اسنپ مارکت اول شدیم!',
