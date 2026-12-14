@@ -56,7 +56,7 @@ Our sincere thanks to Mr. **Cheraghipour** and the **Hamrah Aval team** for lead
 
 A special thank-you to **Saeed Akasteh** and the **Snapp Market team** for teaching the course, designing the curriculum, sharing their professional experience, and giving us the chance to spend time at Snapp and go through technical and HR interviews.
 
-We’re grateful to our mentors, **Farbood Deylami**, **Ali Meshkinfam**, **Amin Azarpey**, **Amirabbas Sadri**, **Mehran Sadeghi**, **Mohammadjavad Shiri**, and **Esrafil Elahi**. Thank you for making time for us, giving us feedback that helped us find our way, and sharing your experience so generously.
+We're grateful to our mentors, **Farbood Deylami**, **Ali Meshkinfam**, **Sadegh Mohi-Abadi**, **Amin Azarpey**, **Amirabbas Sadri**, **Mehran Sadeghi**, **Mohammadjavad Shiri**, and **Esrafil Elahi**. Thank you for making time for us, giving us feedback that helped us find our way, and sharing your experience so generously.
 
 Thank you to **our classmates**, who were one of the most valuable parts of these two months. We got to learn from your perspectives and ways of thinking, and to be part of each other’s growth.
 
