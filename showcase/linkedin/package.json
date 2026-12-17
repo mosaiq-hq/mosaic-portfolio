@@ -1,0 +1,16 @@
+{
+  "name": "mosaic-linkedin-showcase",
+  "private": true,
+  "scripts": {
+    "capture": "node capture.cjs",
+    "export": "node export.cjs"
+  },
+  "engines": { "node": ">=22.13" },
+  "dependencies": {
+    "jsqr": "1.4.0",
+    "pdf-lib": "1.17.1",
+    "playwright": "1.62.1",
+    "qrcode": "1.5.4",
+    "sharp": "0.35.6"
+  }
+}

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>
+      Mosaic | A bilingual portfolio by Alireza Arabshahi and Baran Sheikhestani
+    </title>
+    <link rel="stylesheet" href="assets/tokens.css" />
+    <link rel="stylesheet" href="assets/themes.css" />
+    <link rel="stylesheet" href="carousel.css" />
+  </head>
+  <body>
+    <section class="cover" data-label="Introduction">
+      <main>
+        <h1><img src="assets/mosaic-logo.svg" alt="" />Mosaic</h1>
+        <div class="prize">
+          <div>2<sup>nd</sup> <em>Place</em></div>
+          <p>Hamrah Aval Frontend Bootcamp<br />Final Project Competition</p>
+        </div>
+        <div class="pair">
+          <span>Alireza Arabshahi</span><em>&amp;</em
+          ><span>Baran Sheikhestani</span>
+        </div>
+      </main>
+    </section>
+    <section class="product" data-label="The product">
+      <main>
+        <h2>Meet <em>Mosaic.</em></h2>
+        <p>
+          We built a shared portfolio for our projects,<br />articles and
+          résumés in English and Persian.
+        </p>
+        <a class="home" href="https://mosaiq.ir/"
+          ><img
+            src="stills/home.webp"
+            alt="The live Mosaic homepage in English"
+        /></a>
+        <nav>
+          <a href="https://mosaiq.ir/projects">Projects</a>
+          <a href="https://mosaiq.ir/blog">Articles</a>
+          <a href="https://mosaiq.ir/team">Team &amp; résumés</a>
+        </nav>
+      </main>
+    </section>
+    <section class="experience" data-label="The experience">
+      <main>
+        <h2>Beyond the <em>ordinary.</em></h2>
+        <p>
+          Our portfolio opens on an apartment building.<br />Look closely and
+          you’ll find us in the windows.
+        </p>
+        <div class="scenes">
+          <figure>
+            <img
+              src="stills/day.webp"
+              alt="The opening animation in daylight"
+            />
+            <figcaption>Light mode</figcaption>
+          </figure>
+          <figure>
+            <img src="stills/night.webp" alt="The same street at night" />
+            <figcaption>Dark mode</figcaption>
+          </figure>
+        </div>
+        <p class="tip">
+          Press <b>Ctrl+K</b> or <b>⌘K</b> to switch themes or languages.<br />The
+          layout flips to right-to-left for Persian.
+        </p>
+      </main>
+    </section>
+    <section class="team" data-label="The team">
+      <main>
+        <h2>The people<br />behind <em>Mosaic.</em></h2>
+        <div class="people">
+          <article>
+            <img
+              src="assets/baran.webp"
+              alt="Baran’s original pencil portrait"
+            />
+            <h3>Baran<br />Sheikhestani</h3>
+            <strong>Frontend Developer</strong>
+            <p>
+              Visual identity, design tokens, shared components, themes and
+              localization.
+            </p>
+          </article>
+          <article>
+            <img
+              src="assets/alireza.webp"
+              alt="Alireza’s original pencil portrait"
+            />
+            <h3>Alireza<br />Arabshahi</h3>
+            <strong>Frontend Developer</strong>
+            <p>
+              Project architecture, data models, routing, loaders and automated
+              deployment.
+            </p>
+          </article>
+        </div>
+      </main>
+    </section>
+    <section class="journal" data-label="The journal">
+      <main>
+        <h2>Our <em>journal.</em></h2>
+        <p>
+          We wrote about the decisions behind Mosaic<br />and published each
+          story in English and Persian.
+        </p>
+        <a class="journalHero" href="https://mosaiq.ir/blog"
+          ><img src="stills/blog.webp" alt="The Mosaic Journal in dark mode"
+        /></a>
+        <div class="stories">
+          <a href="https://mosaiq.ir/blog/mosaic-color-palette"
+            ><img src="assets/mosaic-color-palette.webp" alt="" />How did we
+            build Mosaic’s color palette?<strong>Baran Sheikhestani</strong></a
+          >
+          <a href="https://mosaiq.ir/blog/mosaic-intro"
+            ><img src="assets/mosaic-intro.webp" alt="" />How did we come up
+            with Mosaic’s entrance animation?<strong
+              >Alireza Arabshahi</strong
+            ></a
+          >
+        </div>
+      </main>
+    </section>
+    <section class="engineering" data-label="Engineering">
+      <main>
+        <h2>Behind<br />the <em>pixels.</em></h2>
+        <img class="blocks" src="assets/projects-mosaic-blocks.webp" alt="" />
+        <div class="decisions">
+          <article>
+            <h3>React &amp; strict TypeScript</h3>
+            <p>
+              We linked each project and article to its creators through three
+              shared data models.
+            </p>
+          </article>
+          <article>
+            <h3>TanStack Router</h3>
+            <p>
+              We store filters in the URL so you can share a filtered list of
+              projects with one link.
+            </p>
+          </article>
+          <article>
+            <h3>Design tokens &amp; CSS Modules</h3>
+            <p>
+              The same components adapt to both themes and to text flowing in
+              either direction.
+            </p>
+          </article>
+          <article>
+            <h3>Testing &amp; deployment</h3>
+            <p>
+              GitHub Actions runs tests and builds a Docker image. Vercel hosts
+              previews for review.
+            </p>
+          </article>
+        </div>
+      </main>
+    </section>
+    <section class="explore" data-label="Explore Mosaic">
+      <main>
+        <img class="mark" src="assets/mosaic-logo.svg" alt="Mosaic" />
+        <h2>Every piece<br /><em>matters.</em></h2>
+        <a class="visit" href="https://mosaiq.ir/"
+          ><span>Explore Mosaic<strong>mosaiq.ir</strong></span
+          ><img src="assets/qr.svg" alt="Scan to open mosaiq.ir"
+        /></a>
+        <a class="repo" href="https://github.com/mosaiq-hq/mosaic-portfolio"
+          >github.com/mosaiq-hq/mosaic-portfolio</a
+        >
+      </main>
+    </section>
+    <script>
+      const slides = document.querySelectorAll('section')
+      const num = (n) => String(n).padStart(2, '0')
+      slides.forEach((s, i) => {
+        s.insertAdjacentHTML(
+          'afterbegin',
+          '<header><div>Mosaic &nbsp;/&nbsp; Project Showcase</div><small>' +
+            num(i + 1) +
+            ' &nbsp;/&nbsp; ' +
+            s.dataset.label +
+            '</small></header>',
+        )
+        s.insertAdjacentHTML(
+          'beforeend',
+          '<footer><a href="https://mosaiq.ir/">mosaiq.ir</a><span>' +
+            num(i + 1) +
+            ' &nbsp;/&nbsp; ' +
+            num(slides.length) +
+            '</span></footer>',
+        )
+      })
+    </script>
+  </body>
+</html>
