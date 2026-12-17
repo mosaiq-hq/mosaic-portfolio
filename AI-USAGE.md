@@ -29,7 +29,7 @@ Each entry records the contributor, AI tool(s), summary of changes, and verifica
 - Baran Sheikhestani | Codex | Refined mobile/desktop navigation, footer wave, article illustrations, and accessible project search guidance across themes and viewports | Checked: browser, lint, tests, format, build
 - Alireza Arabshahi | Codex | Updated README, Playwright screenshot, CI/repo cross-checks, intro/hero curtain behavior, and AI usage documentation | Checked: browser, Lighthouse, 119 tests, lint, format, build
 
-Alireza Arabshahi | Codex | Added the LinkedIn carousel, illustrated award cover, light journal grid, shared team story, engineering overview and export scripts under `showcase/linkedin` | Checked: Playwright export, seven PNGs, PDF rendering, fonts, links and QR code.
+Alireza Arabshahi | Codex | Added the LinkedIn carousel, illustrated cover with superscript 2nd Place, light journal grid, shared team story, engineering overview and export scripts under `showcase/linkedin` | Checked: Playwright export, seven PNGs, PDF rendering, fonts, links and QR code.
 
 ## Logging rules
 

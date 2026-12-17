@@ -132,7 +132,14 @@ img {
   align-items: center;
   justify-content: center;
   gap: 35px;
-  font: 500 109px/1.15 var(--font-display);
+  height: 125.35px;
+  font: 600 135px/1 var(--font-display);
+  letter-spacing: -0.055em;
+  color: var(--color-burgundy);
+}
+.rank sup {
+  font-size: 0.46em;
+  vertical-align: 0.8em;
   letter-spacing: -0.045em;
   color: var(--color-burgundy);
 }
