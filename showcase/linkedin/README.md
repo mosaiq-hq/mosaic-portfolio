@@ -22,7 +22,7 @@ If you already have Chromium, set the CHROME environment variable to its executa
 
 Run `npm run capture` to generate all ten PNG screenshots in `screenshots/` and refresh the four optimized WebP files in `stills/` from the live portfolio. Run `npm run capture -- home day night blog` to refresh only the views used in the slides. To capture a local build, set MOSAIC_SITE to its origin, such as http://localhost:5173. Review the saved PNGs before exporting again.
 
-The intro capture pauses playback at 1.25 seconds and extends the browser tab’s intro timeout while assets load. The two apartment frames are centered with CSS. The other views use reduced motion to skip the intro. The capture script makes no changes to the hosted site.
+The journal capture uses only the published article grid in light mode. The intro capture pauses playback at 1.25 seconds and extends the browser tab’s intro timeout while assets load. The two apartment frames are centered with CSS. The other views use reduced motion to skip the intro. The capture script makes no changes to the hosted site.
 
 ## Credits
 

@@ -104,6 +104,12 @@ async function capture(
         )
       })
       await page.waitForTimeout(500)
+      if (name === 'blog') {
+        await page
+          .locator('main #published-articles + ul')
+          .screenshot({ path: out + name + '.png' })
+        return
+      }
       console.log(
         name,
         await page.evaluate(() => [
@@ -149,7 +155,7 @@ const views = [
   ['home-fa', '/', 'dark', 'fa', 1160, 860, 'hero'],
   ['team', '/team', 'light', 'en', 1280, 920],
   ['projects', '/projects', 'light', 'en', 1280, 900],
-  ['blog', '/blog', 'dark', 'en', 1280, 850],
+  ['blog', '/blog', 'light', 'en', 1220, 2100],
   ['palette', '/', 'light', 'en', 1160, 780, 'palette'],
   ['mobile-fa', '/', 'dark', 'fa', 410, 820],
   ['day', '/', 'light', 'en', 1420, 940, 'intro'],

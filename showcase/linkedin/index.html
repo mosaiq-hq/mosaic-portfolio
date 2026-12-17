@@ -12,14 +12,18 @@
   <body>
     <section class="cover" data-label="Introduction">
       <main>
-        <h1><img src="assets/mosaic-logo.svg" alt="" />Mosaic</h1>
-        <div class="prize">
-          <div>2<sup>nd</sup> <em>Place</em></div>
-          <p>Hamrah Aval Frontend Bootcamp<br />Final Project Competition</p>
+        <div class="overline">
+          <img src="assets/mosaic-logo.svg" alt="" />Award-winning project
         </div>
-        <div class="pair">
-          <span>Alireza Arabshahi</span><em>&amp;</em
-          ><span>Baran Sheikhestani</span>
+        <h1>Mosaic</h1>
+        <img
+          class="wave"
+          src="assets/hero-panorama.webp"
+          alt="Mosaic’s illustrated wave and archway"
+        />
+        <div class="result">
+          <div>2<sup>nd</sup> <em>Place</em></div>
+          <p>Hamrah Aval Frontend Bootcamp</p>
         </div>
       </main>
     </section>
@@ -70,7 +74,7 @@
     </section>
     <section class="team" data-label="The team">
       <main>
-        <h2>The people<br />behind <em>Mosaic.</em></h2>
+        <h2>Meet the <em>makers.</em></h2>
         <div class="people">
           <article>
             <img
@@ -78,10 +82,9 @@
               alt="Baran’s original pencil portrait"
             />
             <h3>Baran<br />Sheikhestani</h3>
-            <strong>Frontend Developer</strong>
             <p>
-              Visual identity, design tokens, shared components, themes and
-              localization.
+              Baran focused on the design system, shared components, themes and
+              bilingual layouts.
             </p>
           </article>
           <article>
@@ -90,10 +93,9 @@
               alt="Alireza’s original pencil portrait"
             />
             <h3>Alireza<br />Arabshahi</h3>
-            <strong>Frontend Developer</strong>
             <p>
-              Project architecture, data models, routing, loaders and automated
-              deployment.
+              Alireza focused on architecture, data models, routing and
+              automated deployments.
             </p>
           </article>
         </div>
@@ -101,31 +103,17 @@
     </section>
     <section class="journal" data-label="The journal">
       <main>
-        <h2>Our <em>journal.</em></h2>
-        <p>
-          We wrote about the decisions behind Mosaic<br />and published each
-          story in English and Persian.
-        </p>
-        <a class="journalHero" href="https://mosaiq.ir/blog"
-          ><img src="stills/blog.webp" alt="The Mosaic Journal in dark mode"
+        <h2>The Mosaic <em>Journal.</em></h2>
+        <a class="grid" href="https://mosaiq.ir/blog"
+          ><img
+            src="stills/blog.webp"
+            alt="Five articles on teamwork, design and development, in the Mosaic journal"
         /></a>
-        <div class="stories">
-          <a href="https://mosaiq.ir/blog/mosaic-color-palette"
-            ><img src="assets/mosaic-color-palette.webp" alt="" />How did we
-            build Mosaic’s color palette?<strong>Baran Sheikhestani</strong></a
-          >
-          <a href="https://mosaiq.ir/blog/mosaic-intro"
-            ><img src="assets/mosaic-intro.webp" alt="" />How did we come up
-            with Mosaic’s entrance animation?<strong
-              >Alireza Arabshahi</strong
-            ></a
-          >
-        </div>
       </main>
     </section>
     <section class="engineering" data-label="Engineering">
       <main>
-        <h2>Behind<br />the <em>pixels.</em></h2>
+        <h2>Behind<br />the <em>Mosaic.</em></h2>
         <img class="blocks" src="assets/projects-mosaic-blocks.webp" alt="" />
         <div class="decisions">
           <article>
@@ -176,14 +164,15 @@
       const slides = document.querySelectorAll('section')
       const num = (n) => String(n).padStart(2, '0')
       slides.forEach((s, i) => {
-        s.insertAdjacentHTML(
-          'afterbegin',
-          '<header><div>Mosaic &nbsp;/&nbsp; Project Showcase</div><small>' +
-            num(i + 1) +
-            ' &nbsp;/&nbsp; ' +
-            s.dataset.label +
-            '</small></header>',
-        )
+        if (i !== 0)
+          s.insertAdjacentHTML(
+            'afterbegin',
+            '<header><div>Mosaic &nbsp;/&nbsp; Project Showcase</div><small>' +
+              num(i + 1) +
+              ' &nbsp;/&nbsp; ' +
+              s.dataset.label +
+              '</small></header>',
+          )
         s.insertAdjacentHTML(
           'beforeend',
           '<footer><a href="https://mosaiq.ir/">mosaiq.ir</a><span>' +
