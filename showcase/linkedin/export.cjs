@@ -80,7 +80,7 @@ async function run() {
         return String(i + 1).padStart(2, '0') + '-' + s.className + '.png'
       })
     })
-    if (names.length !== 7) throw Error('Expected seven slides')
+    if (names.length !== 8) throw Error('Expected eight slides')
     const tiles = []
     for (const [i, name] of names.entries()) {
       const buf = await page
@@ -91,7 +91,7 @@ async function run() {
         meta = await img.metadata()
       if (meta.width !== size.width || meta.height !== size.height)
         throw Error('PNG size')
-      if (i === 6) {
+      if (i === names.length - 1) {
         const rgba = await img.clone().ensureAlpha().raw().toBuffer()
         if (
           decode(new Uint8ClampedArray(rgba), 1080, 1350)?.data !==
@@ -101,12 +101,12 @@ async function run() {
       }
       tiles.push({
         input: await img.resize(480, 600).png().toBuffer(),
-        left: 16 + (i % 3) * 496 + (i === 6 ? 496 : 0),
-        top: 16 + Math.floor(i / 3) * 616,
+        left: 16 + (i % 4) * 496,
+        top: 16 + Math.floor(i / 4) * 616,
       })
     }
     await sharp({
-      create: { width: 1504, height: 1864, channels: 3, background: '#d9d5cf' },
+      create: { width: 2000, height: 1248, channels: 3, background: '#d9d5cf' },
     })
       .composite(tiles)
       .png()
@@ -129,14 +129,14 @@ async function run() {
       'Mosaic | 2nd Place | Hamrah Aval Frontend Bootcamp',
     )
     if (
-      pdf.getPageCount() !== 7 ||
+      pdf.getPageCount() !== 8 ||
       pdf
         .getPages()
         .some((p) => Math.abs(p.getWidth() / p.getHeight() - 0.8) > 0.001)
     )
       throw Error('PDF shape')
     await fs.writeFile(out + 'Mosaic-LinkedIn.pdf', await pdf.save())
-    console.log('Verified 7 slides, fonts, dimensions and QR code.')
+    console.log('Verified 8 slides, fonts, dimensions and QR code.')
   } finally {
     await browser.close()
   }

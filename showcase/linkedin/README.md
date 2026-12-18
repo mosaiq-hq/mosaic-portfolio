@@ -1,6 +1,6 @@
 # Mosaic LinkedIn carousel
 
-Open **index.html** in a browser to preview the seven slides. Zoom out to see the full 1080 × 1350 canvas. The template runs independently of the portfolio. It can live under `showcase/linkedin/` or in its own folder.
+Open **index.html** in a browser to preview the eight slides. Zoom out to see the full 1080 × 1350 canvas. The template runs independently of the portfolio. It can live under `showcase/linkedin/` or in its own folder.
 
 ## Edit and export
 
@@ -15,7 +15,7 @@ npm run export
 If you already have Chromium, set the CHROME environment variable to its executable path. The default export uses the bundled screenshots and works offline once dependencies and Chromium are installed.
 
 - Edit the text and links in **index.html**. Edit layout and type in **carousel.css**. The tokens and themes in **assets/** come from the portfolio. Fraunces and Inter are bundled with their licenses.
-- The **output/** folder contains the seven numbered PNG slides, the LinkedIn PDF and a contact sheet. The script checks image loading, font availability, major layout bounds, dimensions, PDF page count and the QR destination.
+- The **output/** folder contains the eight numbered PNG slides, the LinkedIn PDF and a contact sheet. The script checks image loading, font availability, major layout bounds, dimensions, PDF page count and the QR destination.
 - If the live URL changes, update the HTML links, QR target and validation in **export.cjs** together.
 
 ## Refresh site captures

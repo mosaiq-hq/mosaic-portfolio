@@ -397,3 +397,38 @@ figcaption {
 .together p {
   font-size: 36px;
 }
+
+.reflection {
+  background: var(--color-burgundy);
+  color: var(--page-bg);
+}
+.reflection main {
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+.reflection blockquote::before {
+  content: '“';
+  display: block;
+  font: 700 215px/0.85 var(--font-display);
+  height: 110px;
+  color: var(--color-deep-blush);
+}
+.reflection p {
+  font: 400 48px/1.26 var(--font-display);
+  letter-spacing: -0.024em;
+}
+.reflection strong {
+  display: block;
+  margin: 55px auto;
+  font: 700 91px/1.04 var(--font-display);
+  letter-spacing: -0.045em;
+  color: var(--color-buttermilk);
+}
+.reflection strong em {
+  color: var(--color-soft-marigold);
+}
+.reflection p em {
+  font-weight: 600;
+  color: var(--color-buttermilk);
+}
