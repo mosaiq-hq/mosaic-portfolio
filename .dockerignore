@@ -3,3 +3,6 @@ dist
 .git
 .vercel
 .env*
+docs/
+README.md
+AI-USAGE.md
