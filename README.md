@@ -9,22 +9,22 @@
 
 **MOSAIC** is a shared portfolio for our projects, articles and résumés in English and Persian. We built it with React and TypeScript and earned **2nd place in the Hamrah Academy Front-End Bootcamp Competition**.
 
-[![Meet the makers. Pencil portraits of Baran Sheikhestani and Alireza Arabshahi](docs/makers.webp)](https://mosaiq.ir/team)
+## Product showcase
 
-<p align="center"><strong>Baran Sheikhestani &nbsp; · &nbsp; Alireza Arabshahi</strong></p>
+[![Mosaic’s homepage, day and night views of the opening animation, and the five illustrated cards in the journal](docs/product.webp)](docs/product.webp)
+
+Browse [projects](https://mosaiq.ir/projects) by contributor or follow an author from the [journal](https://mosaiq.ir/blog) to their [résumé](https://mosaiq.ir/team). Switching to Persian mirrors the layout. Mosaic remembers your language and theme when you return.
+
+[![Meet the makers. Pencil portraits of Baran Sheikhestani and Alireza Arabshahi](docs/makers.webp)](https://mosaiq.ir/team)
 
 > We started building a portfolio to show what each of us could do. **Mosaic itself became the best example of what we could build together.**
 
-## Explore the site
+<details>
+<summary>See the opening animation stills, full homepage and route guide</summary>
 
 Look closely at the apartment windows in the opening animation. You’ll find both of us there. Switch themes to see the same street after dark.
 
 [![The illustrated apartment building in daylight and at night](docs/intro.webp)](https://mosaiq.ir/)
-
-Browse [projects](https://mosaiq.ir/projects) by contributor or follow an author from the [journal](https://mosaiq.ir/blog) to their [résumé](https://mosaiq.ir/team). Switching to Persian mirrors the layout. Mosaic remembers your language and theme when you return.
-
-<details>
-<summary>Preview the homepage and browse all routes</summary>
 
 [![Mosaic homepage in English and light mode](docs/demo.jpg)](https://mosaiq.ir/)
 
@@ -82,7 +82,6 @@ npm run format:check
 npm run lint
 npm test
 npm run build
-
 ```
 
 Run `npm run format` to format with Prettier (`README.md` and `AI-USAGE.md` are excluded from automatic formatting).

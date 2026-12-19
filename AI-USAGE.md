@@ -32,6 +32,7 @@ Each entry records the contributor, AI tool(s), summary of changes, and verifica
 ## Project showcase
 
 - Alireza Arabshahi | Codex | Redesigned the README with carousel artwork, competition result, team portraits and a compact showcase PDF | Checked: Chromium banner rendering, PDF page count and links, repository paths.
+- Alireza Arabshahi | Codex | Added the original logo, labeled both portraits and featured the homepage and journal grid in the README | Checked: Chromium rendering and image paths.
 
 ## Logging rules
 
