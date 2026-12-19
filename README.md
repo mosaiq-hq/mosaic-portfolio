@@ -1,12 +1,32 @@
-# MOSAIC Portfolio
+[![Mosaic, 2nd Place in the Hamrah Academy Front-End Bootcamp Competition](docs/mosaic.webp)](https://mosaiq.ir/)
 
-MOSAIC is a bilingual (`en` / `fa`, LTR / RTL) shared portfolio built by Alireza Arabshahi and Baran Sheikhestani as the capstone for a frontend bootcamp. It brings together résumés, projects, and articles while persisting language and light/dark theme preferences.
+<p align="center">
+  <strong><a href="https://mosaiq.ir/">Visit Mosaic</a></strong> ·
+  <a href="docs/Mosaic.pdf">View the showcase (PDF)</a> ·
+  <a href="#run-locally">Run locally</a> ·
+  <a href="#project-structure">Explore the code</a>
+</p>
 
-**Live site** · [mosaiq.ir](https://mosaiq.ir)
+**MOSAIC** is a shared portfolio for our projects, articles and résumés in English and Persian. We built it with React and TypeScript and earned **2nd place in the Hamrah Academy Front-End Bootcamp Competition**.
 
-[![MOSAIC home page in English and light mode](docs/demo.jpg)](https://mosaiq.ir)
+[![Meet the makers. Pencil portraits of Baran Sheikhestani and Alireza Arabshahi](docs/makers.webp)](https://mosaiq.ir/team)
+
+<p align="center"><strong>Baran Sheikhestani &nbsp; · &nbsp; Alireza Arabshahi</strong></p>
+
+> We started building a portfolio to show what each of us could do. **Mosaic itself became the best example of what we could build together.**
 
 ## Explore the site
+
+Look closely at the apartment windows in the opening animation. You’ll find both of us there. Switch themes to see the same street after dark.
+
+[![The illustrated apartment building in daylight and at night](docs/intro.webp)](https://mosaiq.ir/)
+
+Browse [projects](https://mosaiq.ir/projects) by contributor or follow an author from the [journal](https://mosaiq.ir/blog) to their [résumé](https://mosaiq.ir/team). Switching to Persian mirrors the layout. Mosaic remembers your language and theme when you return.
+
+<details>
+<summary>Preview the homepage and browse all routes</summary>
+
+[![Mosaic homepage in English and light mode](docs/demo.jpg)](https://mosaiq.ir/)
 
 | Route | What you can do |
 | --- | --- |
@@ -20,6 +40,14 @@ MOSAIC is a bilingual (`en` / `fa`, LTR / RTL) shared portfolio built by Alireza
 - **Availability & change request:** Availability badges appear on team cards and résumés. See [available members](https://mosaiq.ir/team?available=true) and the [change request](docs/change-request.md).
 - **Accessibility & motion:** Built with keyboard navigation, accessible contrast/focus support, and `prefers-reduced-motion` fallbacks.
 
+</details>
+
+## Engineering highlights
+
+- **Routing** · TanStack Router validates search parameters so a shared link can reopen a filtered project list.
+- **Content** · Projects and articles reference member profiles by slug. Each résumé draws from the same data as the project gallery and journal.
+- **Delivery** · GitHub Actions runs automated checks and builds the Docker image. See [checks and deployment](#checks-and-deployment) for the full workflow.
+
 ## Run locally
 
 Requires Node.js 22.x (`22.13+`) to match CI.
@@ -27,7 +55,6 @@ Requires Node.js 22.x (`22.13+`) to match CI.
 ```bash
 npm ci
 npm run dev
-
 ```
 
 Open the local URL printed by Vite.
@@ -69,6 +96,9 @@ GitHub Actions installs from `package-lock.json`, runs these checks, and builds 
 
 ## Team contributions
 
+<details>
+<summary>View contributions by pull request</summary>
+
 | PR | Contributor | Changes |
 | --- | --- | --- |
 | [#5](https://github.com/mosaiq-hq/mosaic-portfolio/pull/5) | Alireza Arabshahi | Initial React and TypeScript project scaffold. |
@@ -94,5 +124,7 @@ GitHub Actions installs from `package-lock.json`, runs these checks, and builds 
 | [#50](https://github.com/mosaiq-hq/mosaic-portfolio/pull/50) | Alireza Arabshahi | Bilingual article and illustration updates, About artwork, responsive nav/footer, project search hint, intro curtain simplification, and docs updates. |
 
 * **Articles:** Alireza authored the bootcamp, two-person team, and intro animation articles; Baran authored the color palette and design-to-code articles. Bylines link to each author’s résumé.
+
+</details>
 
 See [AI-USAGE.md](AI-USAGE.md) for AI-assisted changes and verification notes.
