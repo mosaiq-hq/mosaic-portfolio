@@ -1,12 +1,32 @@
-# MOSAIC Portfolio
+[![Mosaic, 2nd Place in the Hamrah Academy Front-End Bootcamp Competition](docs/mosaic.webp)](https://mosaiq.ir/)
 
-MOSAIC is a bilingual (`en` / `fa`, LTR / RTL) shared portfolio built by Alireza Arabshahi and Baran Sheikhestani as the capstone for a frontend bootcamp. It brings together résumés, projects, and articles while persisting language and light/dark theme preferences.
+<p align="center">
+  <strong><a href="https://mosaiq.ir/">Visit Mosaic</a></strong> ·
+  <a href="docs/Mosaic.pdf">View the showcase (PDF)</a> ·
+  <a href="#run-locally">Run locally</a> ·
+  <a href="#project-structure">Explore the code</a>
+</p>
 
-**Live site** · [mosaiq.ir](https://mosaiq.ir)
+**MOSAIC** is a shared portfolio for our projects, articles and résumés in English and Persian. We built it with React and TypeScript and earned **2nd place in the Hamrah Academy Front-End Bootcamp Competition**.
 
-[![MOSAIC home page in English and light mode](docs/demo.jpg)](https://mosaiq.ir)
+## Product showcase
 
-## Explore the site
+[![Mosaic’s homepage, day and night views of the opening animation, and the five illustrated cards in the journal](docs/product.webp)](docs/product.webp)
+
+Browse [projects](https://mosaiq.ir/projects) by contributor or follow an author from the [journal](https://mosaiq.ir/blog) to their [résumé](https://mosaiq.ir/team). Switching to Persian mirrors the layout. Mosaic remembers your language and theme when you return.
+
+[![Meet the makers. Pencil portraits of Baran Sheikhestani and Alireza Arabshahi](docs/makers.webp)](https://mosaiq.ir/team)
+
+> We started building a portfolio to show what each of us could do. **Mosaic itself became the best example of what we could build together.**
+
+<details>
+<summary>See the opening animation stills, full homepage and route guide</summary>
+
+Look closely at the apartment windows in the opening animation. You’ll find both of us there. Switch themes to see the same street after dark.
+
+[![The illustrated apartment building in daylight and at night](docs/intro.webp)](https://mosaiq.ir/)
+
+[![Mosaic homepage in English and light mode](docs/demo.jpg)](https://mosaiq.ir/)
 
 | Route | What you can do |
 | --- | --- |
@@ -20,6 +40,14 @@ MOSAIC is a bilingual (`en` / `fa`, LTR / RTL) shared portfolio built by Alireza
 - **Availability & change request:** Availability badges appear on team cards and résumés. See [available members](https://mosaiq.ir/team?available=true) and the [change request](docs/change-request.md).
 - **Accessibility & motion:** Built with keyboard navigation, accessible contrast/focus support, and `prefers-reduced-motion` fallbacks.
 
+</details>
+
+## Engineering highlights
+
+- **Routing** · TanStack Router validates search parameters so a shared link can reopen a filtered project list.
+- **Content** · Projects and articles reference member profiles by slug. Each résumé draws from the same data as the project gallery and journal.
+- **Delivery** · GitHub Actions runs automated checks and builds the Docker image. See [checks and deployment](#checks-and-deployment) for the full workflow.
+
 ## Run locally
 
 Requires Node.js 22.x (`22.13+`) to match CI.
@@ -27,7 +55,6 @@ Requires Node.js 22.x (`22.13+`) to match CI.
 ```bash
 npm ci
 npm run dev
-
 ```
 
 Open the local URL printed by Vite.
@@ -55,7 +82,6 @@ npm run format:check
 npm run lint
 npm test
 npm run build
-
 ```
 
 Run `npm run format` to format with Prettier (`README.md` and `AI-USAGE.md` are excluded from automatic formatting).
@@ -68,6 +94,9 @@ GitHub Actions installs from `package-lock.json`, runs these checks, and builds 
 * **Browser QA checklist:** Direct-load and reload `/team/:slug`, test PDF download and print layout, share a filtered `/projects` URL and test browser back/forward navigation, follow author links from blog posts to résumés, verify the 404 page and mobile menu, and confirm language/theme persistence across reloads.
 
 ## Team contributions
+
+<details>
+<summary>View contributions by pull request</summary>
 
 | PR | Contributor | Changes |
 | --- | --- | --- |
@@ -94,5 +123,7 @@ GitHub Actions installs from `package-lock.json`, runs these checks, and builds 
 | [#50](https://github.com/mosaiq-hq/mosaic-portfolio/pull/50) | Alireza Arabshahi | Bilingual article and illustration updates, About artwork, responsive nav/footer, project search hint, intro curtain simplification, and docs updates. |
 
 * **Articles:** Alireza authored the bootcamp, two-person team, and intro animation articles; Baran authored the color palette and design-to-code articles. Bylines link to each author’s résumé.
+
+</details>
 
 See [AI-USAGE.md](AI-USAGE.md) for AI-assisted changes and verification notes.

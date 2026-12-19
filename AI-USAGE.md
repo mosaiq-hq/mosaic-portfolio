@@ -29,6 +29,12 @@ Each entry records the contributor, AI tool(s), summary of changes, and verifica
 - Baran Sheikhestani | Codex | Refined mobile/desktop navigation, footer wave, article illustrations, and accessible project search guidance across themes and viewports | Checked: browser, lint, tests, format, build
 - Alireza Arabshahi | Codex | Updated README, Playwright screenshot, CI/repo cross-checks, intro/hero curtain behavior, and AI usage documentation | Checked: browser, Lighthouse, 119 tests, lint, format, build
 
+## Project showcase
+
+- Alireza Arabshahi | Codex | Redesigned the README with carousel artwork, competition result, team portraits and a compact showcase PDF | Checked: Chromium banner rendering, PDF page count and links, repository paths.
+- Alireza Arabshahi | Codex | Added the original logo, labeled both portraits and featured the homepage and journal grid in the README | Checked: Chromium rendering and image paths.
+- Alireza Arabshahi | Codex | Excluded documentation from the Docker build context | Checked: existing ignore rules and Dockerfile COPY instructions.
+
 ## Logging rules
 
 - Include contributor name, AI tool(s), change summary, and verification method for each AI-assisted change.
